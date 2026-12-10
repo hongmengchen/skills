@@ -225,8 +225,7 @@ hmck skill --print      # 只看 hmck 的 SKILL.md
 hmck skill --no-tools   # 只装 hmck 自己的
 ```
 
-写入位置：`~/.claude/skills/<tool>/SKILL.md`（可用 `-dir` 换根目录）。内容随二进制走，
-工具升级时由新二进制自己刷新，所以不会出现「文档比程序旧」。
+默认写入 `~/.claude/skills/<tool>/SKILL.md`。`--dir` 只改变 hmck 自身的写入目录；其他工具仍写入它们的默认目录。工具的 skill 内嵌在二进制中，刷新失败时按输出检查，不要假定一定成功。
 
 ## 4. 以后新增一个工具
 
@@ -291,9 +290,10 @@ hmck rm my-tool                      # 只删自定义工具
 
 ## 5. 在本仓库里改代码时
 
+- 用 `npx --yes skills@1.10.1 install --frozen-lockfile --agent claude-code` 校验或恢复锁定的构建副本；不要手工修改副本，修改 skill 应在 `hongmengchen/skills` 中进行。
 - 版本号在 `main.go` 的 `var version`；打 tag（`git tag vX.Y.Z && git push origin vX.Y.Z`）
   触发 `.github/workflows` 构建六平台二进制并发布。
-- 改完跑 `gofmt -l .`、`go vet ./...`、`go test ./...`、`go build -o hmck .`。
+- 改完检查 `gofmt -l .`、`go vet ./...` 和 `go build -o hmck .`。`go test ./...` 只在不挂载用户目录、凭据或配置的隔离环境中运行；不要在 Windows 主机直接运行完整测试。
 - TUI 测试可以写 pty 脚本（Bubble Tea 需要真终端），单元测试不要碰网络：
   `latestPageURL` / `releaseAssetURL` / `releaseAPIURL` 都可以换成 `httptest` 地址。
 - 不要往仓库里写公司内部信息（真实 Vault/registry 地址、角色、用户名、token）。
