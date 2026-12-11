@@ -25,8 +25,24 @@ jobs:
         run: python scripts/test-check-skills.py
       - name: Check skill structure
         run: python scripts/check-skills.py
+      - name: Test install count matching
+        run: node --test scripts/test-install-counts.mjs
       - name: Test synchronization
         shell: pwsh
         run: ./scripts/test-sync-seekgoal-skills.ps1
       - name: Test isolated installation
         run: python scripts/test-install-skills.py
+
+  build-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          CF_WORKER_BUILD: '1'
+      - run: npx cf deploy --prebuilt --dry-run

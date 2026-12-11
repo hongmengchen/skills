@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
+import { cloudflare } from '@cloudflare/vite-plugin';
 
 export default defineConfig({
-  root: 'src',
+  publicDir: 'src/public',
   base: './',
-  build: { outDir: '../dist', emptyOutDir: true },
+  plugins: process.env.CF_WORKER_BUILD ? [cloudflare()] : [],
+  build: { outDir: 'dist', emptyOutDir: true },
 });
