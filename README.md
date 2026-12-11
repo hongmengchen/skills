@@ -119,6 +119,29 @@ git push
 检查内容没有公司机器、内网地址、账号、客户资料或凭据。源提交记录不表示该分支已合入主线。
 同步脚本的隔离检查可运行 `pwsh -File ./scripts/test-sync-seekgoal-skills.ps1`，不访问真实 GitLab。
 
+## 仓库检查
+
+CI 在 Windows 和 Linux 上运行同步脚本测试、技能结构检查和隔离安装检查，
+技能 Markdown 的修改也会触发。结构检查验证技能清单、YAML 元数据、名称和本地相对链接。
+安装检查从当前工作区复制 `seekgoal-*` 到临时项目，核对清单、文件内容和相对链接；
+不会安装到全局目录。测试固定使用 `skills@1.10.1`，不发送安装统计。
+
+本地需要 Python 3.12、Node.js 22.20 以上和 PowerShell 7：
+
+```sh
+python -m pip install PyYAML==6.0.3
+python scripts/test-check-skills.py
+python scripts/check-skills.py
+pwsh -File scripts/test-sync-seekgoal-skills.ps1
+python scripts/test-install-skills.py
+```
+
+安装检查需要访问 npm registry；它测试当前工作区，发布后的公开地址仍需按下节检查。
+
+需要在提交前自动运行结构检查时，先安装上述 Python 依赖，再在仓库中运行 `npm ci`。
+这会安装 Husky 并启用 `.husky/pre-commit`；钩子检查当前工作区中的技能文件，
+包括尚未暂存的修改。完整同步和安装检查仍由 CI 执行。
+
 ## 发布后的安装与索引
 
 发布后，从公开 GitHub 地址在独立临时目录运行 skills.sh 的项目级安装，

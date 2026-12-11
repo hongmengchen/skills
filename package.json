@@ -5,12 +5,14 @@
   "scripts": {
     "build": "node scripts/build-site.cjs && tsc --noEmit && vite build",
     "dev": "node scripts/build-site.cjs && vite",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "cf": "1.1.0",
+    "husky": "9.1.7",
     "typescript": "^5.9.3",
     "vite": "^7.3.8"
   },
