@@ -1,5 +1,7 @@
 # Skills
 
+[![skills.sh](https://skills.sh/b/hongmengchen/skills)](https://skills.sh/hongmengchen/skills)
+
 一组可复用的 Agent Skills，帮助 AI Agent 理解工具、遵循工作流并完成实际任务。
 技能以 `SKILL.md` 和配套资源组织，可用于支持 Agent Skills 的不同 harness，包括
 Codex、Claude Code 等；具体加载方式和功能以各 harness 为准。
