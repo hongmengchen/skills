@@ -30,8 +30,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          CF_WORKER_BUILD: '1'
       - name: Validate static deployment
-        run: npx cf deploy ./dist --dry-run
+        run: npx cf deploy --prebuilt --dry-run
       - name: Deploy latest main
         env:
           GH_TOKEN: ${{ github.token }}
@@ -46,4 +48,4 @@ jobs:
             exit 0
           fi
           unset GH_TOKEN
-          npx cf deploy ./dist
+          npx cf deploy --prebuilt
