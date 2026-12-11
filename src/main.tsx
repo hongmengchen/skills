@@ -17,18 +17,19 @@ function App() {
     `${skill.name} ${skill.description}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   async function copy(name: string) {
     const command = `npx skills add hongmengchen/skills --skill ${name}`;
-    try { await navigator.clipboard.writeText(command); setCopied(name); window.setTimeout(() => setCopied(''), 2000); }
+    try { await navigator.clipboard.writeText(command); setCopied(name); window.setTimeout(() => setCopied(current => current === name ? '' : current), 2000); }
     catch { window.prompt('复制安装命令：', command); }
   }
   return <>
-    <header><div className="wrap nav"><a className="brand" href="./"><span className="brand-mark">✳</span>skills<span style={{color:'#777'}}> / catalog</span></a><a className="nav-link" href={repo}>GitHub ↗</a></div></header>
-    <main className="wrap">
-      <section className="hero"><div><div className="eyebrow">Open source · Agent skills</div><h1>给你的 Agent<br/><span>更多可能。</span></h1><p className="intro">一组适用于多种 harness 的可复用技能，帮助 AI Agent 理解工具、遵循工作流，完成实际工作。</p></div><div className="hero-stat"><strong>{String(skills.length).padStart(2, '0')}</strong><span>SKILLS IN THIS REPOSITORY</span></div></section>
-      <section aria-label="技能目录"><div className="toolbar"><div className="filters" role="group" aria-label="筛选技能分类">{categories.map(([value,label]) => <button key={value} className={`filter ${category === value ? 'active' : ''}`} aria-pressed={category === value} onClick={() => setCategory(value)}>{label}</button>)}</div><label className="search"><span aria-hidden="true">⌕</span><input type="search" placeholder="搜索技能或描述..." aria-label="搜索技能或描述" value={query} onChange={event => setQuery(event.target.value)}/></label></div>
-        <div className="list-head"><span>技能目录 / SKILL INDEX</span><span aria-live="polite">{shown.length} / {skills.length} SKILLS</span></div><div className="list" aria-live="polite">{shown.length ? shown.map((skill,index) => <article className="skill" key={skill.name}><span className="number">{String(index + 1).padStart(2, '0')}</span><div><h2><a href={`${repo}/tree/main/${skill.path}`}>{skill.name}</a></h2><p className="description">{skill.description}</p><div className="meta"><span className="tag">{categories.find(([value]) => value === skill.category)?.[1]}</span><span className="source">SKILL.md</span></div></div><button className="copy" aria-label={`复制 ${skill.name} 的安装命令`} onClick={() => void copy(skill.name)}>{copied === skill.name ? '已复制 ✓' : '复制安装命令'}</button></article>) : <p className="empty">没有找到匹配的技能。试试其他关键词。</p>}</div>
+    <a className="skip" href="#main">跳转到正文</a>
+    <header className="site-header"><a className="brand" href="https://hmck.me/" aria-label="鸿蒙初开，返回个人网站">开</a><nav aria-label="站点导航"><a href="https://hmck.me/">个人网站</a><a href="https://about.hmck.me/">关于</a><a href={repo}>GitHub <span aria-hidden="true">↗</span></a></nav></header>
+    <main id="main" className="wrap">
+      <section className="hero"><p className="eyebrow">HONGMENGCHEN / SKILLS</p><h1>技能目录</h1><p className="intro">整理可复用的 Agent 技能，让工具与工作流更容易被发现、使用和分享。</p><p className="hero-note">目前收录 <strong>{skills.length}</strong> 个技能，持续更新中。</p></section>
+      <section aria-label="技能目录"><div className="toolbar"><div className="filters" role="group" aria-label="筛选技能分类">{categories.map(([value,label]) => <button key={value} className="filter" aria-pressed={category === value} onClick={() => setCategory(value)}>{label}</button>)}</div><label className="search"><span aria-hidden="true">⌕</span><input type="search" placeholder="搜索技能或描述" aria-label="搜索技能或描述" value={query} onChange={event => setQuery(event.target.value)}/></label></div>
+        <div className="list-head"><span>全部技能</span><span aria-live="polite">{shown.length} / {skills.length}</span></div><div className="list">{shown.length ? shown.map((skill,index) => <article className="skill" key={skill.name}><span className="number">{String(index + 1).padStart(2, '0')}</span><div className="skill-content"><h2><a href={`${repo}/tree/main/${skill.path}`}>{skill.name}<span className="arrow" aria-hidden="true"> ↗</span></a></h2><p className="description">{skill.description}</p><div className="meta"><span>{categories.find(([value]) => value === skill.category)?.[1]}</span><span aria-hidden="true">·</span><span>SKILL.md</span></div></div><button className="copy" aria-label={`复制 ${skill.name} 的安装命令`} onClick={() => void copy(skill.name)}>{copied === skill.name ? '已复制 ✓' : '复制安装命令'}</button></article>) : <div className="empty"><p>没有找到匹配的技能。</p><p>试试其他关键词或分类。</p></div>}</div>
       </section>
-      <aside className="install"><div><h2>准备好开始了？</h2><p>浏览仓库中的全部技能，或使用 skills CLI 安装。</p></div><code className="command">npx skills add hongmengchen/skills</code></aside>
-    </main><footer><div className="wrap foot"><span>✳ &nbsp; HONGMENGCHEN / SKILLS</span><span>为更好的 Agent 工作流而构建 &nbsp;·&nbsp; <a href={repo}>查看源码 ↗</a></span></div></footer>
+      <aside className="install"><h2>开始使用</h2><p>使用 skills CLI 安装仓库中的技能。</p><code className="command">npx skills add hongmengchen/skills</code></aside>
+    </main><footer className="wrap foot"><span>© {new Date().getFullYear()} 鸿蒙初开</span><span><a href="https://hmck.me/">个人网站</a><a href={repo}>查看源码 ↗</a></span></footer>
   </>;
 }
 
