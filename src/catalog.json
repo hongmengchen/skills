@@ -1,0 +1,128 @@
+[
+  {
+    "name": "argo-token",
+    "description": "给本机 argocd CLI 配置 Argo CD 服务器和只读 token（TUI 填写、写入 0600 文件、shell 包装函数自动注入）。当用户说 argocd 连不上/未登录/Unauthenticated、要换 Argo CD token、要把 argocd 地址写进本机、要看当前 Argo 配置或验证 token 是否还有效时使用。包含 argo-token 的 CLI 用法、退出码、文件位置与安全约束。",
+    "path": "skills/argo-token",
+    "category": "tools"
+  },
+  {
+    "name": "git-commit",
+    "description": "编写或检查 Git 提交信息时使用，根据项目规范和历史风格提炼变更。",
+    "path": "skills/git-commit",
+    "category": "git"
+  },
+  {
+    "name": "git-merge-deploy",
+    "description": "在用户要求通过 MR 或 PR 将本地变更合入指定分支并上线时使用。提交变更、定向验证、同步目标分支、推送源分支、合并，并跟踪项目已有的发布流程。",
+    "path": "skills/git-merge-deploy",
+    "category": "git"
+  },
+  {
+    "name": "git-verify-changes",
+    "description": "对代码变更进行测试或验收，适用于提交后、合并前、解决冲突后和上线核验。按变更影响选择检查，复用已有通过证据，并遵守项目必跑的门禁。",
+    "path": "skills/git-verify-changes",
+    "category": "git"
+  },
+  {
+    "name": "hmck",
+    "description": "管理这台机器上的一组命令行小工具（kube-token、npm-token、argo-token、glab、kubectl、argocd 及以后新增的，也包括 hmck 自己），看已装/最新版本、登录状态、集群连通性、Argo token 还能不能用、一键安装或升级、直接启动、卸载，并给每个工具装 agent skill。当用户说「hmck」「升级我的小工具」「hmck 怎么升级自己」「看看有没有新版本」「装一下 kube-token / npm-token / glab / kubectl」「glab 登没登录」「kubectl 连不连得上 / 当前 context 是什么」「Argo token 还有效吗 / argocd 登录状态」「卸载某个工具 / 卸载 hmck」「自动更新」「多端同步配置 / hmck sync」「新增一个工具让 hmck 管理」「hmck 都能装什么 / 工具目录」「给 agent 配置 skill」时使用。包含 hmck 的 CLI/TUI 用法、信息页、卸载、自我升级、自动下载/安装开关、自定义工具接入方式与安全约束。",
+    "path": "skills/hmck",
+    "category": "tools"
+  },
+  {
+    "name": "kube-token",
+    "description": "更新 kubeconfig 里过期或将被替换的 token（EKS / K8s 服务账号场景）。当用户说 token 过期、kubectl 报 401/403/Unauthorized、要从 Vault（或别的密钥源）换新 token 写回 kubeconfig、要在脚本或 CI 里非交互地替换 token、或要在缺 kubectl 的机器上安装官方 kubectl 时使用。包含 kube-token 的 CLI 用法、退出码、回滚方式与安全约束。",
+    "path": "skills/kube-token",
+    "category": "tools"
+  },
+  {
+    "name": "naming-component",
+    "description": "新增、修改或审查 UI 组件、组件属性和 Hook 名称时使用；覆盖标识符、导出与使用处的一致性。",
+    "path": "skills/naming-component",
+    "category": "naming"
+  },
+  {
+    "name": "naming-file",
+    "description": "新增、移动、重命名或审查文件和目录时使用；覆盖命名风格、引用路径大小写及跨平台安全重命名。",
+    "path": "skills/naming-file",
+    "category": "naming"
+  },
+  {
+    "name": "npm-token",
+    "description": "检查并更新 ~/.npmrc 里的 registry token（GitLab / npmjs 私有源）。当用户说 npm 报 E401/403、token 过期、GitLab PAT 要换新、要确认 .npmrc 里哪些 token 还有效、要把新 token 一次性写到多个项目的 registry 配置时使用。包含 npm-token 的 CLI 用法、退出码、回滚方式与安全约束。",
+    "path": "skills/npm-token",
+    "category": "tools"
+  },
+  {
+    "name": "seekgoal-best-practices",
+    "description": "使用 SeekGoal CLI 查询和维护公司技术栈目录，理解 ADOPTED/TRIAL/DEPRECATED， 管理仓库采用的技术及实际版本。由 seekgoal-use 加载；对应 best-practice 和 repository technology。",
+    "path": "skills/seekgoal-best-practices",
+    "category": "seekgoal"
+  },
+  {
+    "name": "seekgoal-deliver",
+    "description": "使用 SeekGoal CLI 检查交付条件，按工作区或旧工作树模式提交、推送、创建 MR、 修复冲突或 CI 并跟踪合并。由 seekgoal-use 加载，覆盖 task delivery/mr/conflict 和 action ops。",
+    "path": "skills/seekgoal-deliver",
+    "category": "seekgoal"
+  },
+  {
+    "name": "seekgoal-develop",
+    "description": "使用 SeekGoal CLI 将自包含的 JSON 开发计划发布为工作区开发轮次，为不同机器分配 提示词、顺序和优先级。由 seekgoal-use 加载；适用于 dev plan apply，而非直接派发 Task Action。",
+    "path": "skills/seekgoal-develop",
+    "category": "seekgoal"
+  },
+  {
+    "name": "seekgoal-execute",
+    "description": "使用 SeekGoal CLI 派发 Task 的规划、提示词细化或实施 Action，查询与等待执行， 继续会话、重试准备、取消执行及提交评审。由 seekgoal-use 按需加载；交付另用 seekgoal-deliver。",
+    "path": "skills/seekgoal-execute",
+    "category": "seekgoal"
+  },
+  {
+    "name": "seekgoal-knowledge",
+    "description": "使用 SeekGoal CLI 管理公司灵感知识、共享标签、可发布版本的 Agent Skills， 以及工作区技能启用集合。由 seekgoal-use 加载；本机 skills.sh 安装与平台 skill 管理是两回事。",
+    "path": "skills/seekgoal-knowledge",
+    "category": "seekgoal"
+  },
+  {
+    "name": "seekgoal-machine",
+    "description": "使用 SeekGoal CLI 安装、注册、检查、启动、停止、重启、升级和卸载本机 Daemon， 管理本机工具与 Codex Home，区分交互界面与后台服务入口。由 seekgoal-use 加载。",
+    "path": "skills/seekgoal-machine",
+    "category": "seekgoal"
+  },
+  {
+    "name": "seekgoal-resource",
+    "description": "使用 SeekGoal CLI 查询机器/Harness，创建与维护 Agent、工作区 Harness 绑定、 公司 Repository、仓库级凭据、开发基线及安全的远端分支清理。由 seekgoal-use 加载。",
+    "path": "skills/seekgoal-resource",
+    "category": "seekgoal"
+  },
+  {
+    "name": "seekgoal-task",
+    "description": "使用 SeekGoal CLI 查询、创建、更新、移动、标记进度、归档和恢复任务，管理任务标签， 阅读与参与 Thread，向 Human 提问或提交 Action 结果。由 seekgoal-use 按需加载。",
+    "path": "skills/seekgoal-task",
+    "category": "seekgoal"
+  },
+  {
+    "name": "seekgoal-test",
+    "description": "使用 SeekGoal CLI 维护测试环境与账号、导入导出测试资料、创建和关闭验收轮次、 记录反馈并选择由 Human 或 SeekGoal 处理。由 seekgoal-use 加载；特别注意 JSON 与导出包含密码。",
+    "path": "skills/seekgoal-test",
+    "category": "seekgoal"
+  },
+  {
+    "name": "seekgoal-use",
+    "description": "SeekGoal CLI 的统一入口。用户提到 SeekGoal、任务、执行、交付、工作区、Agent、 仓库、测试反馈、知识、技能或机器维护时先读本 skill，再按实际目标加载对应的 seekgoal-* skill。用户只需引用 seekgoal-use；它负责背景、连接、身份、能力发现和路由。",
+    "path": "skills/seekgoal-use",
+    "category": "seekgoal"
+  },
+  {
+    "name": "seekgoal-workspace",
+    "description": "使用 SeekGoal CLI 管理工作区、版本、参考链接、脑图、仓库选择、项目说明、候选模型、 环境变量和公司/工作区 Provider 配置。由 seekgoal-use 加载；工作区技能选择另用 seekgoal-knowledge。",
+    "path": "skills/seekgoal-workspace",
+    "category": "seekgoal"
+  },
+  {
+    "name": "skill-publish-index",
+    "description": "发布 skill 后，通过 skills.sh 在临时目录安装并清理，以触发索引收录。适用于用户要求发布 skill 或验证其 skills.sh 索引时。",
+    "path": "skills/skill-publish-index",
+    "category": "skills"
+  }
+]

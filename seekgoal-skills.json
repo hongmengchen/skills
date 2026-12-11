@@ -1,7 +1,7 @@
 {
   "sourceRepository": "seekgoal",
-  "sourceRef": "codex/seekgoal-cli-skills",
-  "sourceRevision": "a3888f3ee444abad9a0af127d27763d068857999",
+  "sourceRef": "codex/seekgoal-skill-categories",
+  "sourceRevision": "4070a3f8da3b75cfd7b71d0e2ae0feb21d0dfee7",
   "skills": [
     "seekgoal-use",
     "seekgoal-task",
@@ -16,16 +16,16 @@
     "seekgoal-machine"
   ],
   "skillHashes": {
-    "seekgoal-use": "f6f96818d95ac3faaf936a9a3f4d7a6992e0615dd5959af0d97d7bf187c2e89c",
-    "seekgoal-task": "8f623be386a522b25fbb0a5ed1e8671e3db4c59b84f720da72cf10d9e52aeae1",
-    "seekgoal-execute": "b7c7e2046e75f92b1d2af4f643c2530d24a794e4a65a4136f78e8ec9d5357f7d",
-    "seekgoal-deliver": "a1a1bcd891a808138fe72e1938e119ff45375619bb270fe676d9883bd33bf6c6",
-    "seekgoal-workspace": "360e60275b878d9369c80f1897e4a1997c5bcf007d9757ac16f7a81ae0c38a66",
-    "seekgoal-resource": "7273b29cc6f40d9b33d79795b42b880301458020ca928ac193c7ca1cb307c5d4",
-    "seekgoal-knowledge": "f39342a6fc4556379c150d88798c9ca3e7776e109251f62aa3c61d40aacc8354",
-    "seekgoal-best-practices": "d592c81ce8f24d8ef7f11ce72fc46e6631724abce166d49c207dd6f42c4e9a9d",
-    "seekgoal-develop": "6e764ac9cfe4e2a943510fea4e16ecdad8cf5e6aedc8c97acfb17bd0514cfa42",
-    "seekgoal-test": "2b922d2ae818281d96116699936519cfb6d858669f6678788a4740c945e14d07",
-    "seekgoal-machine": "35ee10e1833ba814f5fc80b91091eb3bb6312cb47e1618bf5611b37986dcda2b"
+    "seekgoal-use": "12347804f5bca05d7a0dc64e45a4db49890933ec61b5b34d00fbf393b5ff330e",
+    "seekgoal-task": "0fefd5b54db014b5ab88f541bf0235b23b2e423d6ab3a35110dd230b7727ded7",
+    "seekgoal-execute": "79f615999ce8ee139808f7d8cd99017f8d1b09b9d6eebb8e66b68a91f1d31b72",
+    "seekgoal-deliver": "672428c4afb6e5f58a8cac848b19aced42ce99aece215725d2429e05aabdadea",
+    "seekgoal-workspace": "66dc76ce2b61a16f59d5b2c13fd8c7a082273037cc5de0083b0c1293ea16929a",
+    "seekgoal-resource": "35c12b4fd5b5fee52e01166d49d2ceffee767865816509268cd7121cfb54d423",
+    "seekgoal-knowledge": "ab8c6b615886742a466df751f1afedfb29032f817bcd8e9fa0215f38e0b0d1fd",
+    "seekgoal-best-practices": "025692ee9ae86d81cb1a04a915cd5989268531401d7a9657a89e116e3cd65670",
+    "seekgoal-develop": "1677655c10c0923a6defcdefd6004b17ce064d786925d5a70ec8b01edfc87feb",
+    "seekgoal-test": "b922655ed9c3542bb7df95a399606815b5db54a2620975eae8c42757220a5048",
+    "seekgoal-machine": "740a9ed6b3bf2728dbc26d6f174ab6d6eefc7fe490fa358a9c6d2c288842896b"
   }
 }

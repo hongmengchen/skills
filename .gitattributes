@@ -1,4 +1,4 @@
-seekgoal-*/** text eol=lf
+skills/seekgoal-*/** text eol=lf
 seekgoal-skills.json text eol=lf
 scripts/sync-seekgoal-skills.ps1 text eol=lf
 scripts/test-sync-seekgoal-skills.ps1 text eol=lf

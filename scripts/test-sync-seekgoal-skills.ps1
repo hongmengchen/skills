@@ -58,18 +58,18 @@ function glab {
 
 try {
     Save-Text 'seekgoal-skills.json' '{"sourceRepository":"seekgoal","sourceRevision":"old","skills":["seekgoal-use","seekgoal-task"]}'
-    Save-Text 'seekgoal-use/SKILL.md' "old entry`n"
-    Save-Text 'seekgoal-use/obsolete.md' "old reference`n"
-    Save-Text 'seekgoal-task/SKILL.md' "old tasks`n"
-    Save-Text 'unrelated-skill/SKILL.md' "keep this`n"
+    Save-Text 'skills/seekgoal-use/SKILL.md' "old entry`n"
+    Save-Text 'skills/seekgoal-use/obsolete.md' "old reference`n"
+    Save-Text 'skills/seekgoal-task/SKILL.md' "old tasks`n"
+    Save-Text 'skills/unrelated-skill/SKILL.md' "keep this`n"
     & git -C $testRoot init --quiet
     Commit-Fixture
-    Save-Text 'unrelated-skill/SKILL.md' "uncommitted unrelated work`n"
+    Save-Text 'skills/unrelated-skill/SKILL.md' "uncommitted unrelated work`n"
     & $testScript -GitLabHost test.invalid -Project test/seekgoal | Out-Null
-    Assert-True ((Get-Content -LiteralPath (Join-Path $testRoot 'seekgoal-use/SKILL.md') -Raw) -match 'new entry') 'Changed skill was not replaced.'
-    Assert-True (!(Test-Path -LiteralPath (Join-Path $testRoot 'seekgoal-use/obsolete.md'))) 'Removed source files must disappear from the owned skill.'
-    Assert-True (!(Test-Path -LiteralPath (Join-Path $testRoot 'seekgoal-unapproved'))) 'An unapproved source skill was installed.'
-    Assert-True ((Get-Content -LiteralPath (Join-Path $testRoot 'unrelated-skill/SKILL.md') -Raw) -ceq "uncommitted unrelated work`n") 'Other skills were changed.'
+    Assert-True ((Get-Content -LiteralPath (Join-Path $testRoot 'skills/seekgoal-use/SKILL.md') -Raw) -match 'new entry') 'Changed skill was not replaced.'
+    Assert-True (!(Test-Path -LiteralPath (Join-Path $testRoot 'skills/seekgoal-use/obsolete.md'))) 'Removed source files must disappear from the owned skill.'
+    Assert-True (!(Test-Path -LiteralPath (Join-Path $testRoot 'skills/seekgoal-unapproved'))) 'An unapproved source skill was installed.'
+    Assert-True ((Get-Content -LiteralPath (Join-Path $testRoot 'skills/unrelated-skill/SKILL.md') -Raw) -ceq "uncommitted unrelated work`n") 'Other skills were changed.'
     $record = Get-Content -LiteralPath (Join-Path $testRoot 'seekgoal-skills.json') -Raw | ConvertFrom-Json
     Assert-True ($record.sourceRevision -eq $global:seekgoalSyncTestSha -and $record.skillHashes.'seekgoal-use' -match '^[a-f0-9]{64}$') 'Version record lacks a pinned SHA or skill hash.'
     Commit-Fixture
@@ -81,16 +81,16 @@ try {
     $global:seekgoalSyncTestSource['.agents/skills/seekgoal-use/SKILL.md'] += 'pending change'
     Expect-Failure { & $testScript -GitLabHost test.invalid -Project test/seekgoal } '*GitLab read failed*'
     Assert-True ((Get-FileHash -LiteralPath (Join-Path $testRoot 'seekgoal-skills.json')).Hash -eq $before) 'A partial download changed the version record.'
-    Assert-True (!(Get-Content -LiteralPath (Join-Path $testRoot 'seekgoal-use/SKILL.md') -Raw).Contains('pending change')) 'A partial download changed an installed skill.'
+    Assert-True (!(Get-Content -LiteralPath (Join-Path $testRoot 'skills/seekgoal-use/SKILL.md') -Raw).Contains('pending change')) 'A partial download changed an installed skill.'
     $global:seekgoalSyncTestFailPath = ''
     $global:seekgoalSyncTestSource['.agents/skills/seekgoal-use/../../unrelated-skill/injected.md'] = 'bad path'
     Expect-Failure { & $testScript -GitLabHost test.invalid -Project test/seekgoal } '*Unsafe repository path*'
-    Assert-True (!(Test-Path -LiteralPath (Join-Path $testRoot 'unrelated-skill/injected.md'))) 'A repository path escaped the approved skill.'
+    Assert-True (!(Test-Path -LiteralPath (Join-Path $testRoot 'skills/unrelated-skill/injected.md'))) 'A repository path escaped the approved skill.'
     $global:seekgoalSyncTestSource.Remove('.agents/skills/seekgoal-use/../../unrelated-skill/injected.md')
-    Save-Text 'seekgoal-use/SKILL.md' "local work`n"
+    Save-Text 'skills/seekgoal-use/SKILL.md' "local work`n"
     Expect-Failure { & $testScript -GitLabHost test.invalid -Project test/seekgoal } '*local SeekGoal skill changes*'
-    Assert-True ((Get-Content -LiteralPath (Join-Path $testRoot 'seekgoal-use/SKILL.md') -Raw) -ceq "local work`n") 'Local work was overwritten.'
-    & git -C $testRoot restore -- seekgoal-use/SKILL.md
+    Assert-True ((Get-Content -LiteralPath (Join-Path $testRoot 'skills/seekgoal-use/SKILL.md') -Raw) -ceq "local work`n") 'Local work was overwritten.'
+    & git -C $testRoot restore -- skills/seekgoal-use/SKILL.md
     $global:seekgoalSyncTestSource['.agents/skills/seekgoal-task/SKILL.md'] += 'pending tasks'
     $global:seekgoalSyncTestFailPromotion = $true
     function Move-Item {
@@ -105,8 +105,8 @@ try {
         Expect-Failure { & $testScript -GitLabHost test.invalid -Project test/seekgoal } '*Injected promotion failure*'
     } finally { Remove-Item Function:\Move-Item }
     Assert-True ((Get-FileHash -LiteralPath (Join-Path $testRoot 'seekgoal-skills.json')).Hash -eq $before) 'Failed replacement changed the version record.'
-    Assert-True (!(Get-Content -LiteralPath (Join-Path $testRoot 'seekgoal-use/SKILL.md') -Raw).Contains('pending change')) 'Rollback did not restore the first skill.'
-    Assert-True (!(Get-Content -LiteralPath (Join-Path $testRoot 'seekgoal-task/SKILL.md') -Raw).Contains('pending tasks')) 'Rollback did not restore the second skill.'
+    Assert-True (!(Get-Content -LiteralPath (Join-Path $testRoot 'skills/seekgoal-use/SKILL.md') -Raw).Contains('pending change')) 'Rollback did not restore the first skill.'
+    Assert-True (!(Get-Content -LiteralPath (Join-Path $testRoot 'skills/seekgoal-task/SKILL.md') -Raw).Contains('pending tasks')) 'Rollback did not restore the second skill.'
     Assert-True (@(Get-ChildItem -LiteralPath $testRoot -Force -Filter '.seekgoal-sync-*').Count -eq 0) 'Staging directories were not cleaned.'
     Write-Output 'PASS: fixed-SHA downloads, change detection, stale-file removal, allowlist isolation, no-op versions, failed downloads, path validation, dirty-file protection, rollback and cleanup.'
 } finally {

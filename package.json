@@ -3,9 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-site.cjs"
+    "build": "node scripts/build-site.cjs && tsc --noEmit && vite build",
+    "dev": "node scripts/build-site.cjs && vite",
+    "preview": "vite preview"
   },
   "devDependencies": {
-    "cf": "1.1.0"
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "cf": "1.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }

@@ -27,17 +27,17 @@ npx skills add hongmengchen/skills
 
 | Skill | 职责 |
 | --- | --- |
-| [seekgoal-use](seekgoal-use/SKILL.md) | 背景、连接、身份、能力发现与技能路由 |
-| [seekgoal-task](seekgoal-task/SKILL.md) | 任务管理、进度、归档、讨论和结果 |
-| [seekgoal-execute](seekgoal-execute/SKILL.md) | 派发、观察、继续、重试、取消和评审 |
-| [seekgoal-deliver](seekgoal-deliver/SKILL.md) | 交付、MR、CI、冲突与合并 |
-| [seekgoal-workspace](seekgoal-workspace/SKILL.md) | 工作区、版本、脑图、参考与 Provider 配置 |
-| [seekgoal-resource](seekgoal-resource/SKILL.md) | Agent、Harness 绑定、仓库和远端分支清理 |
-| [seekgoal-knowledge](seekgoal-knowledge/SKILL.md) | 知识、标签、公司技能版本与工作区启用 |
-| [seekgoal-best-practices](seekgoal-best-practices/SKILL.md) | 公司技术栈与仓库技术图谱 |
-| [seekgoal-develop](seekgoal-develop/SKILL.md) | 跨机器开发轮次与提示词计划 |
-| [seekgoal-test](seekgoal-test/SKILL.md) | 测试环境/账号、验收轮次与反馈 |
-| [seekgoal-machine](seekgoal-machine/SKILL.md) | 本机安装、注册、运行维护与升级 |
+| [seekgoal-use](skills/seekgoal-use/SKILL.md) | 背景、连接、身份、能力发现与技能路由 |
+| [seekgoal-task](skills/seekgoal-task/SKILL.md) | 任务管理、进度、归档、讨论和结果 |
+| [seekgoal-execute](skills/seekgoal-execute/SKILL.md) | 派发、观察、继续、重试、取消和评审 |
+| [seekgoal-deliver](skills/seekgoal-deliver/SKILL.md) | 交付、MR、CI、冲突与合并 |
+| [seekgoal-workspace](skills/seekgoal-workspace/SKILL.md) | 工作区、版本、脑图、参考与 Provider 配置 |
+| [seekgoal-resource](skills/seekgoal-resource/SKILL.md) | Agent、Harness 绑定、仓库和远端分支清理 |
+| [seekgoal-knowledge](skills/seekgoal-knowledge/SKILL.md) | 知识、标签、公司技能版本与工作区启用 |
+| [seekgoal-best-practices](skills/seekgoal-best-practices/SKILL.md) | 公司技术栈与仓库技术图谱 |
+| [seekgoal-develop](skills/seekgoal-develop/SKILL.md) | 跨机器开发轮次与提示词计划 |
+| [seekgoal-test](skills/seekgoal-test/SKILL.md) | 测试环境/账号、验收轮次与反馈 |
+| [seekgoal-machine](skills/seekgoal-machine/SKILL.md) | 本机安装、注册、运行维护与升级 |
 
 先查看可安装技能：
 
@@ -111,7 +111,7 @@ glab auth login --hostname <company-gitlab-host>
 ```sh
 git diff --stat
 git diff -- seekgoal-skills.json
-git add -- seekgoal-*
+git add -- seekgoal-skills.json skills/seekgoal-*
 git commit -m "docs(skills): sync SeekGoal CLI skills"
 git push
 ```
@@ -131,9 +131,9 @@ git push
 
 ## 技能目录网站
 
-静态网站位于 `site/`。每次推送到 `main` 时，GitHub Actions 会扫描仓库顶层带有
-`SKILL.md` 的目录，读取名称和描述并生成索引，再部署到 GitHub Pages。
-本地预览前运行 `node scripts/build-site.cjs`，然后用静态 HTTP 服务器提供 `site/`。
+技能位于 `skills/`，网站源码位于 `src/`。构建时读取 `metadata.category`
+生成分类索引，静态产物写入 `site/`。运行 `npm install` 后，使用 `npm run dev`
+本地预览，或运行 `npm run build` 构建。
 Pages 的发布源需在仓库 Settings → Pages 中选择 **GitHub Actions**。
 
 ## 参与和许可

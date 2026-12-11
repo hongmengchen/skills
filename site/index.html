@@ -5,48 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="探索适用于多种 AI Agent harness 的可复用 Skills。">
   <title>Skills — Agent 技能目录</title>
-  <style>
-    :root{color-scheme:dark;--bg:#090a0c;--panel:#101216;--line:#25282e;--muted:#898f9b;--white:#f1f1ef;--accent:#c4f06b}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.wrap{width:min(1100px,calc(100% - 48px));margin:auto}
-    header{border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:750;letter-spacing:-.04em;font-size:19px}.brand-mark{color:var(--accent);margin-right:9px}.nav-link{color:#b4b8bf;font-size:13px}.nav-link:hover{color:white}
-    .hero{padding:90px 0 70px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px}.eyebrow{color:var(--accent);font:12px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}.eyebrow:before{content:'●';font-size:9px;margin-right:9px}h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.065em;line-height:1.1;margin:22px 0 18px;font-weight:700}h1 span{color:#777d85}.intro{color:#a2a7af;font-size:16px;max-width:590px;margin:0}.hero-stat{border-left:1px solid var(--line);padding-left:24px;min-width:155px}.hero-stat strong{font:38px ui-monospace,monospace;letter-spacing:-.06em;display:block}.hero-stat span{color:var(--muted);font-size:12px}
-    .toolbar{display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.filters{display:flex;gap:5px}.filter{background:transparent;border:0;color:#8e949e;padding:8px 13px;border-radius:5px}.filter.active{background:#22271b;color:var(--accent)}.filter:hover{color:white}.search{display:flex;align-items:center;gap:9px;border:1px solid #30343a;border-radius:6px;padding:8px 12px;color:#8d939b;width:260px;background:#111317}.search input{width:100%;border:0;outline:0;background:transparent;color:white}.search input:focus-visible{outline:0}.search:focus-within{border-color:var(--accent)}
-    .list-head{display:flex;justify-content:space-between;align-items:center;padding:28px 0 13px;color:#858b94;font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.list{border-top:1px solid var(--line)}.skill{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:16px;align-items:start;padding:23px 0;border-bottom:1px solid var(--line)}.number{font:12px ui-monospace,monospace;color:#555b64;padding-top:4px}.skill h2{font:600 16px ui-monospace,monospace;margin:0 0 8px;letter-spacing:-.02em}.skill h2 a:hover{color:var(--accent)}.description{color:#9399a2;margin:0;max-width:710px;overflow-wrap:anywhere}.meta{display:flex;gap:10px;align-items:center;margin-top:13px}.tag{font-size:11px;color:#a4ad99;border:1px solid #32392b;border-radius:3px;padding:2px 7px}.source{color:#686e77;font:11px ui-monospace,monospace}.copy{border:1px solid #33373d;background:#15171b;color:#bec3ca;border-radius:5px;padding:7px 10px;font-size:12px;white-space:nowrap}.copy:hover{border-color:#8cae52;color:var(--accent)}.empty{padding:55px 0;text-align:center;color:var(--muted)}.error{color:#ffb5a9}
-    .install{margin:72px 0;border:1px solid #2b3027;background:#11150e;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.install h2{font-size:16px;margin:0 0 5px}.install p{margin:0;color:#939b8c}.command{font:12px ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:25px 0;color:#777e87;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px}footer a:hover{color:white}
-    @media(max-width:650px){.wrap{width:calc(100% - 32px)}.hero{padding:65px 0 45px;display:block}.hero-stat{margin-top:30px}.hero-stat strong{font-size:28px}.toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.skill{grid-template-columns:28px minmax(0,1fr);gap:10px}.copy{grid-column:2;justify-self:start}.install{align-items:start;flex-direction:column;padding:22px}.foot{flex-direction:column}}
-  </style>
+  <script type="module" crossorigin src="./assets/index-CHwxsDQq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-boQiNA5w.css">
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="./"><span class="brand-mark">✳</span>skills<span style="color:#777"> / catalog</span></a><a class="nav-link" href="https://github.com/hongmengchen/skills">GitHub ↗</a></div></header>
-<main class="wrap">
-  <section class="hero"><div><div class="eyebrow">Open source · Agent skills</div><h1>给你的 Agent<br><span>更多可能。</span></h1><p class="intro">一组适用于多种 harness 的可复用技能，帮助 AI Agent 理解工具、遵循工作流，完成实际工作。</p></div><div class="hero-stat"><strong id="total">—</strong><span>SKILLS IN THIS REPOSITORY</span></div></section>
-  <section aria-label="技能目录"><div class="toolbar"><div class="filters" role="group" aria-label="筛选技能分类"><button class="filter active" data-filter="全部" aria-pressed="true">全部</button><button class="filter" data-filter="SeekGoal" aria-pressed="false">SeekGoal</button><button class="filter" data-filter="工具与工作流" aria-pressed="false">工具与工作流</button></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索技能或描述..." aria-label="搜索技能或描述"></label></div><div class="list-head"><span>技能目录 / SKILL INDEX</span><span id="count" aria-live="polite">加载中</span></div><div id="list" class="list" aria-live="polite"></div></section>
-  <aside class="install"><div><h2>准备好开始了？</h2><p>浏览仓库中的全部技能，或使用 skills CLI 安装。</p></div><code class="command">npx skills add hongmengchen/skills</code></aside>
-</main><footer><div class="wrap foot"><span>✳ &nbsp; HONGMENGCHEN / SKILLS</span><span>为更好的 Agent 工作流而构建 &nbsp;·&nbsp; <a href="https://github.com/hongmengchen/skills">查看源码 ↗</a></span></div></footer>
-<script>
-  const repo = 'https://github.com/hongmengchen/skills';
-  let skills = [], filter = '全部';
-  const list = document.querySelector('#list'), count = document.querySelector('#count'), search = document.querySelector('#search');
-  function render() {
-    const query = search.value.trim().toLocaleLowerCase();
-    const shown = skills.filter(skill => (filter === '全部' || skill.category === filter) && `${skill.name} ${skill.description}`.toLocaleLowerCase().includes(query));
-    count.textContent = `${shown.length} / ${skills.length} SKILLS`;
-    list.replaceChildren();
-    if (!shown.length) { const empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = '没有找到匹配的技能。试试其他关键词。'; list.append(empty); return; }
-    shown.forEach((skill, index) => {
-      const article = document.createElement('article'); article.className = 'skill';
-      const number = document.createElement('span'); number.className = 'number'; number.textContent = String(index + 1).padStart(2, '0');
-      const body = document.createElement('div');
-      const heading = document.createElement('h2'); const link = document.createElement('a'); link.href = `${repo}/tree/main/${encodeURIComponent(skill.path)}`; link.textContent = skill.name; heading.append(link);
-      const description = document.createElement('p'); description.className = 'description'; description.textContent = skill.description;
-      const meta = document.createElement('div'); meta.className = 'meta'; const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = skill.category; const source = document.createElement('span'); source.className = 'source'; source.textContent = 'SKILL.md'; meta.append(tag, source); body.append(heading, description, meta);
-      const copy = document.createElement('button'); copy.className = 'copy'; copy.textContent = '复制安装命令'; copy.setAttribute('aria-label', `复制 ${skill.name} 的安装命令`); copy.addEventListener('click', async () => { const command = `npx skills add hongmengchen/skills --skill ${skill.name}`; try { await navigator.clipboard.writeText(command); copy.textContent = '已复制 ✓'; setTimeout(() => { copy.textContent = '复制安装命令'; }, 2000); } catch { window.prompt('复制安装命令：', command); } });
-      article.append(number, body, copy); list.append(article);
-    });
-  }
-  document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => { filter = button.dataset.filter; document.querySelectorAll('.filter').forEach(item => { const active = item === button; item.classList.toggle('active', active); item.setAttribute('aria-pressed', String(active)); }); render(); }));
-  search.addEventListener('input', render);
-  fetch('skills.json').then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); }).then(data => { skills = data; document.querySelector('#total').textContent = String(skills.length).padStart(2, '0'); render(); }).catch(() => { count.textContent = '加载失败'; const error = document.createElement('p'); error.className = 'empty error'; error.textContent = '技能目录加载失败，请刷新页面重试。'; list.replaceChildren(error); });
-</script>
+  <div id="root"></div>
 </body>
 </html>
