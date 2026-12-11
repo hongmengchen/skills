@@ -31,7 +31,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Validate static deployment
-        run: npx cf deploy ./site --dry-run
+        run: npx cf deploy ./dist --dry-run
       - name: Deploy latest main
         env:
           GH_TOKEN: ${{ github.token }}
@@ -46,4 +46,4 @@ jobs:
             exit 0
           fi
           unset GH_TOKEN
-          npx cf deploy ./site
+          npx cf deploy ./dist

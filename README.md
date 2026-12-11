@@ -132,7 +132,7 @@ git push
 ## 技能目录网站
 
 技能位于 `skills/`，网站源码位于 `src/`。构建时读取 `metadata.category`
-生成分类索引，静态产物写入 `site/`。运行 `npm install` 后，使用 `npm run dev`
+生成分类索引，静态产物写入不纳入版本控制的 `dist/`。运行 `npm install` 后，使用 `npm run dev`
 本地预览，或运行 `npm run build` 构建。
 Pages 的发布源需在仓库 Settings → Pages 中选择 **GitHub Actions**。
 
