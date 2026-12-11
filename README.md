@@ -112,3 +112,10 @@ git push
 保持 skills CLI 默认的匿名安装统计开启，正常安装可供 skills.sh 发现这套公开技能；
 索引采集和展示时间由平台决定，不能以安装成功声称索引已展示。
 参见 [Skills CLI 的统计说明](https://skills.sh/docs/cli#telemetry)。
+
+## 技能目录网站
+
+静态网站位于 `site/`。每次推送到 `main` 时，GitHub Actions 会扫描仓库顶层带有
+`SKILL.md` 的目录，读取名称和描述并生成索引，再部署到 GitHub Pages。
+本地预览前运行 `node scripts/build-site.cjs`，然后用静态 HTTP 服务器提供 `site/`。
+Pages 的发布源需在仓库 Settings → Pages 中选择 **GitHub Actions**。
