@@ -17,7 +17,7 @@ const skills = fs.readdirSync(skillsDir, { withFileTypes: true })
     if (/^[>|][-+]?\s*$/.test(description)) description = (match[2] || '').trim().replace(/\s*\r?\n\s*/g, ' ');
     else description = description.replace(/^(['"])(.*)\1$/, '$2');
     if (!description) throw new Error(`${entry.name}: empty description`);
-    return { name, description, path: `skills/${entry.name}`, category };
+    return { name, description, path: `skills/${entry.name}`, category, content: file.slice(frontmatter[0].length).trim() };
   }).sort((a, b) => a.name.localeCompare(b.name, 'en'));
 fs.writeFileSync(path.join(root, 'src', 'catalog.json'), JSON.stringify(skills, null, 2) + '\n');
 console.log(`Indexed ${skills.length} skills`);
