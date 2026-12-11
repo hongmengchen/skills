@@ -1,0 +1,11 @@
+{
+  "name": "hmck-skills-catalog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-site.cjs"
+  },
+  "devDependencies": {
+    "cf": "1.1.0"
+  }
+}
