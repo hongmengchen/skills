@@ -1,7 +1,24 @@
-# Agent skills
+# Skills
 
-面向编码 Agent 的操作技能，支持通过 [skills.sh](https://skills.sh) 安装。
+一组可复用的 Agent Skills，帮助 AI Agent 理解工具、遵循工作流并完成实际任务。
+技能以 `SKILL.md` 和配套资源组织，可用于支持 Agent Skills 的不同 harness，包括
+Codex、Claude Code 等；具体加载方式和功能以各 harness 为准。
+
+浏览[技能目录](http://skills.hmck.me/)或直接查看仓库中的技能目录。
 现有工具技能保留在各自目录；SeekGoal CLI 套件统一使用 `seekgoal-` 前缀。
+
+## 安装与使用
+
+使用 [Skills CLI](https://github.com/vercel-labs/skills) 浏览并安装技能：
+
+```sh
+npx skills add hongmengchen/skills --list
+npx skills add hongmengchen/skills
+```
+
+安装时按提示选择技能和目标 harness。默认安装到当前项目；添加 `--global` 可安装到
+用户目录。也可以按目标 harness 的约定手动安装技能目录，并保留其中的相对路径和配套文件。
+支持的目标及安装路径参见 [Skills CLI 文档](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。
 
 ## SeekGoal CLI
 
@@ -28,14 +45,13 @@
 npx skills add hongmengchen/skills --list
 ```
 
-为当前用户的 Codex 安装完整套件（其他 Agent 替换 `--agent`）：
+为当前用户安装完整套件，并按提示选择目标 harness：
 
 ```sh
-npx skills add hongmengchen/skills --skill 'seekgoal-*' --agent codex --global --copy -y
+npx skills add hongmengchen/skills --skill 'seekgoal-*' --global
 ```
 
-也可以交互执行 `npx skills add hongmengchen/skills --global`，选择上述全部 11 项。
-在要求使用 pnpm 的项目外运行安装器。安装 skill 不会安装 SeekGoal CLI 或授予平台权限。
+安装 skill 不会安装 SeekGoal CLI 或授予平台权限。
 后续更新再次执行上面的安装命令，只选择 `seekgoal-*`，不会顺带更新其他工具技能。
 
 旧 `seekgoal`、`seekgoal-orchestrator` 不会自动改名；确认新套件可用后，
@@ -119,3 +135,8 @@ git push
 `SKILL.md` 的目录，读取名称和描述并生成索引，再部署到 GitHub Pages。
 本地预览前运行 `node scripts/build-site.cjs`，然后用静态 HTTP 服务器提供 `site/`。
 Pages 的发布源需在仓库 Settings → Pages 中选择 **GitHub Actions**。
+
+## 参与和许可
+
+欢迎通过 Issue 或 Pull Request 反馈和改进，提交前请阅读 [贡献指南](CONTRIBUTING.md)。
+安全问题请参见 [安全政策](SECURITY.md)。本仓库采用 [MIT License](LICENSE)。
