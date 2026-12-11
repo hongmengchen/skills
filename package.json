@@ -1,10 +1,23 @@
 {
-  "name": "agent-skills-repository",
+  "name": "hmck-skills-catalog",
   "private": true,
+  "type": "module",
   "scripts": {
+    "build": "node scripts/build-site.cjs && tsc --noEmit && vite build",
+    "dev": "node scripts/build-site.cjs && vite",
+    "preview": "vite preview",
     "prepare": "husky"
   },
   "devDependencies": {
-    "husky": "9.1.7"
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "cf": "1.1.0",
+    "husky": "9.1.7",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }

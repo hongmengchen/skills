@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory(prefix="skills-install-test-") as tmp:
         sys.exit(f"Installed skills differ: expected {sorted(expected)}, got {sorted(actual)}")
     errors = []
     for name in expected:
-        source = root / name
+        source = root / "skills" / name
         target = installed / name
         source_files = {p.relative_to(source) for p in source.rglob("*") if p.is_file()}
         target_files = {p.relative_to(target) for p in target.rglob("*") if p.is_file()}

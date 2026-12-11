@@ -16,8 +16,8 @@ class SkillCheckTests(unittest.TestCase):
         (self.root / "seekgoal-skills.json").write_text(
             json.dumps({"skills": ["seekgoal-use"]}), encoding="utf-8"
         )
-        self.skill = self.root / "seekgoal-use"
-        self.skill.mkdir()
+        self.skill = self.root / "skills" / "seekgoal-use"
+        self.skill.mkdir(parents=True)
         self.write_skill("name: seekgoal-use\ndescription: A useful skill")
 
     def tearDown(self):
@@ -41,6 +41,8 @@ class SkillCheckTests(unittest.TestCase):
 
     def test_ignores_installed_node_dependencies(self):
         (self.root / "node_modules").mkdir()
+        (self.root / "spec").mkdir()
+        (self.root / "src").mkdir()
         self.assertEqual(self.check().returncode, 0)
 
     def test_rejects_invalid_metadata_and_missing_approved_skill(self):
@@ -55,7 +57,7 @@ class SkillCheckTests(unittest.TestCase):
         self.write_skill("name: seekgoal-use\ndescription: valid", "[Guide](missing.md)")
         self.assertNotEqual(self.check().returncode, 0)
         self.write_skill("name: seekgoal-use\ndescription: valid")
-        other = self.root / "other"
+        other = self.root / "skills" / "other"
         other.mkdir()
         (other / "SKILL.md").write_text("---\nname: seekgoal-use\ndescription: duplicate\n---\n", encoding="utf-8")
         self.assertNotEqual(self.check().returncode, 0)

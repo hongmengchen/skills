@@ -9,16 +9,18 @@ param(
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 $root = [IO.Path]::GetFullPath((Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path)
+$skillsRoot = Join-Path $root 'skills'
 $recordPath = Join-Path $root 'seekgoal-skills.json'
 $record = Get-Content -LiteralPath $recordPath -Raw | ConvertFrom-Json
 $names = @($record.skills)
+$skillPaths = @($names | ForEach-Object { "skills/$_" })
 if (!$names.Count -or @($names | Select-Object -Unique).Count -ne $names.Count) { throw 'Invalid skill allowlist.' }
 foreach ($name in $names) {
     if ($name -cnotmatch '^seekgoal-[a-z0-9]+(-[a-z0-9]+)*$') { throw "Invalid skill name: $name" }
 }
 if (!(Get-Command glab -ErrorAction SilentlyContinue)) { throw 'Install glab and sign in to the company GitLab first.' }
 if ($GitLabHost -notmatch '^[a-zA-Z0-9.-]+(:[0-9]+)?$') { throw 'GitLabHost must be a hostname, optionally with a port; no URL or credentials.' }
-$dirty = & git -C $root status --porcelain --untracked-files=all -- seekgoal-skills.json @names
+$dirty = & git -C $root status --porcelain --untracked-files=all -- seekgoal-skills.json @skillPaths
 if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect the destination Git checkout.' }
 if ($dirty) { throw 'Commit or restore local SeekGoal skill changes before syncing; other skills are not checked or changed.' }
 
@@ -74,7 +76,7 @@ function Get-SkillHash([string]$Directory) {
     return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($lines -join '')))).ToLowerInvariant()
 }
 
-foreach ($name in $names) { Assert-NoLinks (Get-ChildPath $root $name) }
+foreach ($name in $names) { Assert-NoLinks (Get-ChildPath $skillsRoot $name) }
 Assert-NoLinks $recordPath
 $projectApi = 'projects/' + [Uri]::EscapeDataString($Project)
 if (!$Ref) { $Ref = (Invoke-GitLab $projectApi | ConvertFrom-Json).default_branch }
@@ -85,7 +87,7 @@ if ($revision -notmatch '^([a-f0-9]{40}|[a-f0-9]{64})$') { throw 'Invalid source
 if ($revision -ceq $record.sourceRevision -and $record.skillHashes) {
     $matches = @($names | Where-Object {
         $property = $record.skillHashes.PSObject.Properties[$_]
-        !$property -or $property.Value -cne (Get-SkillHash (Get-ChildPath $root $_))
+        !$property -or $property.Value -cne (Get-SkillHash (Get-ChildPath $skillsRoot $_))
     }).Count -eq 0
     if ($matches) { Write-Output "Source SHA and all SeekGoal content hashes are unchanged ($revision)."; return }
 }
@@ -126,7 +128,7 @@ try {
         $text = Get-Content -LiteralPath $skillFile -Raw
         if ($text -notmatch "(?ms)\A---\r?\n.*?^name: $([Regex]::Escape($name))\r?$.*?^---\r?$" ) { throw "Invalid skill frontmatter: $name" }
         $hashes[$name] = Get-SkillHash $directory
-        if ($hashes[$name] -cne (Get-SkillHash (Get-ChildPath $root $name))) { $changed += $name }
+        if ($hashes[$name] -cne (Get-SkillHash (Get-ChildPath $skillsRoot $name))) { $changed += $name }
     }
     if (!$changed.Count -and $record.skillHashes -and $record.sourceRef) {
         Write-Output "No SeekGoal skill changes at $revision; files and version record were left unchanged."
@@ -137,12 +139,12 @@ try {
     $json = ($updated | ConvertTo-Json -Depth 5).Replace("`r`n", "`n") + "`n"
     [IO.File]::WriteAllText($newRecord, $json, [Text.UTF8Encoding]::new($false))
     # Recheck just before replacing; only the approved directories and version record are owned here.
-    $dirty = & git -C $root status --porcelain --untracked-files=all -- seekgoal-skills.json @names
+    $dirty = & git -C $root status --porcelain --untracked-files=all -- seekgoal-skills.json @skillPaths
     if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'SeekGoal files changed during download; nothing was replaced.' }
     $operations = @()
     try {
         foreach ($relative in (@($changed) + @('seekgoal-skills.json'))) {
-            $target = Get-ChildPath $root $relative
+            $target = if ($relative -eq 'seekgoal-skills.json') { $recordPath } else { Get-ChildPath $skillsRoot $relative }
             Assert-NoLinks $target
             $backup = Get-ChildPath $stage "backup/$relative"
             New-Item -ItemType Directory -Path (Split-Path -Parent $backup) -Force | Out-Null

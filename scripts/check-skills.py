@@ -37,12 +37,12 @@ def check_repository(root):
     if not isinstance(expected, list) or not expected or len(set(expected)) != len(expected):
         errors.append("seekgoal-skills.json: skills must be a nonempty list of unique names")
     for name in expected:
-        if not (root / name / "SKILL.md").is_file():
+        if not (root / "skills" / name / "SKILL.md").is_file():
             errors.append(f"{name}: approved skill is missing SKILL.md")
 
     names = set()
-    for directory in sorted(root.iterdir()):
-        if not directory.is_dir() or directory.name.startswith(".") or directory.name in {"scripts", "node_modules"}:
+    for directory in sorted((root / "skills").iterdir()):
+        if not directory.is_dir() or directory.name.startswith("."):
             continue
         entry = directory / "SKILL.md"
         if not entry.is_file():

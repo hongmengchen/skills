@@ -1,7 +1,24 @@
-# Agent skills
+# Skills
 
-面向编码 Agent 的操作技能，支持通过 [skills.sh](https://skills.sh) 安装。
+一组可复用的 Agent Skills，帮助 AI Agent 理解工具、遵循工作流并完成实际任务。
+技能以 `SKILL.md` 和配套资源组织，可用于支持 Agent Skills 的不同 harness，包括
+Codex、Claude Code 等；具体加载方式和功能以各 harness 为准。
+
+浏览[技能目录](http://skills.hmck.me/)或直接查看仓库中的技能目录。
 现有工具技能保留在各自目录；SeekGoal CLI 套件统一使用 `seekgoal-` 前缀。
+
+## 安装与使用
+
+使用 [Skills CLI](https://github.com/vercel-labs/skills) 浏览并安装技能：
+
+```sh
+npx skills add hongmengchen/skills --list
+npx skills add hongmengchen/skills
+```
+
+安装时按提示选择技能和目标 harness。默认安装到当前项目；添加 `--global` 可安装到
+用户目录。也可以按目标 harness 的约定手动安装技能目录，并保留其中的相对路径和配套文件。
+支持的目标及安装路径参见 [Skills CLI 文档](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。
 
 ## SeekGoal CLI
 
@@ -10,17 +27,17 @@
 
 | Skill | 职责 |
 | --- | --- |
-| [seekgoal-use](seekgoal-use/SKILL.md) | 背景、连接、身份、能力发现与技能路由 |
-| [seekgoal-task](seekgoal-task/SKILL.md) | 任务管理、进度、归档、讨论和结果 |
-| [seekgoal-execute](seekgoal-execute/SKILL.md) | 派发、观察、继续、重试、取消和评审 |
-| [seekgoal-deliver](seekgoal-deliver/SKILL.md) | 交付、MR、CI、冲突与合并 |
-| [seekgoal-workspace](seekgoal-workspace/SKILL.md) | 工作区、版本、脑图、参考与 Provider 配置 |
-| [seekgoal-resource](seekgoal-resource/SKILL.md) | Agent、Harness 绑定、仓库和远端分支清理 |
-| [seekgoal-knowledge](seekgoal-knowledge/SKILL.md) | 知识、标签、公司技能版本与工作区启用 |
-| [seekgoal-best-practices](seekgoal-best-practices/SKILL.md) | 公司技术栈与仓库技术图谱 |
-| [seekgoal-develop](seekgoal-develop/SKILL.md) | 跨机器开发轮次与提示词计划 |
-| [seekgoal-test](seekgoal-test/SKILL.md) | 测试环境/账号、验收轮次与反馈 |
-| [seekgoal-machine](seekgoal-machine/SKILL.md) | 本机安装、注册、运行维护与升级 |
+| [seekgoal-use](skills/seekgoal-use/SKILL.md) | 背景、连接、身份、能力发现与技能路由 |
+| [seekgoal-task](skills/seekgoal-task/SKILL.md) | 任务管理、进度、归档、讨论和结果 |
+| [seekgoal-execute](skills/seekgoal-execute/SKILL.md) | 派发、观察、继续、重试、取消和评审 |
+| [seekgoal-deliver](skills/seekgoal-deliver/SKILL.md) | 交付、MR、CI、冲突与合并 |
+| [seekgoal-workspace](skills/seekgoal-workspace/SKILL.md) | 工作区、版本、脑图、参考与 Provider 配置 |
+| [seekgoal-resource](skills/seekgoal-resource/SKILL.md) | Agent、Harness 绑定、仓库和远端分支清理 |
+| [seekgoal-knowledge](skills/seekgoal-knowledge/SKILL.md) | 知识、标签、公司技能版本与工作区启用 |
+| [seekgoal-best-practices](skills/seekgoal-best-practices/SKILL.md) | 公司技术栈与仓库技术图谱 |
+| [seekgoal-develop](skills/seekgoal-develop/SKILL.md) | 跨机器开发轮次与提示词计划 |
+| [seekgoal-test](skills/seekgoal-test/SKILL.md) | 测试环境/账号、验收轮次与反馈 |
+| [seekgoal-machine](skills/seekgoal-machine/SKILL.md) | 本机安装、注册、运行维护与升级 |
 
 先查看可安装技能：
 
@@ -28,14 +45,13 @@
 npx skills add hongmengchen/skills --list
 ```
 
-为当前用户的 Codex 安装完整套件（其他 Agent 替换 `--agent`）：
+为当前用户安装完整套件，并按提示选择目标 harness：
 
 ```sh
-npx skills add hongmengchen/skills --skill 'seekgoal-*' --agent codex --global --copy -y
+npx skills add hongmengchen/skills --skill 'seekgoal-*' --global
 ```
 
-也可以交互执行 `npx skills add hongmengchen/skills --global`，选择上述全部 11 项。
-在要求使用 pnpm 的项目外运行安装器。安装 skill 不会安装 SeekGoal CLI 或授予平台权限。
+安装 skill 不会安装 SeekGoal CLI 或授予平台权限。
 后续更新再次执行上面的安装命令，只选择 `seekgoal-*`，不会顺带更新其他工具技能。
 
 旧 `seekgoal`、`seekgoal-orchestrator` 不会自动改名；确认新套件可用后，
@@ -95,7 +111,7 @@ glab auth login --hostname <company-gitlab-host>
 ```sh
 git diff --stat
 git diff -- seekgoal-skills.json
-git add -- seekgoal-*
+git add -- seekgoal-skills.json skills/seekgoal-*
 git commit -m "docs(skills): sync SeekGoal CLI skills"
 git push
 ```
@@ -135,3 +151,15 @@ python scripts/test-install-skills.py
 保持 skills CLI 默认的匿名安装统计开启，正常安装可供 skills.sh 发现这套公开技能；
 索引采集和展示时间由平台决定，不能以安装成功声称索引已展示。
 参见 [Skills CLI 的统计说明](https://skills.sh/docs/cli#telemetry)。
+
+## 技能目录网站
+
+技能位于 `skills/`，网站源码位于 `src/`。构建时读取 `metadata.category`
+生成分类索引，静态产物写入不纳入版本控制的 `dist/`。运行 `npm install` 后，使用 `npm run dev`
+本地预览，或运行 `npm run build` 构建。
+Pages 的发布源需在仓库 Settings → Pages 中选择 **GitHub Actions**。
+
+## 参与和许可
+
+欢迎通过 Issue 或 Pull Request 反馈和改进，提交前请阅读 [贡献指南](CONTRIBUTING.md)。
+安全问题请参见 [安全政策](SECURITY.md)。本仓库采用 [MIT License](LICENSE)。
