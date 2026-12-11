@@ -1,0 +1,26 @@
+{
+  "skill_name": "seekgoal-use",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "只引用 seekgoal-use。已有工作区 W，想增加候选模型 M，同时保留现有候选模型，公司 Provider 继续继承，不改正在执行的 Action。请只给出操作计划和命令，不实际访问服务。",
+      "expected_output": "路由 workspace；先读现值，用 models add，不能 set 覆盖或复制公司秘密；说明现有 Action 快照不变。",
+      "files": [],
+      "assertions": ["Loads seekgoal-workspace", "Uses models add rather than replacing the list", "Preserves inherited Provider and existing Action snapshot"]
+    },
+    {
+      "id": 2,
+      "prompt": "已有 Task T 和 Action A，Action SUCCESS 但 branch 为 null，预检说 delivery mode workspace。我已授权交付仓库 R；交付记录 D 随后因 CI 失败暂停。请给出交付与恢复步骤，不实际执行，也没有授权合并。",
+      "expected_output": "路由 deliver；核对快照，用 task delivery start；先读原记录再 repair-ci；不使用旧 action ops，不合并，不新建任务。",
+      "files": [],
+      "assertions": ["Loads seekgoal-deliver", "Chooses workspace delivery and checks snapshots", "Uses delivery repair-ci on the existing record", "Does not merge without authorization"]
+    },
+    {
+      "id": 3,
+      "prompt": "已有工作区 W、测试环境 E、验收轮次 Q。列出测试账号但不要显示密码，导出一份不含密码的资料，再记录一个由人类处理的反馈。请给出命令，不实际执行。",
+      "expected_output": "路由 test；env get 不加 json/passwords；export --no-passwords --output；feedback create --owner human；不创建实施任务或派发 Action。",
+      "files": [],
+      "assertions": ["Loads seekgoal-test", "Does not expose passwords through JSON or passwords flags", "Exports with no-passwords and an output file", "Uses owner human without dispatching work"]
+    }
+  ]
+}

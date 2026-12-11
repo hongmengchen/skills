@@ -1,0 +1,17 @@
+{
+  "sourceRepository": "seekgoal",
+  "sourceRevision": "65d98319a1cbb9feba96a09620c1b5d117429cdc",
+  "skills": [
+    "seekgoal-use",
+    "seekgoal-task",
+    "seekgoal-execute",
+    "seekgoal-deliver",
+    "seekgoal-workspace",
+    "seekgoal-resource",
+    "seekgoal-knowledge",
+    "seekgoal-best-practices",
+    "seekgoal-develop",
+    "seekgoal-test",
+    "seekgoal-machine"
+  ]
+}
