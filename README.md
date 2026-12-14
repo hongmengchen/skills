@@ -30,6 +30,9 @@ npx skills add hongmengchen/skills
 | Skill | 职责 |
 | --- | --- |
 | [seekgoal-use](skills/seekgoal-use/SKILL.md) | 背景、连接、身份、能力发现与技能路由 |
+| [seekgoal-feedback](skills/seekgoal-feedback/SKILL.md) | 客户反馈与跟进 |
+| [seekgoal-remote-machine](skills/seekgoal-remote-machine/SKILL.md) | 远端机器诊断与维护 |
+| [seekgoal-ui-design](skills/seekgoal-ui-design/SKILL.md) | SeekGoal 界面设计 |
 | [seekgoal-worklog](skills/seekgoal-worklog/SKILL.md) | 工作动态、项目近况与助手代记 |
 | [seekgoal-task](skills/seekgoal-task/SKILL.md) | 任务管理、进度、归档、讨论和结果 |
 | [seekgoal-execute](skills/seekgoal-execute/SKILL.md) | 派发、观察、继续、重试、取消和评审 |

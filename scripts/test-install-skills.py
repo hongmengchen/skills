@@ -12,7 +12,7 @@ sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("check_skills", root / "scripts" / "check-skills.py")
 check_skills = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check_skills)
-expected = json.loads((root / "seekgoal-skills.json").read_text(encoding="utf-8"))["skills"] + ["seekgoal-worklog"]
+expected = json.loads((root / "seekgoal-skills.json").read_text(encoding="utf-8"))["skills"] + ["seekgoal-worklog", "seekgoal-feedback", "seekgoal-remote-machine", "seekgoal-ui-design"]
 env = os.environ.copy()
 env.update({"DO_NOT_TRACK": "1", "SKILLS_NO_CONFIG": "1"})
 npx = "npx.cmd" if os.name == "nt" else "npx"
