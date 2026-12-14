@@ -4,6 +4,29 @@ import { getCounts, parseCounts } from './install-counts.mjs';
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/github-stars') {
+      if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
+      const cache = caches.default;
+      const key = new Request(`${url.origin}/api/github-stars`);
+      const cached = await cache.match(key);
+      if (cached) return cached;
+      try {
+        const res = await fetch('https://api.github.com/repos/hongmengchen/skills', {
+          signal: AbortSignal.timeout(5000),
+          headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'hmck-skills-catalog' },
+        });
+        if (!res.ok) throw new Error('GitHub unavailable');
+        const data = await res.json();
+        if (typeof data?.stargazers_count !== 'number') throw new Error('Invalid GitHub payload');
+        const response = Response.json({ stars: data.stargazers_count, fetchedAt: new Date().toISOString() }, {
+          headers: { 'Cache-Control': 'public, max-age=600', 'Access-Control-Allow-Origin': '*' },
+        });
+        ctx.waitUntil(cache.put(key, response.clone()));
+        return response;
+      } catch {
+        return Response.json({ error: 'GitHub stars unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+      }
+    }
     if (url.pathname !== '/api/install-counts') return env.ASSETS.fetch(request);
     if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
     const cache = caches.default;
