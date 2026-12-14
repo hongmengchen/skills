@@ -33,7 +33,17 @@ Hidden machine entry points are listed for completeness, not for direct Agent us
 | `seekgoal best-practice update` | [seekgoal-best-practices](../../seekgoal-best-practices/SKILL.md) |
 | `seekgoal config set` | [seekgoal-use](../../seekgoal-use/SKILL.md) |
 | `seekgoal config show` | [seekgoal-use](../../seekgoal-use/SKILL.md) |
+| `seekgoal dev bind` | [seekgoal-develop](../../seekgoal-develop/SKILL.md) |
 | `seekgoal dev plan apply` | [seekgoal-develop](../../seekgoal-develop/SKILL.md) |
+| `seekgoal feedback append` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
+| `seekgoal feedback close` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
+| `seekgoal feedback create` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
+| `seekgoal feedback get` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
+| `seekgoal feedback link` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
+| `seekgoal feedback list` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
+| `seekgoal feedback task create` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
+| `seekgoal feedback unlink` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
+| `seekgoal feedback update` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
 | `seekgoal harness list` | [seekgoal-resource](../../seekgoal-resource/SKILL.md) |
 | `seekgoal harness realtime` | [seekgoal-resource](../../seekgoal-resource/SKILL.md) |
 | `seekgoal knowledge archive` | [seekgoal-knowledge](../../seekgoal-knowledge/SKILL.md) |
@@ -85,6 +95,8 @@ Hidden machine entry points are listed for completeness, not for direct Agent us
 | `seekgoal skill update` | [seekgoal-knowledge](../../seekgoal-knowledge/SKILL.md) |
 | `seekgoal task archive-preview` | [seekgoal-task](../../seekgoal-task/SKILL.md) |
 | `seekgoal task archive` | [seekgoal-task](../../seekgoal-task/SKILL.md) |
+| `seekgoal task commit add` | [seekgoal-task](../../seekgoal-task/SKILL.md) |
+| `seekgoal task commit list` | [seekgoal-task](../../seekgoal-task/SKILL.md) |
 | `seekgoal task conflict check` | [seekgoal-deliver](../../seekgoal-deliver/SKILL.md) |
 | `seekgoal task conflict resolve` | [seekgoal-deliver](../../seekgoal-deliver/SKILL.md) |
 | `seekgoal task conflict sync` | [seekgoal-deliver](../../seekgoal-deliver/SKILL.md) |
@@ -136,6 +148,14 @@ Hidden machine entry points are listed for completeness, not for direct Agent us
 | `seekgoal thread read` | [seekgoal-task](../../seekgoal-task/SKILL.md) |
 | `seekgoal tui` | [seekgoal-machine](../../seekgoal-machine/SKILL.md) |
 | `seekgoal version` | [seekgoal-use](../../seekgoal-use/SKILL.md) |
+| `seekgoal worklog add` | [seekgoal-worklog](../../seekgoal-worklog/SKILL.md) |
+| `seekgoal worklog append` | [seekgoal-worklog](../../seekgoal-worklog/SKILL.md) |
+| `seekgoal worklog convert` | [seekgoal-worklog](../../seekgoal-worklog/SKILL.md) |
+| `seekgoal worklog finish` | [seekgoal-worklog](../../seekgoal-worklog/SKILL.md) |
+| `seekgoal worklog list` | [seekgoal-worklog](../../seekgoal-worklog/SKILL.md) |
+| `seekgoal worklog pause` | [seekgoal-worklog](../../seekgoal-worklog/SKILL.md) |
+| `seekgoal worklog resume` | [seekgoal-worklog](../../seekgoal-worklog/SKILL.md) |
+| `seekgoal worklog update` | [seekgoal-worklog](../../seekgoal-worklog/SKILL.md) |
 | `seekgoal ws context env list` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
 | `seekgoal ws context env set` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
 | `seekgoal ws context env unset` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
@@ -158,6 +178,7 @@ Hidden machine entry points are listed for completeness, not for direct Agent us
 | `seekgoal ws get` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
 | `seekgoal ws list` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
 | `seekgoal ws map create` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
+| `seekgoal ws map image` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
 | `seekgoal ws map list` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
 | `seekgoal ws map remove` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
 | `seekgoal ws map show` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
@@ -170,6 +191,8 @@ Hidden machine entry points are listed for completeness, not for direct Agent us
 | `seekgoal ws rename` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
 | `seekgoal ws skills list` | [seekgoal-knowledge](../../seekgoal-knowledge/SKILL.md) |
 | `seekgoal ws skills set` | [seekgoal-knowledge](../../seekgoal-knowledge/SKILL.md) |
+| `seekgoal ws summary get` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
+| `seekgoal ws summary update` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
 | `seekgoal ws update` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
 | `seekgoal ws versions create` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |
 | `seekgoal ws versions delete` | [seekgoal-workspace](../../seekgoal-workspace/SKILL.md) |

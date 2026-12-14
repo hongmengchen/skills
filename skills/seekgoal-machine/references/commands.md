@@ -31,11 +31,11 @@ Examples use generic project names for publication.
 
 Install, connect and manage this machine
 
-```text
+``	ext
 seekgoal machine
 ```
 
-```text
+``	ext
       --data-dir string      private state and work directory (default ~/.seekgoal/<profile>)
       --install-dir string   program directory (default per-user installation)
       --profile string       independent machine installation profile (default "canary")
@@ -45,7 +45,7 @@ seekgoal machine
 
 Manage the optional machine-local Codex Home
 
-```text
+``	ext
 seekgoal machine codex-home
 ```
 
@@ -53,7 +53,7 @@ seekgoal machine codex-home
 
 Configure a machine-scoped Codex Home with a safe template
 
-```text
+``	ext
 seekgoal machine codex-home init
 ```
 
@@ -61,11 +61,11 @@ seekgoal machine codex-home init
 
 Download and verify a release; preserve an enrolled machine
 
-```text
+``	ext
 seekgoal machine install [flags]
 ```
 
-```text
+``	ext
       --channel string    channel URL, or canary (default "https://daemon-canary.seekgoal.pages.dev")
       --manifest string   fixed release manifest URL (otherwise use channel pointer)
 ```
@@ -74,7 +74,7 @@ seekgoal machine install [flags]
 
 Download and verify a release for the next machine restart
 
-```text
+``	ext
 seekgoal machine prefetch-update
 ```
 
@@ -84,11 +84,11 @@ Internal service entry point. Use the public lifecycle commands instead.
 
 Restart the user service and verify registration/heartbeat
 
-```text
+``	ext
 seekgoal machine restart [flags]
 ```
 
-```text
+``	ext
       --linger   Linux only: explicitly enable user linger
 ```
 
@@ -96,7 +96,7 @@ seekgoal machine restart [flags]
 
 
 
-```text
+``	ext
 seekgoal machine run
 ```
 
@@ -106,11 +106,11 @@ Internal service entry point. Use the public lifecycle commands instead.
 
 Connect once using a hidden enrollment key; install user autostart
 
-```text
+``	ext
 seekgoal machine setup [flags]
 ```
 
-```text
+``	ext
       --codex-home string   selected Codex Home (must contain config.toml)
       --linger              Linux only: explicitly enable running after logout with loginctl
       --name string         machine display name (default hostname or saved name)
@@ -122,11 +122,11 @@ seekgoal machine setup [flags]
 
 Start user service and verify registration/heartbeat
 
-```text
+``	ext
 seekgoal machine start [flags]
 ```
 
-```text
+``	ext
       --linger   Linux only: explicitly enable user linger
 ```
 
@@ -134,7 +134,7 @@ seekgoal machine start [flags]
 
 Show local registration and actual Daemon readiness
 
-```text
+``	ext
 seekgoal machine status
 ```
 
@@ -142,7 +142,7 @@ seekgoal machine status
 
 Stop only when no pending claims or live sessions exist
 
-```text
+``	ext
 seekgoal machine stop
 ```
 
@@ -150,11 +150,11 @@ seekgoal machine stop
 
 Inspect or upgrade Codex, pnpm and git
 
-```text
+``	ext
 seekgoal machine tools [flags]
 ```
 
-```text
+``	ext
       --install-missing   allow installing tools that are not present
 ```
 
@@ -162,7 +162,7 @@ seekgoal machine tools [flags]
 
 
 
-```text
+``	ext
 seekgoal machine tray
 ```
 
@@ -172,7 +172,7 @@ Internal service entry point. Use the public lifecycle commands instead.
 
 Remove programs and autostart; preserve data and online machine
 
-```text
+``	ext
 seekgoal machine uninstall
 ```
 
@@ -180,11 +180,11 @@ seekgoal machine uninstall
 
 Download and verify a release; preserve an enrolled machine
 
-```text
+``	ext
 seekgoal machine update [flags]
 ```
 
-```text
+``	ext
       --channel string    channel URL, or canary (default "https://daemon-canary.seekgoal.pages.dev")
       --manifest string   fixed release manifest URL (otherwise use channel pointer)
 ```
@@ -193,7 +193,7 @@ seekgoal machine update [flags]
 
 Open the local harness upgrade TUI
 
-```text
+``	ext
 seekgoal tui
 ```
 

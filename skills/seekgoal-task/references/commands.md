@@ -13,6 +13,9 @@ Examples use generic project names for publication.
 - [seekgoal task](#seekgoal-task)
 - [seekgoal task archive](#seekgoal-task-archive)
 - [seekgoal task archive-preview](#seekgoal-task-archive-preview)
+- [seekgoal task commit](#seekgoal-task-commit)
+- [seekgoal task commit add](#seekgoal-task-commit-add)
+- [seekgoal task commit list](#seekgoal-task-commit-list)
 - [seekgoal task create](#seekgoal-task-create)
 - [seekgoal task get](#seekgoal-task-get)
 - [seekgoal task list](#seekgoal-task-list)
@@ -32,7 +35,7 @@ Examples use generic project names for publication.
 
 Tasks
 
-```text
+``	ext
 seekgoal task
 ```
 
@@ -40,11 +43,11 @@ seekgoal task
 
 Archive a Task after reviewing its archive preview
 
-```text
+``	ext
 seekgoal task archive <taskId> [flags]
 ```
 
-```text
+``	ext
       --dry-run          show the archive request without sending it
       --version string   version token returned by task archive-preview
       --yes              confirm after reviewing the archive preview
@@ -54,15 +57,43 @@ seekgoal task archive <taskId> [flags]
 
 Preview the complete archive set and blockers before archiving
 
-```text
+``	ext
 seekgoal task archive-preview <taskId>
+```
+
+## seekgoal task commit
+
+Link pushed GitLab commits as evidence without changing task status
+
+``	ext
+seekgoal task commit
+```
+
+## seekgoal task commit add
+
+Verify and link a full commit SHA to the task
+
+``	ext
+seekgoal task commit add <taskId> <sha> [flags]
+```
+
+``	ext
+      --repository string   SeekGoal repository ID (required)
+```
+
+## seekgoal task commit list
+
+List linked commits, newest first
+
+``	ext
+seekgoal task commit list <taskId>
 ```
 
 ## seekgoal task create
 
 Create a task
 
-```text
+``	ext
 seekgoal task create [flags]
 ```
 
@@ -74,7 +105,7 @@ already created. The Service itself does not deduplicate Task creation.
 --dispatch creates the Task and its first Action in one call instead of a
 follow-up "task run".
 
-```text
+``	ext
       --agent string                  Agent ID for --dispatch
       --auto-delivery                 enable automatic task delivery
       --desc string                   task description
@@ -107,7 +138,7 @@ follow-up "task run".
 
 Show task details (including Actions, delivery operations, merge requests and discussion)
 
-```text
+``	ext
 seekgoal task get <taskId>
 ```
 
@@ -115,11 +146,11 @@ seekgoal task get <taskId>
 
 List tasks
 
-```text
+``	ext
 seekgoal task list [flags]
 ```
 
-```text
+``	ext
       --ws string   workspace ID
 ```
 
@@ -127,11 +158,11 @@ seekgoal task list [flags]
 
 Move a Task to another Workspace
 
-```text
+``	ext
 seekgoal task move <taskId> [flags]
 ```
 
-```text
+``	ext
       --dry-run                 show the request without sending it
       --expected-revision int   content revision to guard the move (read automatically by default)
       --workspace string        target Workspace ID
@@ -141,11 +172,11 @@ seekgoal task move <taskId> [flags]
 
 Restore an archived Task
 
-```text
+``	ext
 seekgoal task restore <taskId> [flags]
 ```
 
-```text
+``	ext
       --dry-run   show the restore request without sending it
 ```
 
@@ -153,11 +184,11 @@ seekgoal task restore <taskId> [flags]
 
 Update task progress (Agent executions require task review to complete)
 
-```text
+``	ext
 seekgoal task status <taskId> <NEW|DISCUSSING|EXECUTING|VALIDATING|BLOCKING|TIMEOUT|CANCELLED|ARCHIVED|DONE> [flags]
 ```
 
-```text
+``	ext
       --dry-run                        show the request without sending it
       --expected-status-revision int   task progress revision to guard the update
       --reason string                  audit reason or acceptance evidence for this progress change
@@ -167,7 +198,7 @@ seekgoal task status <taskId> <NEW|DISCUSSING|EXECUTING|VALIDATING|BLOCKING|TIME
 
 Manage a Task's tags
 
-```text
+``	ext
 seekgoal task tags
 ```
 
@@ -175,11 +206,11 @@ seekgoal task tags
 
 Add a tag to a Task
 
-```text
+``	ext
 seekgoal task tags add <taskId> <tagId> [flags]
 ```
 
-```text
+``	ext
       --dry-run   show the request without sending it
 ```
 
@@ -187,11 +218,11 @@ seekgoal task tags add <taskId> <tagId> [flags]
 
 Remove a tag from a Task
 
-```text
+``	ext
 seekgoal task tags remove <taskId> <tagId> [flags]
 ```
 
-```text
+``	ext
       --dry-run   show the request without sending it
 ```
 
@@ -199,11 +230,11 @@ seekgoal task tags remove <taskId> <tagId> [flags]
 
 Replace the complete Task tag set; omit IDs to clear all tags
 
-```text
+``	ext
 seekgoal task tags set <taskId> [tagId...] [flags]
 ```
 
-```text
+``	ext
       --dry-run   show the request without sending it
 ```
 
@@ -211,11 +242,11 @@ seekgoal task tags set <taskId> [tagId...] [flags]
 
 Update task fields as the logged-in Human
 
-```text
+``	ext
 seekgoal task update <taskId> [flags]
 ```
 
-```text
+``	ext
       --auto-delivery                  enable or disable automatic delivery
       --description string             task description (empty clears it)
       --dry-run                        show the request without sending it
@@ -243,7 +274,7 @@ seekgoal task update <taskId> [flags]
 
 Task discussion (the main way agents take part)
 
-```text
+``	ext
 seekgoal thread
 ```
 
@@ -251,11 +282,11 @@ seekgoal thread
 
 Post to a task discussion (as the configured agent by default)
 
-```text
+``	ext
 seekgoal thread post <taskId> [flags]
 ```
 
-```text
+``	ext
       --agent string        post as this agent
       --human               post as a human
       --image stringArray   upload as a result image and embed it in Markdown (repeatable; only with --result)
@@ -268,6 +299,6 @@ seekgoal thread post <taskId> [flags]
 
 Read a task discussion
 
-```text
+``	ext
 seekgoal thread read <taskId>
 ```

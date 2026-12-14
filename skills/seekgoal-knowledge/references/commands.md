@@ -38,7 +38,7 @@ Examples use generic project names for publication.
 
 Manage company inspiration fragments
 
-```text
+``	ext
 seekgoal knowledge
 ```
 
@@ -46,7 +46,7 @@ seekgoal knowledge
 
 Archive an inspiration fragment
 
-```text
+``	ext
 seekgoal knowledge archive <entryId>
 ```
 
@@ -54,11 +54,11 @@ seekgoal knowledge archive <entryId>
 
 Create an inspiration fragment with Markdown details
 
-```text
+``	ext
 seekgoal knowledge create [flags]
 ```
 
-```text
+``	ext
       --content-file string   Markdown file to read; use - for stdin (defaults to piped stdin)
       --prompt string         optional reusable prompt text
       --prompt-file string    read prompt text from a file
@@ -72,11 +72,11 @@ seekgoal knowledge create [flags]
 
 Read an inspiration fragment
 
-```text
+``	ext
 seekgoal knowledge get <entryId> [flags]
 ```
 
-```text
+``	ext
   -o, --output string   write only the Markdown body to this file
 ```
 
@@ -84,11 +84,11 @@ seekgoal knowledge get <entryId> [flags]
 
 Link an inspiration fragment to related fragments, Agent Skills, or knowledge tags
 
-```text
+``	ext
 seekgoal knowledge link <entryId> [flags]
 ```
 
-```text
+``	ext
       --clear-tags                  remove all knowledge tag links
       --related-entry stringArray   related inspiration fragment ID; repeat for multiple entries
       --related-skill stringArray   related Agent Skill ID; repeat for multiple Skills
@@ -100,11 +100,11 @@ seekgoal knowledge link <entryId> [flags]
 
 List and search company inspiration fragments
 
-```text
+``	ext
 seekgoal knowledge list [flags]
 ```
 
-```text
+``	ext
   -q, --query string    search titles, summaries, Markdown content, and prompts
       --status string   list active or archived entries (default "active")
       --tag string      filter by an exact tag
@@ -115,7 +115,7 @@ seekgoal knowledge list [flags]
 
 Restore an inspiration fragment
 
-```text
+``	ext
 seekgoal knowledge restore <entryId>
 ```
 
@@ -123,7 +123,7 @@ seekgoal knowledge restore <entryId>
 
 Manage company knowledge tags and their explanations
 
-```text
+``	ext
 seekgoal knowledge tag
 ```
 
@@ -131,11 +131,11 @@ seekgoal knowledge tag
 
 Create a company knowledge tag with an explanation
 
-```text
+``	ext
 seekgoal knowledge tag create [flags]
 ```
 
-```text
+``	ext
       --description string   explain what this tag represents and when it applies
       --dry-run              show the request without sending it
       --name string          tag name
@@ -146,13 +146,13 @@ seekgoal knowledge tag create [flags]
 
 Permanently delete an unused knowledge tag
 
-```text
+``	ext
 seekgoal knowledge tag delete <tagId> [flags]
 ```
 
 Delete a knowledge tag only when no inspiration fragments or Agent Skills are linked to it.
 
-```text
+``	ext
       --dry-run         show the request without sending it
       --tenant string   tenant ID (defaults to the signed-in company)
       --yes             confirm permanent deletion
@@ -162,11 +162,11 @@ Delete a knowledge tag only when no inspiration fragments or Agent Skills are li
 
 Read a tag explanation and its linked inspiration fragments and Skills
 
-```text
+``	ext
 seekgoal knowledge tag get <tagId> [flags]
 ```
 
-```text
+``	ext
       --tenant string   tenant ID (defaults to the signed-in company)
 ```
 
@@ -174,11 +174,11 @@ seekgoal knowledge tag get <tagId> [flags]
 
 List company knowledge tags and their explanations
 
-```text
+``	ext
 seekgoal knowledge tag list [flags]
 ```
 
-```text
+``	ext
   -q, --query string    search tag names and explanations
       --tenant string   tenant ID (defaults to the signed-in company)
 ```
@@ -187,11 +187,11 @@ seekgoal knowledge tag list [flags]
 
 Update a tag name or explanation
 
-```text
+``	ext
 seekgoal knowledge tag update <tagId> [flags]
 ```
 
-```text
+``	ext
       --clear-description    remove the explanation
       --description string   replace the explanation
       --dry-run              show the request without sending it
@@ -203,11 +203,11 @@ seekgoal knowledge tag update <tagId> [flags]
 
 Update an inspiration fragment
 
-```text
+``	ext
 seekgoal knowledge update <entryId> [flags]
 ```
 
-```text
+``	ext
       --clear-prompt          remove the prompt
       --clear-source-url      remove the source URL
       --clear-summary         remove the summary
@@ -223,7 +223,7 @@ seekgoal knowledge update <entryId> [flags]
 
 Manage company Agent Skills
 
-```text
+``	ext
 seekgoal skill
 ```
 
@@ -231,11 +231,11 @@ seekgoal skill
 
 Create a company Skill from a standard SKILL.md file
 
-```text
+``	ext
 seekgoal skill create <SKILL.md> [flags]
 ```
 
-```text
+``	ext
       --dry-run           show the request without sending it
       --name string       override the display name (defaults to frontmatter name)
       --slug string       override the Skill slug (defaults to frontmatter name)
@@ -247,13 +247,13 @@ seekgoal skill create <SKILL.md> [flags]
 
 Permanently delete an unused company Skill
 
-```text
+``	ext
 seekgoal skill delete <skillId> [flags]
 ```
 
 Delete a company Skill and its Workspace and knowledge links. The Service refuses deletion when Tasks retain references to its history.
 
-```text
+``	ext
       --dry-run                      show the delete request without sending it
       --expected-updated-at string   Skill updatedAt value to guard the delete (read automatically by default)
       --yes                          confirm deleting this Skill
@@ -263,11 +263,11 @@ Delete a company Skill and its Workspace and knowledge links. The Service refuse
 
 Read an immutable Skill version and print or export it as SKILL.md
 
-```text
+``	ext
 seekgoal skill get <skillId> [flags]
 ```
 
-```text
+``	ext
   -o, --output string   write a standard SKILL.md to this path
       --version int     immutable version number (defaults to latest)
 ```
@@ -276,11 +276,11 @@ seekgoal skill get <skillId> [flags]
 
 List company Agent Skills
 
-```text
+``	ext
 seekgoal skill list [flags]
 ```
 
-```text
+``	ext
       --tag string      filter Skills by an exact tag name
       --tenant string   tenant ID (defaults to the signed-in company)
 ```
@@ -289,11 +289,11 @@ seekgoal skill list [flags]
 
 Update Skill tags or publish a new version from a standard SKILL.md file
 
-```text
+``	ext
 seekgoal skill update <skillId> [SKILL.md] [flags]
 ```
 
-```text
+``	ext
       --clear-tags        remove all tags
       --dry-run           show the request without sending it
       --name string       override the display name (defaults to frontmatter name)
@@ -305,7 +305,7 @@ seekgoal skill update <skillId> [SKILL.md] [flags]
 
 Manage Workspace Agent Skills
 
-```text
+``	ext
 seekgoal ws skills
 ```
 
@@ -313,11 +313,11 @@ seekgoal ws skills
 
 List company Skills and their Workspace enable state
 
-```text
+``	ext
 seekgoal ws skills list [flags]
 ```
 
-```text
+``	ext
       --ws string   workspace ID (defaults to the configured workspace)
 ```
 
@@ -325,11 +325,11 @@ seekgoal ws skills list [flags]
 
 Replace the full set of Skills enabled in this Workspace; omit IDs to clear all
 
-```text
+``	ext
 seekgoal ws skills set [skillId...] [flags]
 ```
 
-```text
+``	ext
       --dry-run     show the request without sending it
       --ws string   workspace ID (defaults to the configured workspace)
 ```

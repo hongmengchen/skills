@@ -41,7 +41,7 @@ Examples use generic project names for publication.
 
 Manage test environments, test accounts and test rounds
 
-```text
+``	ext
 seekgoal test
 ```
 
@@ -59,7 +59,7 @@ feedback status is set by hand after the engineer finishes the work.
 
 Manage the test environments and test accounts of a Workspace
 
-```text
+``	ext
 seekgoal test env
 ```
 
@@ -84,7 +84,7 @@ JSON output ("--json"), pass "--passwords" to "get", or export to a file.
 
 Manage the accounts of a test environment
 
-```text
+``	ext
 seekgoal test env account
 ```
 
@@ -92,7 +92,7 @@ seekgoal test env account
 
 Register one test account under an environment
 
-```text
+``	ext
 seekgoal test env account add <environmentId> [flags]
 ```
 
@@ -101,7 +101,7 @@ Register a test account.
 The password is optional: leave it out when it has not been recorded yet. Use
 --password-stdin to pipe it in without putting it in shell history.
 
-```text
+``	ext
       --display-name string   how testers tell this account apart (required)
       --dry-run               show the request without sending it
       --note string           free-form note
@@ -116,11 +116,11 @@ The password is optional: leave it out when it has not been recorded yet. Use
 
 Delete one test account
 
-```text
+``	ext
 seekgoal test env account delete <environmentId> <accountId> [flags]
 ```
 
-```text
+``	ext
       --yes   confirm deleting the account
 ```
 
@@ -128,11 +128,11 @@ seekgoal test env account delete <environmentId> <accountId> [flags]
 
 Update one test account
 
-```text
+``	ext
 seekgoal test env account update <environmentId> <accountId> [flags]
 ```
 
-```text
+``	ext
       --display-name string   new display name
       --dry-run               show the request without sending it
       --note string           new note; pass "" to clear it
@@ -147,11 +147,11 @@ seekgoal test env account update <environmentId> <accountId> [flags]
 
 Create a test environment
 
-```text
+``	ext
 seekgoal test env create [flags]
 ```
 
-```text
+``	ext
       --address string   where the environment is opened; free text, so a host with a port works
       --dry-run          show the request without sending it
       --name string      environment name (required)
@@ -163,11 +163,11 @@ seekgoal test env create [flags]
 
 Delete a test environment and every account under it
 
-```text
+``	ext
 seekgoal test env delete <environmentId> [flags]
 ```
 
-```text
+``	ext
       --yes   confirm deleting the environment and its accounts
 ```
 
@@ -175,7 +175,7 @@ seekgoal test env delete <environmentId> [flags]
 
 Write one environment and its accounts as an importable JSON file
 
-```text
+``	ext
 seekgoal test env export <environmentId|name> [flags]
 ```
 
@@ -188,7 +188,7 @@ device or Workspace picks up the same address, notes and accounts:
 Passwords are included because signing in on the other device is the point;
 pass --no-passwords to leave them out. Without -o the JSON goes to stdout.
 
-```text
+``	ext
       --no-passwords    leave passwords out of the exported file
   -o, --output string   write the JSON to this file with 0600 permissions instead of stdout
       --ws string       Workspace ID used to look a name up (defaults to the logged-in account's Workspace)
@@ -198,7 +198,7 @@ pass --no-passwords to leave them out. Without -o the JSON goes to stdout.
 
 Read one test environment with its accounts
 
-```text
+``	ext
 seekgoal test env get <environmentId|name> [flags]
 ```
 
@@ -209,7 +209,7 @@ in the Workspace given by --ws, or in the logged-in account's Workspace.
 
 Passwords are hidden unless --passwords or --json is used.
 
-```text
+``	ext
       --passwords   print every account's password as stored
       --ws string   Workspace ID used to look a name up (defaults to the logged-in account's Workspace)
 ```
@@ -218,7 +218,7 @@ Passwords are hidden unless --passwords or --json is used.
 
 Create an environment and its accounts from a JSON file
 
-```text
+``	ext
 seekgoal test env import <file> [flags]
 ```
 
@@ -235,7 +235,7 @@ Create an environment and its accounts from a JSON file shaped like:
 Every account is created in order; the command stops at the first failure and
 reports which account it was.
 
-```text
+``	ext
       --dry-run     show the environment request without sending anything
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
@@ -244,11 +244,11 @@ reports which account it was.
 
 List the test environments of a Workspace
 
-```text
+``	ext
 seekgoal test env list [flags]
 ```
 
-```text
+``	ext
       --q string    search environment names, addresses and notes
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
@@ -257,11 +257,11 @@ seekgoal test env list [flags]
 
 Update a test environment's name, address or notes
 
-```text
+``	ext
 seekgoal test env update <environmentId> [flags]
 ```
 
-```text
+``	ext
       --address string   new address; pass "" to clear it
       --dry-run          show the request without sending it
       --name string      new environment name
@@ -272,7 +272,7 @@ seekgoal test env update <environmentId> [flags]
 
 Manage test rounds
 
-```text
+``	ext
 seekgoal test round
 ```
 
@@ -280,13 +280,13 @@ seekgoal test round
 
 close a test round
 
-```text
+``	ext
 seekgoal test round close <roundId> [flags]
 ```
 
 Only the round status changes; feedback status is never touched.
 
-```text
+``	ext
       --dry-run   show the request without sending it
 ```
 
@@ -294,11 +294,11 @@ Only the round status changes; feedback status is never touched.
 
 Create a test round
 
-```text
+``	ext
 seekgoal test round create [flags]
 ```
 
-```text
+``	ext
       --conclusion string   where the round landed: what was verified and the result (Markdown)
       --dry-run             show the request without sending it
       --goal string         what this round verifies, with which devices and versions (Markdown)
@@ -311,7 +311,7 @@ seekgoal test round create [flags]
 
 Delete a test round
 
-```text
+``	ext
 seekgoal test round delete <roundId> [flags]
 ```
 
@@ -320,7 +320,7 @@ Deleting a round removes its feedback records.
 Implementation Tasks created for SeekGoal feedback are real work and survive the
 round; only the round membership disappears.
 
-```text
+``	ext
       --dry-run   show the request without sending it
       --yes       confirm deleting the round and its feedback
 ```
@@ -329,7 +329,7 @@ round; only the round membership disappears.
 
 Register and track feedback inside a test round
 
-```text
+``	ext
 seekgoal test round feedback
 ```
 
@@ -344,7 +344,7 @@ with "test round feedback update --status" once the engineer finishes.
 
 Register feedback in a round
 
-```text
+``	ext
 seekgoal test round feedback create <roundId> --title <title> [flags]
 ```
 
@@ -354,7 +354,7 @@ Register one feedback in a round.
 round's Workspace; --owner human only records the feedback, so no Task exists and
 the status is set by hand after the work is done.
 
-```text
+``	ext
       --assignee string     the human engineer who owns a --owner human feedback
       --detail string       reproduction steps and evidence (Markdown)
       --dry-run             show the request without sending it
@@ -368,7 +368,7 @@ the status is set by hand after the work is done.
 
 Delete one feedback record
 
-```text
+``	ext
 seekgoal test round feedback delete <roundId> <feedbackId> [flags]
 ```
 
@@ -376,7 +376,7 @@ Delete a feedback record from a round.
 
 A Task created for SeekGoal feedback is real work and is not deleted with it.
 
-```text
+``	ext
       --dry-run   show the request without sending it
       --yes       confirm deleting the feedback record
 ```
@@ -385,11 +385,11 @@ A Task created for SeekGoal feedback is real work and is not deleted with it.
 
 List feedback in a round or across a Workspace
 
-```text
+``	ext
 seekgoal test round feedback list [roundId] [flags]
 ```
 
-```text
+``	ext
       --status string   filter by status: OPEN, IN_PROGRESS, RESOLVED or DISMISSED
       --ws string       Workspace ID (defaults to the logged-in account's Workspace)
 ```
@@ -398,7 +398,7 @@ seekgoal test round feedback list [roundId] [flags]
 
 Update feedback status or details
 
-```text
+``	ext
 seekgoal test round feedback update <roundId> <feedbackId> [flags]
 ```
 
@@ -407,7 +407,7 @@ Update one feedback record.
 Only human-implemented feedback takes --status. SeekGoal feedback follows its
 implementation Task, so the service rejects a manual status.
 
-```text
+``	ext
       --assignee string      the human engineer who owns it
       --detail string        new reproduction and evidence text
       --dry-run              show the request without sending it
@@ -422,7 +422,7 @@ implementation Task, so the service rejects a manual status.
 
 Show a test round with its feedback
 
-```text
+``	ext
 seekgoal test round get <roundId>
 ```
 
@@ -430,11 +430,11 @@ seekgoal test round get <roundId>
 
 List test rounds in a Workspace
 
-```text
+``	ext
 seekgoal test round list [flags]
 ```
 
-```text
+``	ext
       --q string        search round titles and goals
       --status string   filter by status: OPEN or CLOSED
       --ws string       Workspace ID (defaults to the logged-in account's Workspace)
@@ -444,13 +444,13 @@ seekgoal test round list [flags]
 
 reopen a test round
 
-```text
+``	ext
 seekgoal test round reopen <roundId> [flags]
 ```
 
 Only the round status changes; feedback status is never touched.
 
-```text
+``	ext
       --dry-run   show the request without sending it
 ```
 
@@ -458,7 +458,7 @@ Only the round status changes; feedback status is never touched.
 
 Update a round's title, goal or final result
 
-```text
+``	ext
 seekgoal test round update <roundId> [flags]
 ```
 
@@ -468,7 +468,7 @@ Update the round's own description.
 result, which the round page shows above its feedback. Feedback keeps its own
 records and is edited through "test round feedback update".
 
-```text
+``	ext
       --conclusion string   final test result (Markdown); pass "" to clear it
       --dry-run             show the request without sending it
       --goal string         what the round verifies (Markdown); pass "" to clear it

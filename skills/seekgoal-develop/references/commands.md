@@ -11,6 +11,7 @@ Examples use generic project names for publication.
 ## Contents
 
 - [seekgoal dev](#seekgoal-dev)
+- [seekgoal dev bind](#seekgoal-dev-bind)
 - [seekgoal dev plan](#seekgoal-dev-plan)
 - [seekgoal dev plan apply](#seekgoal-dev-plan-apply)
 
@@ -18,15 +19,31 @@ Examples use generic project names for publication.
 
 Publish workspace development rounds for machine-assigned prompts
 
-```text
+``	ext
 seekgoal dev
+```
+
+## seekgoal dev bind
+
+Bind a development task to the desktop agent session running in this directory
+
+``	ext
+seekgoal dev bind <taskId> [flags]
+```
+
+The 开发 page's "复制并绑定" context asks the agent to run this command at the start of a session. The Service resolves the active Codex/Claude session on this machine from its working directory and reuses the 会话 module's live status.
+
+``	ext
+      --cwd string       session working directory (defaults to the current directory)
+      --machine string   machine ID (defaults to this machine's registration)
+      --session string   exact desktop session ID (defaults to the newest active session in cwd)
 ```
 
 ## seekgoal dev plan
 
 Manage development rounds published for the workspace
 
-```text
+``	ext
 seekgoal dev plan
 ```
 
@@ -34,11 +51,11 @@ seekgoal dev plan
 
 Publish or update one development round from a JSON plan
 
-```text
+``	ext
 seekgoal dev plan apply [flags]
 ```
 
-```text
+``	ext
       --file string        read the round plan from this file ('-' reads standard input)
       --workspace string   alias for --ws
       --ws string          workspace ID (defaults to the selected workspace)

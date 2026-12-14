@@ -28,7 +28,7 @@ Examples use generic project names for publication.
 
 Human account sign-in
 
-```text
+``	ext
 seekgoal auth
 ```
 
@@ -36,11 +36,11 @@ seekgoal auth
 
 Sign in through a browser and approve this CLI
 
-```text
+``	ext
 seekgoal auth login [flags]
 ```
 
-```text
+``	ext
       --no-browser   print the authorization address without opening a browser
 ```
 
@@ -48,7 +48,7 @@ seekgoal auth login [flags]
 
 Remove the local Human sign-in credential
 
-```text
+``	ext
 seekgoal auth logout
 ```
 
@@ -56,7 +56,7 @@ seekgoal auth logout
 
 Show the current Human sign-in status
 
-```text
+``	ext
 seekgoal auth status
 ```
 
@@ -64,7 +64,7 @@ seekgoal auth status
 
 Show or save CLI configuration
 
-```text
+``	ext
 seekgoal config
 ```
 
@@ -72,11 +72,11 @@ seekgoal config
 
 Save default connection settings (--url --api-key --tenant --workspace --agent)
 
-```text
+``	ext
 seekgoal config set [flags]
 ```
 
-```text
+``	ext
       --agent string       default agent id (identity used in discussions)
       --api-key string     API key
       --tenant string      default tenant id
@@ -88,7 +88,7 @@ seekgoal config set [flags]
 
 Show the current configuration
 
-```text
+``	ext
 seekgoal config show
 ```
 
@@ -96,7 +96,7 @@ seekgoal config show
 
 Hand a task prompt to another device through the system clipboard
 
-```text
+``	ext
 seekgoal prompt
 ```
 
@@ -104,7 +104,7 @@ seekgoal prompt
 
 Copy a published prompt into this device's system clipboard
 
-```text
+``	ext
 seekgoal prompt copy <code>
 ```
 
@@ -112,11 +112,11 @@ seekgoal prompt copy <code>
 
 Publish a prompt and print the one-line copy command for another device
 
-```text
+``	ext
 seekgoal prompt publish [flags]
 ```
 
-```text
+``	ext
       --file string   read the prompt from this file ('-' reads standard input)
 ```
 
@@ -124,7 +124,7 @@ seekgoal prompt publish [flags]
 
 Tenants
 
-```text
+``	ext
 seekgoal tenant
 ```
 
@@ -132,7 +132,7 @@ seekgoal tenant
 
 List tenants
 
-```text
+``	ext
 seekgoal tenant list
 ```
 
@@ -140,6 +140,6 @@ seekgoal tenant list
 
 Show release version
 
-```text
+``	ext
 seekgoal version
 ```

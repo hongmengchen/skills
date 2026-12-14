@@ -24,7 +24,7 @@ Examples use generic project names for publication.
 
 Query and manage Actions
 
-```text
+``	ext
 seekgoal action
 ```
 
@@ -32,13 +32,13 @@ seekgoal action
 
 Cancel a stuck Action as a Tenant owner
 
-```text
+``	ext
 seekgoal action cancel <actionId> [flags]
 ```
 
 Stop an active Action and record its terminal result. The command uses the logged-in Human identity.
 
-```text
+``	ext
       --dry-run   show the cancellation request without sending it
       --yes       confirm cancelling this Action
 ```
@@ -47,13 +47,13 @@ Stop an active Action and record its terminal result. The command uses the logge
 
 Continue an Action as the logged-in Human
 
-```text
+``	ext
 seekgoal action continue <actionId> [flags]
 ```
 
 Create a follow-up Action that keeps the source Action's Workspace, Provider, environment and directory snapshot while allowing a model override for this run.
 
-```text
+``	ext
       --dry-run           show the request without creating an Action
       --markdown string   optional Markdown source
   -m, --message string    follow-up instruction (required)
@@ -64,7 +64,7 @@ Create a follow-up Action that keeps the source Action's Workspace, Provider, en
 
 Show Action details (including output)
 
-```text
+``	ext
 seekgoal action get <actionId>
 ```
 
@@ -72,11 +72,11 @@ seekgoal action get <actionId>
 
 List a task's Actions (recent tenant Actions when --task is omitted)
 
-```text
+``	ext
 seekgoal action list [flags]
 ```
 
-```text
+``	ext
       --task string   task ID
 ```
 
@@ -84,13 +84,13 @@ seekgoal action list [flags]
 
 Retry a safe Task run preparation failure as the logged-in Human
 
-```text
+``	ext
 seekgoal action retry-preparation <actionId> [flags]
 ```
 
 Create a recovery Action for a Task Action whose run preparation failed safely. The command uses the logged-in Human identity.
 
-```text
+``	ext
       --dry-run             show the request without creating a recovery Action
       --request-id string   stable UUID for safely retrying an uncertain request
 ```
@@ -99,7 +99,7 @@ Create a recovery Action for a Task Action whose run preparation failed safely. 
 
 Wait for an Action to finish and print its result brief
 
-```text
+``	ext
 seekgoal action watch <actionId> [flags]
 ```
 
@@ -108,7 +108,7 @@ Poll one Action until it reaches a terminal state and print a brief an agent can
 Exit codes: 0 succeeded, 3 Action did not succeed, 4 watch timed out,
 5 Action is waiting for human input, 1 any other error.
 
-```text
+``	ext
       --interval duration   polling interval (default 5s)
       --quiet               suppress progress lines
       --timeout duration    maximum time to wait (default 30m0s)
@@ -118,13 +118,13 @@ Exit codes: 0 succeeded, 3 Action did not succeed, 4 watch timed out,
 
 Submit a Tenant owner review for a validating Task
 
-```text
+``	ext
 seekgoal task review <taskId> [flags]
 ```
 
 Submit a Tenant owner review for a Task's latest implementation Action. APPROVED completes the Task only when the Service confirms the current Action and configured verifier.
 
-```text
+``	ext
       --action-id string     latest implementation Action ID
       --comment string       review comment (required for CHANGES_REQUESTED or REJECTED)
       --decision string      review decision: APPROVED, CHANGES_REQUESTED, or REJECTED
@@ -137,7 +137,7 @@ Submit a Tenant owner review for a Task's latest implementation Action. APPROVED
 
 Start a Task run as the logged-in Human
 
-```text
+``	ext
 seekgoal task run <taskId> [flags]
 ```
 
@@ -145,7 +145,7 @@ Aliases: `execute`.
 
 Queue a planning, refinement, or implementation Action for the Task's assigned Agent. The command uses the logged-in Human identity.
 
-```text
+``	ext
       --agent string        override the Task's assigned Agent
       --dry-run             show the request without creating an Action
       --harness string      Harness ID (defaults when the Agent has one Workspace binding)

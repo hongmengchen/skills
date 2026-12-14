@@ -37,7 +37,7 @@ Examples use generic project names for publication.
 
 Manage Agents and their Harness bindings as the logged-in Human
 
-```text
+``	ext
 seekgoal agent
 ```
 
@@ -45,11 +45,11 @@ seekgoal agent
 
 Create a company Agent
 
-```text
+``	ext
 seekgoal agent create [flags]
 ```
 
-```text
+``	ext
       --dry-run         show the request without sending it
       --name string     Agent name
       --tenant string   company ID (defaults to the logged-in account's company)
@@ -59,11 +59,11 @@ seekgoal agent create [flags]
 
 Delete an Agent
 
-```text
+``	ext
 seekgoal agent delete <agentId> [flags]
 ```
 
-```text
+``	ext
       --dry-run   show the request without sending it
       --yes       confirm deleting the Agent
 ```
@@ -72,7 +72,7 @@ seekgoal agent delete <agentId> [flags]
 
 Show Agent details
 
-```text
+``	ext
 seekgoal agent get <agentId>
 ```
 
@@ -80,7 +80,7 @@ seekgoal agent get <agentId>
 
 Manage an Agent's Harness bindings
 
-```text
+``	ext
 seekgoal agent harness
 ```
 
@@ -88,11 +88,11 @@ seekgoal agent harness
 
 Bind an Agent to a Harness in a Workspace
 
-```text
+``	ext
 seekgoal agent harness add <agentId> [flags]
 ```
 
-```text
+``	ext
       --cwd string         local working directory
       --dry-run            show the request without sending it
       --harness string     Harness ID
@@ -105,7 +105,7 @@ seekgoal agent harness add <agentId> [flags]
 
 List an Agent's Harness bindings
 
-```text
+``	ext
 seekgoal agent harness list <agentId>
 ```
 
@@ -113,11 +113,11 @@ seekgoal agent harness list <agentId>
 
 Remove a Harness binding from an Agent
 
-```text
+``	ext
 seekgoal agent harness remove <agentId> <bindingId> [flags]
 ```
 
-```text
+``	ext
       --dry-run   show the request without sending it
       --yes       confirm removing the binding
 ```
@@ -126,11 +126,11 @@ seekgoal agent harness remove <agentId> <bindingId> [flags]
 
 Update an Agent's Harness binding
 
-```text
+``	ext
 seekgoal agent harness update <agentId> <bindingId> [flags]
 ```
 
-```text
+``	ext
       --cwd string         new working directory
       --dry-run            show the request without sending it
       --model string       new default model
@@ -142,11 +142,11 @@ seekgoal agent harness update <agentId> <bindingId> [flags]
 
 List company Agents
 
-```text
+``	ext
 seekgoal agent list [flags]
 ```
 
-```text
+``	ext
       --tenant string   company ID (defaults to the logged-in account's company)
 ```
 
@@ -154,11 +154,11 @@ seekgoal agent list [flags]
 
 Rename an Agent
 
-```text
+``	ext
 seekgoal agent update <agentId> [flags]
 ```
 
-```text
+``	ext
       --dry-run       show the request without sending it
       --name string   new Agent name
 ```
@@ -167,7 +167,7 @@ seekgoal agent update <agentId> [flags]
 
 Harness realtime status
 
-```text
+``	ext
 seekgoal harness
 ```
 
@@ -175,11 +175,11 @@ seekgoal harness
 
 List company machines and their Harnesses for execution selection
 
-```text
+``	ext
 seekgoal harness list [flags]
 ```
 
-```text
+``	ext
       --kind string     filter by Harness kind, for example CODEX
       --machines        show machine rows instead of Harness rows
       --tenant string   company ID (defaults to the logged-in account's company)
@@ -189,11 +189,11 @@ seekgoal harness list [flags]
 
 Query harness realtime status (latest Redis snapshot; all harnesses by default)
 
-```text
+``	ext
 seekgoal harness realtime [harnessId] [flags]
 ```
 
-```text
+``	ext
       --machine string   filter by machine
       --tenant string    filter by tenant
 ```
@@ -202,7 +202,7 @@ seekgoal harness realtime [harnessId] [flags]
 
 Manage company Repositories as the logged-in Human
 
-```text
+``	ext
 seekgoal repository
 ```
 
@@ -212,7 +212,7 @@ Aliases: `repo`.
 
 Inspect remote branches and delete the merged ones nobody uses
 
-```text
+``	ext
 seekgoal repository branch
 ```
 
@@ -222,7 +222,7 @@ Aliases: `branches`.
 
 Delete the merged remote branches a scan reports as safe
 
-```text
+``	ext
 seekgoal repository branch clean [flags]
 ```
 
@@ -230,7 +230,7 @@ Deletes only branches GitLab confirms are fully merged into the development base
 merge request and no running or unfinished task. Every branch is re-checked server-side before
 deletion. Without --yes it only prints the plan.
 
-```text
+``	ext
       --limit int             delete at most this many branches (0 means all)
       --older-than-days int   only delete branches whose tip is at least this old
       --repo string           Repository ID or name
@@ -242,7 +242,7 @@ deletion. Without --yes it only prints the plan.
 
 List remote branches that are safe to delete, and why the rest are kept
 
-```text
+``	ext
 seekgoal repository branch scan [flags]
 ```
 
@@ -250,7 +250,7 @@ Read-only. A branch is reported as deletable only when GitLab confirms it is ful
 Repository development baseline, it has no open merge request, and no running or unfinished
 SeekGoal task or execution still uses it.
 
-```text
+``	ext
       --repo string     Repository ID or name
       --show-skipped    also list every kept branch and its reason
       --tenant string   company ID (defaults to the logged-in account's company)
@@ -260,11 +260,11 @@ SeekGoal task or execution still uses it.
 
 Register a GitLab Repository
 
-```text
+``	ext
 seekgoal repository create [flags]
 ```
 
-```text
+``	ext
       --display-name string       human-readable Repository name
       --dry-run                   show the request without sending it or reading a token
       --gitlab-project-id int     GitLab project ID
@@ -278,11 +278,11 @@ seekgoal repository create [flags]
 
 Remove a company Repository
 
-```text
+``	ext
 seekgoal repository delete <repositoryId> [flags]
 ```
 
-```text
+``	ext
       --dry-run   show the request without sending it
       --yes       confirm deleting the Repository
 ```
@@ -291,11 +291,11 @@ seekgoal repository delete <repositoryId> [flags]
 
 List company Repositories
 
-```text
+``	ext
 seekgoal repository list [flags]
 ```
 
-```text
+``	ext
       --tenant string   company ID (defaults to the logged-in account's company)
 ```
 
@@ -303,11 +303,11 @@ seekgoal repository list [flags]
 
 Update Repository settings or rotate its token
 
-```text
+``	ext
 seekgoal repository update <repositoryId> [flags]
 ```
 
-```text
+``	ext
       --base-branch string        development baseline branch
       --branch-cleanup-enabled    enable or disable stale branch cleanup
       --display-name string       new display name

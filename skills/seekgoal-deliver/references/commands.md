@@ -32,7 +32,7 @@ Examples use generic project names for publication.
 
 Run the controlled delivery operation for an Action
 
-```text
+``	ext
 seekgoal action ops <actionId> [commit|push|commit-and-push] [flags]
 ```
 
@@ -42,7 +42,7 @@ Delivery is a Daemon-executed git operation, not something the executing agent
 may do itself. The Service re-checks the latest Action, revisions, verification
 evidence and repository delivery-check requirements before accepting it.
 
-```text
+``	ext
       --allow-missing-delivery-check   accept a missing repository delivery-check entry
       --dry-run                        show the request without sending it
       --list                           list this Action's operations instead of queueing one
@@ -56,7 +56,7 @@ evidence and repository delivery-check requirements before accepting it.
 
 Check, sync or resolve the Task's development baseline
 
-```text
+``	ext
 seekgoal task conflict
 ```
 
@@ -70,7 +70,7 @@ Action on the same Agent, Harness and Session as the original work.
 
 Compare the Task branch with its development baseline
 
-```text
+``	ext
 seekgoal task conflict check <taskId> [flags]
 ```
 
@@ -79,7 +79,7 @@ Queue a baseline check and report ahead/behind counts and conflicting files.
 Exit codes: 0 no conflict, 7 conflicts found, 3 the check failed,
 4 waiting timed out, 1 any other error.
 
-```text
+``	ext
       --interval duration   polling interval (default 5s)
       --timeout duration    maximum time to wait (default 5m0s)
       --wait                wait for the Machine to finish the comparison (default true)
@@ -89,7 +89,7 @@ Exit codes: 0 no conflict, 7 conflicts found, 3 the check failed,
 
 Start an Agent Action that resolves the Task branch's baseline conflicts
 
-```text
+``	ext
 seekgoal task conflict resolve <taskId> [flags]
 ```
 
@@ -106,7 +106,7 @@ push:
 Exit codes: 0 resolved, 3 the continuation Action failed, 4 waiting timed out,
 5 the Action needs human input, 10 needs --yes.
 
-```text
+``	ext
       --action string       Action to continue (default: the Task's latest relevant Action)
       --dry-run             show the request without sending it
       --interval duration   polling interval (default 5s)
@@ -119,7 +119,7 @@ Exit codes: 0 resolved, 3 the continuation Action failed, 4 waiting timed out,
 
 Update the Task branch onto a baseline it does not conflict with
 
-```text
+``	ext
 seekgoal task conflict sync <taskId> [flags]
 ```
 
@@ -132,7 +132,7 @@ Only a completed check without conflicts can be synced; run
 Exit codes: 0 synchronized, 3 the continuation Action failed, 4 waiting timed out,
 5 the Action needs human input, 10 needs --yes.
 
-```text
+``	ext
       --action string       Action to continue (default: the Task's latest relevant Action)
       --dry-run             show the request without sending it
       --interval duration   polling interval (default 5s)
@@ -145,7 +145,7 @@ Exit codes: 0 synchronized, 3 the continuation Action failed, 4 waiting timed ou
 
 Deliver a workspace-context Task's checkout and open its merge request
 
-```text
+``	ext
 seekgoal task delivery
 ```
 
@@ -170,7 +170,7 @@ input), 6 no deliverable checkout or the Service rejected the state,
 
 Show deliverable repositories, blockers and delivery records
 
-```text
+``	ext
 seekgoal task delivery list <taskId>
 ```
 
@@ -178,11 +178,11 @@ seekgoal task delivery list <taskId>
 
 Ask the original Agent session to fix the merge request's pipeline
 
-```text
+``	ext
 seekgoal task delivery repair-ci <taskId> <deliveryId> [flags]
 ```
 
-```text
+``	ext
       --dry-run             show the request without sending it
       --interval duration   polling interval with --wait (default 3s)
       --timeout duration    maximum time to wait with --wait (default 20m0s)
@@ -194,11 +194,11 @@ seekgoal task delivery repair-ci <taskId> <deliveryId> [flags]
 
 Ask the original Agent session to resolve the merge request's conflicts
 
-```text
+``	ext
 seekgoal task delivery repair-conflicts <taskId> <deliveryId> [flags]
 ```
 
-```text
+``	ext
       --dry-run             show the request without sending it
       --interval duration   polling interval with --wait (default 3s)
       --timeout duration    maximum time to wait with --wait (default 20m0s)
@@ -210,11 +210,11 @@ seekgoal task delivery repair-conflicts <taskId> <deliveryId> [flags]
 
 Retry a paused delivery from its frozen checkout
 
-```text
+``	ext
 seekgoal task delivery retry <taskId> <deliveryId> [flags]
 ```
 
-```text
+``	ext
       --dry-run             show the request without sending it
       --interval duration   polling interval with --wait (default 3s)
       --timeout duration    maximum time to wait with --wait (default 20m0s)
@@ -226,7 +226,7 @@ seekgoal task delivery retry <taskId> <deliveryId> [flags]
 
 Freeze a deliverable checkout, commit it and open its merge request
 
-```text
+``	ext
 seekgoal task delivery start <taskId> [flags]
 ```
 
@@ -239,7 +239,7 @@ deliverable it must be named. --snapshot must match the reported checkout.
 The request ID is derived from the Task, Action and repository, so re-running
 the same command returns the confirmed delivery instead of a second one.
 
-```text
+``	ext
       --action string        Action that reported the checkout (default: the frozen latest IMPLEMENT)
       --description string   merge request description (default: the Task description)
       --dry-run              show the request without sending it
@@ -257,7 +257,7 @@ the same command returns the confirmed delivery instead of a second one.
 
 List everything that still blocks the Task's delivery
 
-```text
+``	ext
 seekgoal task delivery-preflight <taskId> [flags]
 ```
 
@@ -266,7 +266,7 @@ Check the delivery preconditions locally before queueing a delivery operation.
 The report is advisory: the Service re-checks everything when the operation is
 created. Exit code 6 means at least one blocking check failed.
 
-```text
+``	ext
       --action string   check this Action instead of the latest IMPLEMENT
 ```
 
@@ -274,7 +274,7 @@ created. Exit code 6 means at least one blocking check failed.
 
 Create, list, refresh and merge a Task's merge request
 
-```text
+``	ext
 seekgoal task mr
 ```
 
@@ -282,11 +282,11 @@ seekgoal task mr
 
 Open the Task's merge request from a successful push
 
-```text
+``	ext
 seekgoal task mr create <taskId> [flags]
 ```
 
-```text
+``	ext
       --action string           resolve the latest successful push from this Action
       --description string      merge request description
       --dry-run                 show the request without sending it
@@ -298,7 +298,7 @@ seekgoal task mr create <taskId> [flags]
 
 List the Task's merge requests with CI and conflict state
 
-```text
+``	ext
 seekgoal task mr list <taskId>
 ```
 
@@ -306,7 +306,7 @@ seekgoal task mr list <taskId>
 
 Merge the Task's delivered merge request into the baseline
 
-```text
+``	ext
 seekgoal task mr merge <taskId> [flags]
 ```
 
@@ -323,7 +323,7 @@ Exit codes: 0 merged, 3 baseline CI finished without success, 4 --wait timed out
 5 baseline CI waits for a manual job, 8 the merge is not possible right now
 (conflicts, red or missing CI, not mergeable, or the Task is busy), 10 needs --yes.
 
-```text
+``	ext
       --dry-run                show the request without sending it
       --interval duration      baseline CI polling interval with --wait (default 15s)
       --merge-request string   merge request ID (default: the Task's only open merge request)
@@ -336,10 +336,10 @@ Exit codes: 0 merged, 3 baseline CI finished without success, 4 --wait timed out
 
 Refresh one merge request's CI, approval and conflict state
 
-```text
+``	ext
 seekgoal task mr refresh <mergeRequestId> [flags]
 ```
 
-```text
+``	ext
       --background   only read the persisted observation
 ```

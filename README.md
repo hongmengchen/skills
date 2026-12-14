@@ -65,65 +65,18 @@ npx skills add hongmengchen/skills --skill 'seekgoal-*' --global
 
 ## SeekGoal 源头与发布规则
 
-**SeekGoal 项目内的 `.agents/skills` 是唯一编辑源；本仓库只是公开分发副本。**
-修改先在内部 SeekGoal 项目完成，检查命令覆盖和模拟用例并提交，再手动同步。
-不要在此副本或全局安装目录直接维护 SeekGoal 技能。
+公司 SeekGoal 仓库默认分支的 `.agents/skills` 与 `.agents/seekgoal-cli-skills.json` 是 SeekGoal 系列技能的唯一维护源。个人仓库的 `skills/seekgoal-*` 是通过 skills.sh 安装后生成的分发副本。其他技能仍在本仓库维护。
 
-在 SeekGoal 仓库的 `go` 目录生成、验证命令参考：
-
-```sh
-go run ./cmd/skill-docs
-go test ./cmd/skill-docs
-go run ./cmd/skill-docs --check
-```
-
-发布仓库维护的是普通、可审查的技能目录，**不在此仓库运行 skills.sh 安装来维护副本**。
-skills.sh 的 `skills-lock.json` 用于 Agent 的安装环境；这里用 Git 提交和
-`seekgoal-skills.json` 记录源版本，避免出现隐藏安装目录和两份技能。
-
-先将源改动提交并推送到内部 SeekGoal GitLab。然后在本仓库手动同步（PowerShell 7）：
+PowerShell 7 中执行以下命令，使用已配置的 GitLab SSH 权限检出默认分支，通过 skills.sh 安装清单内全部技能，再更新分发副本和来源版本记录。
 
 ```powershell
-glab auth login --hostname <company-gitlab-host>
-./scripts/sync-seekgoal-skills.ps1 -GitLabHost <company-gitlab-host>
+pwsh -File ./scripts/install-seekgoal-skills.ps1
+npm run build
 ```
 
-已有 glab 登录时无需再次登录。脚本通过 glab 的现有认证读取 GitLab，既不读取 token，
-也不将其写入仓库。`-Project` 默认为 `sought/seekgoal`，`-Ref` 省略时读取远端默认分支；
-如需同步已推送的开发分支或固定提交，可显式指定 `-Ref <ref>`。
+同步后检查差异并提交发布。源头删除文件时脚本会停止并列出差异，避免覆盖或删除本地独有文件。临时目录会在命令完成时显示，确认不再需要时可自行清理。
 
-脚本先把分支解析成固定 SHA，再分页读取清单内技能的全部文件并校验校验和。
-只有 [seekgoal-skills.json](seekgoal-skills.json) 中批准的 11 项会被更新；
-远端新增技能不会自动扩大范围，远端缺少批准技能或清单时会停止。
-现有副本中已被源删除的文件会随对应技能更新一同移除，其他技能保持原样。
-
-有本地 SeekGoal 修改时停止；其他技能的未提交修改不阻塞同步，也不会被改动。
-全部下载完成后才替换目录，替换失败会回滚；回滚失败则保留备份并报告路径。
-技能内容不变时不触碰文件或版本记录，不因无关的源提交制造发布变更。
-旧版记录首次成功同步时会一次性补齐以下字段：
-
-- `sourceRef`：选择的分支、标签或提交；
-- `sourceRevision`：真正读取的完整源提交 SHA；
-- `skills`：本仓库批准同步的技能清单；
-- `skillHashes`：各技能的 SHA-256 内容摘要，覆盖按路径排序的全部文件及各文件 SHA-256。
-
-摘要用于检测发布内容变化，与 skills.sh 安装锁的 `computedHash` 是不同字段。
-脚本不会用本地 checkout 回退，必须先把这套技能的源清单与文件推送到所选远端 ref。
-若套件尚未合入默认分支，可使用 `-Ref codex/seekgoal-cli-skills` 同步已发布的源分支；
-合入后省略 `-Ref` 即读取默认分支。
-
-同步只准备工作区，不自动提交或推送。核对公开 diff 后提交发布：
-
-```sh
-git diff --stat
-git diff -- seekgoal-skills.json
-git add -- seekgoal-skills.json skills/seekgoal-*
-git commit -m "docs(skills): sync SeekGoal CLI skills"
-git push
-```
-
-检查内容没有公司机器、内网地址、账号、客户资料或凭据。源提交记录不表示该分支已合入主线。
-同步脚本的隔离检查可运行 `pwsh -File ./scripts/test-sync-seekgoal-skills.ps1`，不访问真实 GitLab。
+公司仓库中使用 `go -C go run ./cmd/skill-docs` 更新命令参考，并通过 `go -C go test ./cmd/skill-docs` 与 `go -C go run ./cmd/skill-docs --check` 验证。
 
 ## 仓库检查
 

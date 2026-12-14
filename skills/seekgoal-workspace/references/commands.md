@@ -48,6 +48,7 @@ Examples use generic project names for publication.
 - [seekgoal ws list](#seekgoal-ws-list)
 - [seekgoal ws map](#seekgoal-ws-map)
 - [seekgoal ws map create](#seekgoal-ws-map-create)
+- [seekgoal ws map image](#seekgoal-ws-map-image)
 - [seekgoal ws map list](#seekgoal-ws-map-list)
 - [seekgoal ws map remove](#seekgoal-ws-map-remove)
 - [seekgoal ws map show](#seekgoal-ws-map-show)
@@ -59,6 +60,9 @@ Examples use generic project names for publication.
 - [seekgoal ws reference remove](#seekgoal-ws-reference-remove)
 - [seekgoal ws reference update](#seekgoal-ws-reference-update)
 - [seekgoal ws rename](#seekgoal-ws-rename)
+- [seekgoal ws summary](#seekgoal-ws-summary)
+- [seekgoal ws summary get](#seekgoal-ws-summary-get)
+- [seekgoal ws summary update](#seekgoal-ws-summary-update)
 - [seekgoal ws update](#seekgoal-ws-update)
 - [seekgoal ws versions](#seekgoal-ws-versions)
 - [seekgoal ws versions create](#seekgoal-ws-versions-create)
@@ -73,7 +77,7 @@ Examples use generic project names for publication.
 
 Inspect or update the company Codex Provider baseline as the logged-in Human
 
-```text
+``	ext
 seekgoal provider
 ```
 
@@ -81,7 +85,7 @@ seekgoal provider
 
 Manage company Provider environment variables
 
-```text
+``	ext
 seekgoal provider env
 ```
 
@@ -89,11 +93,11 @@ seekgoal provider env
 
 Set one company Provider environment variable without reading other values
 
-```text
+``	ext
 seekgoal provider env set <NAME> [flags]
 ```
 
-```text
+``	ext
       --dry-run            show the request without sending it
       --tenant string      tenant ID (defaults to the logged-in account's tenant)
       --value string       plain-text value (prefer --value-env or --value-stdin for secrets)
@@ -105,11 +109,11 @@ seekgoal provider env set <NAME> [flags]
 
 Remove one company Provider environment variable
 
-```text
+``	ext
 seekgoal provider env unset <NAME> [flags]
 ```
 
-```text
+``	ext
       --dry-run         show the request without sending it
       --tenant string   tenant ID (defaults to the logged-in account's tenant)
 ```
@@ -118,11 +122,11 @@ seekgoal provider env unset <NAME> [flags]
 
 Show the company config.toml template and configured environment variable names
 
-```text
+``	ext
 seekgoal provider show [flags]
 ```
 
-```text
+``	ext
       --tenant string   tenant ID (defaults to the logged-in account's tenant)
 ```
 
@@ -130,7 +134,7 @@ seekgoal provider show [flags]
 
 Manage the company config.toml template
 
-```text
+``	ext
 seekgoal provider template
 ```
 
@@ -138,11 +142,11 @@ seekgoal provider template
 
 Clear the company config.toml template while keeping provider environment variables
 
-```text
+``	ext
 seekgoal provider template clear [flags]
 ```
 
-```text
+``	ext
       --dry-run         show the request without sending it
       --tenant string   tenant ID (defaults to the logged-in account's tenant)
 ```
@@ -151,11 +155,11 @@ seekgoal provider template clear [flags]
 
 Replace the company config.toml template from a file or stdin
 
-```text
+``	ext
 seekgoal provider template set [flags]
 ```
 
-```text
+``	ext
       --dry-run         show the request without sending it
       --file string     read the template from this file (- for stdin)
       --stdin           read the template from stdin
@@ -166,7 +170,7 @@ seekgoal provider template set [flags]
 
 Workspaces
 
-```text
+``	ext
 seekgoal ws
 ```
 
@@ -174,7 +178,7 @@ seekgoal ws
 
 Manage Workspace repositories, Provider, model and environment settings as the logged-in Human
 
-```text
+``	ext
 seekgoal ws context
 ```
 
@@ -182,7 +186,7 @@ seekgoal ws context
 
 Manage the Workspace environment variables
 
-```text
+``	ext
 seekgoal ws context env
 ```
 
@@ -190,11 +194,11 @@ seekgoal ws context env
 
 List environment variable names and their configured state (secrets are never printed)
 
-```text
+``	ext
 seekgoal ws context env list [flags]
 ```
 
-```text
+``	ext
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
 
@@ -202,11 +206,11 @@ seekgoal ws context env list [flags]
 
 Set a Workspace environment variable; secret values must come from stdin or a local environment variable
 
-```text
+``	ext
 seekgoal ws context env set <NAME> [flags]
 ```
 
-```text
+``	ext
       --dry-run            show the request without sending it
       --secret             store as a secret (default true; use --secret=false for plain text) (default true)
       --value string       plain-text value (never use for secrets)
@@ -219,11 +223,11 @@ seekgoal ws context env set <NAME> [flags]
 
 Remove Workspace environment variables
 
-```text
+``	ext
 seekgoal ws context env unset <NAME...> [flags]
 ```
 
-```text
+``	ext
       --dry-run     show the request without sending it
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
@@ -232,7 +236,7 @@ seekgoal ws context env unset <NAME...> [flags]
 
 Manage the Workspace project instructions
 
-```text
+``	ext
 seekgoal ws context instructions
 ```
 
@@ -240,11 +244,11 @@ seekgoal ws context instructions
 
 Clear the Workspace instructions
 
-```text
+``	ext
 seekgoal ws context instructions clear [flags]
 ```
 
-```text
+``	ext
       --dry-run     show the request without sending it
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
@@ -253,11 +257,11 @@ seekgoal ws context instructions clear [flags]
 
 Replace the Workspace instructions from a file or stdin
 
-```text
+``	ext
 seekgoal ws context instructions set [flags]
 ```
 
-```text
+``	ext
       --dry-run       show the request without sending it
       --file string   read instructions from this file (- for stdin)
       --stdin         read instructions from stdin
@@ -268,11 +272,11 @@ seekgoal ws context instructions set [flags]
 
 Print the saved Workspace instructions
 
-```text
+``	ext
 seekgoal ws context instructions show [flags]
 ```
 
-```text
+``	ext
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
 
@@ -280,7 +284,7 @@ seekgoal ws context instructions show [flags]
 
 Manage the Workspace model candidate list
 
-```text
+``	ext
 seekgoal ws context models
 ```
 
@@ -288,11 +292,11 @@ seekgoal ws context models
 
 Add models to the candidate list (idempotent)
 
-```text
+``	ext
 seekgoal ws context models add <model...> [flags]
 ```
 
-```text
+``	ext
       --dry-run     show the request without sending it
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
@@ -301,11 +305,11 @@ seekgoal ws context models add <model...> [flags]
 
 List candidate models
 
-```text
+``	ext
 seekgoal ws context models list [flags]
 ```
 
-```text
+``	ext
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
 
@@ -313,11 +317,11 @@ seekgoal ws context models list [flags]
 
 Remove models from the candidate list (idempotent)
 
-```text
+``	ext
 seekgoal ws context models remove <model...> [flags]
 ```
 
-```text
+``	ext
       --dry-run     show the request without sending it
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
@@ -326,11 +330,11 @@ seekgoal ws context models remove <model...> [flags]
 
 Replace the candidate model list; omit models to clear it
 
-```text
+``	ext
 seekgoal ws context models set [model...] [flags]
 ```
 
-```text
+``	ext
       --dry-run     show the request without sending it
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
@@ -339,7 +343,7 @@ seekgoal ws context models set [model...] [flags]
 
 Manage the Workspace Codex config.toml overlay
 
-```text
+``	ext
 seekgoal ws context provider
 ```
 
@@ -347,11 +351,11 @@ seekgoal ws context provider
 
 Remove the Workspace provider overlay and inherit the company baseline
 
-```text
+``	ext
 seekgoal ws context provider clear [flags]
 ```
 
-```text
+``	ext
       --dry-run     show the request without sending it
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
@@ -360,11 +364,11 @@ seekgoal ws context provider clear [flags]
 
 Replace the provider overlay from a file or stdin
 
-```text
+``	ext
 seekgoal ws context provider set [flags]
 ```
 
-```text
+``	ext
       --dry-run       show the request without sending it
       --file string   read the provider overlay from this file (- for stdin)
       --stdin         read the provider overlay from stdin
@@ -375,11 +379,11 @@ seekgoal ws context provider set [flags]
 
 Print the saved provider overlay
 
-```text
+``	ext
 seekgoal ws context provider show [flags]
 ```
 
-```text
+``	ext
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
 
@@ -387,7 +391,7 @@ seekgoal ws context provider show [flags]
 
 Manage the Workspace repository selection and default entry
 
-```text
+``	ext
 seekgoal ws context repositories
 ```
 
@@ -397,11 +401,11 @@ Aliases: `repos`.
 
 Add repositories to the Workspace selection (idempotent)
 
-```text
+``	ext
 seekgoal ws context repositories add <repositoryId...> [flags]
 ```
 
-```text
+``	ext
       --dry-run          show the request without sending it
       --primary string   Repository ID used as the default entry
       --ws string        Workspace ID (defaults to the logged-in account's Workspace)
@@ -411,11 +415,11 @@ seekgoal ws context repositories add <repositoryId...> [flags]
 
 List the repositories selected by the Workspace
 
-```text
+``	ext
 seekgoal ws context repositories list [flags]
 ```
 
-```text
+``	ext
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
 
@@ -423,11 +427,11 @@ seekgoal ws context repositories list [flags]
 
 Remove repositories from the Workspace selection (idempotent)
 
-```text
+``	ext
 seekgoal ws context repositories remove <repositoryId...> [flags]
 ```
 
-```text
+``	ext
       --dry-run     show the request without sending it
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
@@ -436,11 +440,11 @@ seekgoal ws context repositories remove <repositoryId...> [flags]
 
 Replace the repository selection; omit repositories to unbind all
 
-```text
+``	ext
 seekgoal ws context repositories set [repositoryId...] [flags]
 ```
 
-```text
+``	ext
       --dry-run          show the request without sending it
       --primary string   Repository ID used as the default entry
       --ws string        Workspace ID (defaults to the logged-in account's Workspace)
@@ -450,11 +454,11 @@ seekgoal ws context repositories set [repositoryId...] [flags]
 
 Show the saved Workspace context
 
-```text
+``	ext
 seekgoal ws context show [flags]
 ```
 
-```text
+``	ext
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
 
@@ -462,11 +466,11 @@ seekgoal ws context show [flags]
 
 Create a Workspace as the logged-in Human
 
-```text
+``	ext
 seekgoal ws create [flags]
 ```
 
-```text
+``	ext
       --description string   Workspace description
       --dry-run              show the request without sending it
       --name string          Workspace name
@@ -478,11 +482,11 @@ seekgoal ws create [flags]
 
 Show one Workspace's basic information
 
-```text
+``	ext
 seekgoal ws get <workspaceId> [flags]
 ```
 
-```text
+``	ext
       --tenant string   company ID (defaults to the logged-in account's company)
 ```
 
@@ -490,11 +494,11 @@ seekgoal ws get <workspaceId> [flags]
 
 List workspaces
 
-```text
+``	ext
 seekgoal ws list [flags]
 ```
 
-```text
+``	ext
       --tenant string   tenant ID
 ```
 
@@ -502,7 +506,7 @@ seekgoal ws list [flags]
 
 Workspace mind maps for grooming requirements
 
-```text
+``	ext
 seekgoal ws map
 ```
 
@@ -514,16 +518,17 @@ title unless --title says otherwise. The App renders the result; agents read,
 revise and re-upload the outline with "seekgoal ws map show".
 
 A business flowchart keeps that tree as its main path and adds process detail:
-append "{code|tag|subtitle|edgeLabel|虚线}" to a node line, and put a fenced
-"flow" block at the top with legend, notes, a footer, and extra arrows such as
-"B07 -> B08 : 允许继续" or "B03 ~> B01 : 补料后重查". See
-docs/mind-map-flowcharts.md for the full syntax.
+append "{code|tag|subtitle|edgeLabel|order=3|虚线}" to a node line, and put a
+fenced "flow" block at the top with legend, notes, a footer, and extra arrows
+such as "B07 -> B08 : 允许继续" or "B03 ~> B01 : 补料后重查". Bind the original
+picture with "ws map image <mapId> --file <image>"; the App shows it beside the
+canvas. See docs/mind-map-flowcharts.md for the full syntax.
 
 ## seekgoal ws map create
 
 Create a mind map from a Markdown outline
 
-```text
+``	ext
 seekgoal ws map create --title <title> --file <outline.md|-> [flags]
 ```
 
@@ -532,7 +537,7 @@ Create a mind map from a Markdown outline.
 --title is the map's name and its root node. Pass "-" as --file to read the
 outline from stdin.
 
-```text
+``	ext
       --dry-run          show the request without sending it
       --file string      Markdown outline file, or - for stdin
       --summary string   one line about what the map covers
@@ -540,15 +545,37 @@ outline from stdin.
       --ws string        workspace ID
 ```
 
+## seekgoal ws map image
+
+Bind an original picture to a mind map, shown beside its canvas
+
+``	ext
+seekgoal ws map image <mapId> --file <image> [--alt <text>] | --clear [flags]
+```
+
+Bind one picture to a map, or remove it with --clear.
+
+The picture is uploaded as a public Workspace attachment (three-stage upload),
+then stored on the map, so the App can show it next to the generated flowchart.
+Replacing the outline with "ws map update --file" keeps the bound picture.
+
+``	ext
+      --alt string    alternative text shown when the image cannot load
+      --clear         remove the picture bound to the map
+      --dry-run       show the request without sending it
+      --file string   image file to upload (png, jpeg, gif, webp, bmp, tiff or svg)
+      --ws string     workspace ID
+```
+
 ## seekgoal ws map list
 
 List a Workspace's mind maps, most recently updated first
 
-```text
+``	ext
 seekgoal ws map list [flags]
 ```
 
-```text
+``	ext
       --ws string   workspace ID
 ```
 
@@ -556,11 +583,11 @@ seekgoal ws map list [flags]
 
 Delete a mind map
 
-```text
+``	ext
 seekgoal ws map remove <mapId> [flags]
 ```
 
-```text
+``	ext
       --dry-run     show the request without sending it
       --ws string   workspace ID
 ```
@@ -569,7 +596,7 @@ seekgoal ws map remove <mapId> [flags]
 
 Print a mind map as a Markdown outline (edit it, then pass it to update)
 
-```text
+``	ext
 seekgoal ws map show <mapId> [flags]
 ```
 
@@ -578,7 +605,7 @@ Print a mind map as a completable Markdown outline.
 The output round-trips: feed it back to "seekgoal ws map update <mapId> --file -"
 after editing. Use --json for the raw API payload.
 
-```text
+``	ext
       --ws string   workspace ID
 ```
 
@@ -586,7 +613,7 @@ after editing. Use --json for the raw API payload.
 
 Replace a mind map's outline, title or summary
 
-```text
+``	ext
 seekgoal ws map update <mapId> [--file <outline.md|->] [--title <title>] [--summary <summary>] [flags]
 ```
 
@@ -595,7 +622,7 @@ Replace a mind map's outline, title or summary.
 --file replaces the whole tree; without it only the title and summary change.
 An explicit --summary "" clears the summary.
 
-```text
+``	ext
       --dry-run          show the request without sending it
       --file string      Markdown outline file that replaces the tree, or - for stdin
       --summary string   new one line about the map (empty clears it)
@@ -607,7 +634,7 @@ An explicit --summary "" clears the summary.
 
 Workspace reference links (designs, products, articles)
 
-```text
+``	ext
 seekgoal ws reference
 ```
 
@@ -615,7 +642,7 @@ seekgoal ws reference
 
 Add a reference link and cache its site icon
 
-```text
+``	ext
 seekgoal ws reference add [url] [flags]
 ```
 
@@ -625,7 +652,7 @@ The link may be the only argument. --title is optional: the Service
 falls back to the page title, then to the link host. The Service fetches the
 site icon once, so the App shows it without loading third-party assets.
 
-```text
+``	ext
       --dry-run          show the request without sending it
       --kind string      DESIGN, PRODUCT, ARTICLE, or OTHER (default "PRODUCT")
       --link string      reference link (a bare host gets https://)
@@ -639,11 +666,11 @@ site icon once, so the App shows it without loading third-party assets.
 
 List a Workspace's references and their cached site icons
 
-```text
+``	ext
 seekgoal ws reference list [flags]
 ```
 
-```text
+``	ext
       --ws string   workspace ID
 ```
 
@@ -651,11 +678,11 @@ seekgoal ws reference list [flags]
 
 Re-fetch cached site icons (use --all to backfill a Workspace)
 
-```text
+``	ext
 seekgoal ws reference refresh [referenceId...] [flags]
 ```
 
-```text
+``	ext
       --all         refresh every reference that has a link
       --ws string   workspace ID
 ```
@@ -664,11 +691,11 @@ seekgoal ws reference refresh [referenceId...] [flags]
 
 Remove a reference from the Workspace
 
-```text
+``	ext
 seekgoal ws reference remove <referenceId> [flags]
 ```
 
-```text
+``	ext
       --dry-run     show the request without sending it
       --ws string   workspace ID
 ```
@@ -677,11 +704,11 @@ seekgoal ws reference remove <referenceId> [flags]
 
 Update a reference; changing the link re-fetches its icon
 
-```text
+``	ext
 seekgoal ws reference update <referenceId> [flags]
 ```
 
-```text
+``	ext
       --dry-run          show the request without sending it
       --kind string      DESIGN, PRODUCT, ARTICLE, or OTHER
       --link string      new link (empty clears it and its icon)
@@ -695,23 +722,63 @@ seekgoal ws reference update <referenceId> [flags]
 
 Rename a Workspace as the logged-in Human
 
-```text
+``	ext
 seekgoal ws rename <workspaceId> <name> [flags]
 ```
 
-```text
+``	ext
       --dry-run   show the request without sending it
+```
+
+## seekgoal ws summary
+
+Read or update workspace progress
+
+``	ext
+seekgoal ws summary
+```
+
+``	ext
+      --ws string   workspace ID
+```
+
+## seekgoal ws summary get
+
+Read the latest project summary
+
+``	ext
+seekgoal ws summary get [flags]
+```
+
+``	ext
+      --history   include previous revisions
+```
+
+## seekgoal ws summary update
+
+Publish a project summary from Markdown
+
+``	ext
+seekgoal ws summary update [flags]
+```
+
+``	ext
+      --assistant               mark as recorded by a local assistant
+      --dry-run                 preview without publishing
+      --expected-revision int   revision previously read, defaults to latest (default -1)
+      --file string             UTF-8 Markdown file
+      --request-id string       unique request ID, reuse on retry
 ```
 
 ## seekgoal ws update
 
 Update a Workspace as the logged-in Human
 
-```text
+``	ext
 seekgoal ws update <workspaceId> [flags]
 ```
 
-```text
+``	ext
       --default-repository string   default Repository ID
       --description string          new description (empty clears it)
       --dry-run                     show the request without sending it
@@ -723,7 +790,7 @@ seekgoal ws update <workspaceId> [flags]
 
 Manage Workspace Versions as the logged-in Human
 
-```text
+``	ext
 seekgoal ws versions
 ```
 
@@ -731,11 +798,11 @@ seekgoal ws versions
 
 Create a Workspace Version
 
-```text
+``	ext
 seekgoal ws versions create [flags]
 ```
 
-```text
+``	ext
       --description string    Version description
       --dry-run               show the request without sending it
       --name string           Version name
@@ -748,11 +815,11 @@ seekgoal ws versions create [flags]
 
 Delete an empty Workspace Version
 
-```text
+``	ext
 seekgoal ws versions delete <versionId> [flags]
 ```
 
-```text
+``	ext
       --dry-run                      show the delete request without sending it
       --expected-updated-at string   Version updatedAt value to guard the delete (read automatically by default)
       --yes                          confirm deleting this Version
@@ -762,7 +829,7 @@ seekgoal ws versions delete <versionId> [flags]
 
 Show a Version
 
-```text
+``	ext
 seekgoal ws versions get <versionId>
 ```
 
@@ -770,11 +837,11 @@ seekgoal ws versions get <versionId>
 
 List Versions in a Workspace
 
-```text
+``	ext
 seekgoal ws versions list [flags]
 ```
 
-```text
+``	ext
       --ws string   Workspace ID (defaults to the logged-in account's Workspace)
 ```
 
@@ -782,13 +849,13 @@ seekgoal ws versions list [flags]
 
 Mark a Version as released
 
-```text
+``	ext
 seekgoal ws versions release <versionId> [flags]
 ```
 
 Mark a Version as released even when some linked Tasks are still open. Task status is never changed.
 
-```text
+``	ext
       --dry-run                      show the request without sending it
       --expected-updated-at string   Version updatedAt value to guard the release (read automatically by default)
 ```
@@ -797,13 +864,13 @@ Mark a Version as released even when some linked Tasks are still open. Task stat
 
 Clear a Version's released state
 
-```text
+``	ext
 seekgoal ws versions unrelease <versionId> [flags]
 ```
 
 Clear the manual release marker and restore the status inferred from linked Task progress. Task status is never changed.
 
-```text
+``	ext
       --dry-run                      show the request without sending it
       --expected-updated-at string   Version updatedAt value to guard the change (read automatically by default)
       --yes                          confirm clearing the released state
@@ -813,11 +880,11 @@ Clear the manual release marker and restore the status inferred from linked Task
 
 Update Version fields with a concurrency check
 
-```text
+``	ext
 seekgoal ws versions update <versionId> [flags]
 ```
 
-```text
+``	ext
       --description string           new description; pass an empty value to clear it
       --dry-run                      show the request without sending it
       --expected-updated-at string   Version updatedAt value to guard the update (read automatically by default)

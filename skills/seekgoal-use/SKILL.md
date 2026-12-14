@@ -33,6 +33,8 @@ Thread 保存讨论和结果。Agent 是逻辑执行者，Harness 是执行运�
 | 目标 | Skill | 拥有的命令范围 |
 | --- | --- | --- |
 | 背景、连接、登录、跨设备提示词 | 本 skill | `version`、`auth`、`config`、`tenant`、`prompt` |
+| 工作动态、项目近况 | [seekgoal-worklog](../seekgoal-worklog/SKILL.md) | 工作动态与项目近况 |
+| 客户反馈与跟进 | [seekgoal-feedback](../seekgoal-feedback/SKILL.md) | 客户反馈 |
 | 查建改任务、进度、归档、讨论、提问和结果 | [seekgoal-task](../seekgoal-task/SKILL.md) | `task` 基础管理、`thread` |
 | 派发、规划、继续、等待、取消和评审 | [seekgoal-execute](../seekgoal-execute/SKILL.md) | `task run/review`、`action`，交付操作除外 |
 | 交付、MR、CI、冲突和合并 | [seekgoal-deliver](../seekgoal-deliver/SKILL.md) | `task delivery*`、`task mr/conflict`、`action ops` |

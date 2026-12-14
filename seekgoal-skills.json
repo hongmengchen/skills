@@ -1,7 +1,7 @@
 {
-  "sourceRepository": "seekgoal",
-  "sourceRef": "codex/seekgoal-skill-categories",
-  "sourceRevision": "4070a3f8da3b75cfd7b71d0e2ae0feb21d0dfee7",
+  "sourceRepository": "git@git.s9t.fun:sought/seekgoal.git",
+  "sourceRef": "default branch",
+  "sourceRevision": "5288a734dfb9136201e18256bd3e8bc6ce630f44",
   "skills": [
     "seekgoal-use",
     "seekgoal-task",
@@ -13,19 +13,10 @@
     "seekgoal-best-practices",
     "seekgoal-develop",
     "seekgoal-test",
-    "seekgoal-machine"
-  ],
-  "skillHashes": {
-    "seekgoal-use": "12347804f5bca05d7a0dc64e45a4db49890933ec61b5b34d00fbf393b5ff330e",
-    "seekgoal-task": "0fefd5b54db014b5ab88f541bf0235b23b2e423d6ab3a35110dd230b7727ded7",
-    "seekgoal-execute": "79f615999ce8ee139808f7d8cd99017f8d1b09b9d6eebb8e66b68a91f1d31b72",
-    "seekgoal-deliver": "672428c4afb6e5f58a8cac848b19aced42ce99aece215725d2429e05aabdadea",
-    "seekgoal-workspace": "66dc76ce2b61a16f59d5b2c13fd8c7a082273037cc5de0083b0c1293ea16929a",
-    "seekgoal-resource": "35c12b4fd5b5fee52e01166d49d2ceffee767865816509268cd7121cfb54d423",
-    "seekgoal-knowledge": "ab8c6b615886742a466df751f1afedfb29032f817bcd8e9fa0215f38e0b0d1fd",
-    "seekgoal-best-practices": "025692ee9ae86d81cb1a04a915cd5989268531401d7a9657a89e116e3cd65670",
-    "seekgoal-develop": "1677655c10c0923a6defcdefd6004b17ce064d786925d5a70ec8b01edfc87feb",
-    "seekgoal-test": "b922655ed9c3542bb7df95a399606815b5db54a2620975eae8c42757220a5048",
-    "seekgoal-machine": "740a9ed6b3bf2728dbc26d6f174ab6d6eefc7fe490fa358a9c6d2c288842896b"
-  }
+    "seekgoal-machine",
+    "seekgoal-feedback",
+    "seekgoal-remote-machine",
+    "seekgoal-ui-design",
+    "seekgoal-worklog"
+  ]
 }

@@ -26,7 +26,7 @@ Examples use generic project names for publication.
 
 Manage the company technology stack and engineering practices
 
-```text
+``	ext
 seekgoal best-practice
 ```
 
@@ -38,7 +38,7 @@ Manage the company-shared best practices catalog that the App renders: the techn
 
 Archive a best practice entry
 
-```text
+``	ext
 seekgoal best-practice archive <practiceId>
 ```
 
@@ -46,11 +46,11 @@ seekgoal best-practice archive <practiceId>
 
 Add a technology stack or engineering practice entry
 
-```text
+``	ext
 seekgoal best-practice create [flags]
 ```
 
-```text
+``	ext
       --brand-color string        brand colour as hex, for example 61DAFB
       --capability strings        capability chip; repeat or comma-separate values
       --category string           category: FRONTEND, BACKEND, DATABASE, INFRASTRUCTURE, TOOLING, DESIGN, TESTING, WORKFLOW, OTHER
@@ -73,11 +73,11 @@ seekgoal best-practice create [flags]
 
 Read a best practice entry
 
-```text
+``	ext
 seekgoal best-practice get <practiceId> [flags]
 ```
 
-```text
+``	ext
   -o, --output string   write only the Markdown description to this file
 ```
 
@@ -85,11 +85,11 @@ seekgoal best-practice get <practiceId> [flags]
 
 List and search company best practices
 
-```text
+``	ext
 seekgoal best-practice list [flags]
 ```
 
-```text
+``	ext
       --category string   filter by category: FRONTEND, BACKEND, DATABASE, INFRASTRUCTURE, TOOLING, DESIGN, TESTING, WORKFLOW, OTHER
   -q, --query string      search names, summaries and exact capabilities
       --status string     list active or archived entries (default "active")
@@ -101,7 +101,7 @@ seekgoal best-practice list [flags]
 
 Restore an archived best practice entry
 
-```text
+``	ext
 seekgoal best-practice restore <practiceId>
 ```
 
@@ -109,11 +109,11 @@ seekgoal best-practice restore <practiceId>
 
 Update a best practice entry
 
-```text
+``	ext
 seekgoal best-practice update <practiceId> [flags]
 ```
 
-```text
+``	ext
       --brand-color string        replace the brand colour; pass an empty value to clear it
       --capability strings        replace the capability chips; repeat or comma-separate values
       --category string           replace the category
@@ -138,7 +138,7 @@ seekgoal best-practice update <practiceId> [flags]
 
 Show or replace the best practices a Repository uses
 
-```text
+``	ext
 seekgoal repository technology
 ```
 
@@ -148,7 +148,7 @@ Aliases: `tech`.
 
 List the company best practices a Repository uses
 
-```text
+``	ext
 seekgoal repository technology list <repositoryId>
 ```
 
@@ -156,11 +156,11 @@ seekgoal repository technology list <repositoryId>
 
 Show every Repository and the best practices it uses
 
-```text
+``	ext
 seekgoal repository technology map [flags]
 ```
 
-```text
+``	ext
       --tenant string   company ID (defaults to the logged-in account's company)
 ```
 
@@ -168,11 +168,11 @@ seekgoal repository technology map [flags]
 
 Replace the company best practices a Repository uses
 
-```text
+``	ext
 seekgoal repository technology set <repositoryId> [flags]
 ```
 
-```text
+``	ext
       --clear              remove every linked best practice
       --practice strings   best practice ID to link; repeat or comma-separate
       --version strings    actual version as <practiceId>=<version>; repeat for each practice
