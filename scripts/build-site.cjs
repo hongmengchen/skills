@@ -20,4 +20,20 @@ const skills = fs.readdirSync(skillsDir, { withFileTypes: true })
     return { name, description, path: `skills/${entry.name}`, category, content: file.slice(frontmatter[0].length).trim() };
   }).sort((a, b) => a.name.localeCompare(b.name, 'en'));
 fs.writeFileSync(path.join(root, 'src', 'catalog.json'), JSON.stringify(skills, null, 2) + '\n');
+// Keep long Markdown bodies off the search path. A shallow checkout has no reliable dates.
+const { execFileSync } = require('node:child_process');
+const dates = new Map();
+try {
+  const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  if (git(['rev-parse','--is-shallow-repository']) === 'false') {
+    const history = git(['log','--format=%cs','--name-only','--','skills/*/SKILL.md']);
+    let date = '';
+    for (const line of history.split(/\r?\n/)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(line)) date = line;
+      else if (line && !dates.has(line)) dates.set(line, date);
+    }
+  }
+} catch { /* Archives omit the optional recent changes section. */ }
+const index = skills.map(({content, ...skill}) => ({...skill, updated: dates.get(skill.path + '/SKILL.md') ?? ''}));
+fs.writeFileSync(path.join(root, 'src', 'search-index.json'), JSON.stringify(index));
 console.log(`Indexed ${skills.length} skills`);
