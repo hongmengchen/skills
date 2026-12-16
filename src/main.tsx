@@ -1,14 +1,17 @@
-import { isValidElement, useEffect, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useRef, useEffect, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
-import Markdown, { defaultUrlTransform } from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+
 import { AmbientArt } from './ambient-art';
 import avatarNav from './assets/avatar-nav.webp';
-import skills from './catalog.json';
+import skills from './search-index.json';
 import mark from './hmck-mark.svg?raw';
 import './style.css';
+import './studio.css';
 
+const loadReader = () => import('./reader');
+const Reader = lazy(loadReader);
+const recent = skills.filter(item=>item.updated).sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,3);
 const repo = 'https://github.com/hongmengchen/skills';
 const THEME_KEY = 'hmck-theme';
 const STARS_CACHE_KEY = 'hmck-skills-stars';
@@ -99,49 +102,6 @@ function ThemeIcon({ mode }: { mode: ThemeMode }) {
       <line x1="8" x2="16" y1="21" y2="21" />
       <line x1="12" x2="12" y1="17" y2="21" />
     </svg>
-  );
-}
-
-function extractCodeInfo(children: ReactNode): { lang?: string; text: string } {
-  if (isValidElement<{ className?: string; children?: ReactNode }>(children)) {
-    const className = typeof children.props.className === 'string' ? children.props.className : '';
-    const langMatch = className.match(/\blanguage-([a-z0-9_+-]+)/i);
-    const lang = langMatch?.[1]?.toLowerCase();
-    const raw = children.props.children;
-    const text = Array.isArray(raw) ? raw.join('') : typeof raw === 'string' ? raw : '';
-    return { lang: lang && lang !== 'text' && lang !== 'plaintext' ? lang : undefined, text: text.replace(/\n$/, '') };
-  }
-  return { text: typeof children === 'string' ? children.replace(/\n$/, '') : '' };
-}
-
-function MarkdownCodeBlock({ children }: { children?: ReactNode }) {
-  const [copied, setCopied] = useState(false);
-  const { lang, text } = extractCodeInfo(children);
-
-  async function onCopy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.prompt('复制代码：', text);
-    }
-  }
-
-  return (
-    <div className="code-block">
-      {lang && <span className="code-lang" aria-hidden="true">{lang}</span>}
-      <button
-        type="button"
-        className="code-copy-btn"
-        data-copied={copied ? 'true' : undefined}
-        aria-label="复制代码"
-        onClick={() => void onCopy()}
-      >
-        {copied ? '已复制 ✓' : '复制'}
-      </button>
-      <pre>{children}</pre>
-    </div>
   );
 }
 
@@ -271,7 +231,60 @@ function ScrollToTop() {
   );
 }
 
+const symbols: Record<string,string> = { git: "±", seekgoal: "S", naming: "Aa", tools: ">_", skills: "✦" };
+const summaries: Record<string,string> = {
+  "hmck":"管理本地终端工具和插件版本。",
+  "reference-sources":"查找本机集中存放的开源参考代码。",
+  "seekgoal-best-practices":"查阅与维护团队技术栈和开发规范。",
+  "seekgoal-deliver":"核对交付条件，跟进开发任务交付。",
+  "seekgoal-develop":"把开发计划发布到 SeekGoal。",
+  "seekgoal-execute":"派发任务规划、提示词细化与执行。",
+  "seekgoal-feedback":"记录客户反馈并补充沟通进展。",
+  "seekgoal-knowledge":"管理团队知识、灵感与共享标签。",
+  "seekgoal-machine":"安装、注册和维护本机运行环境。",
+  "seekgoal-remote-machine":"通过 SSH 诊断和维护远端运行环境。",
+  "seekgoal-resource":"查询机器、Harness 与可用开发资源。",
+  "seekgoal-task":"创建和维护任务，更新执行进度。",
+  "seekgoal-test":"管理测试环境、账号与测试资料。",
+  "seekgoal-ui-design":"设计、实现与评审 SeekGoal 界面。",
+  "seekgoal-use":"从统一入口找到对应的 SeekGoal 工作流。",
+  "seekgoal-worklog":"记录和查询工作日志。",
+  "seekgoal-workspace":"维护工作区、版本和参考资料。",
+  "skill-publish-index":"通过 skills.sh 临时安装并验证新发布的技能。",
+  "argo-token":"为 Argo CD 命令行配置服务器和只读凭据。",
+  "git-commit":"根据实际变更和仓库惯例拟写提交信息。",
+  "git-merge-deploy":"从提交、验证到合并，跟踪一次完整的上线流程。",
+  "git-verify-changes":"按改动范围选择测试，复用已经通过的验证结果。",
+  "kube-token":"检查 Kubernetes 凭据的有效期，按需更新。",
+  "npm-token":"检查和更新 npm 仓库凭据。",
+  "naming-component":"根据组件职责和项目约定选择名字。",
+  "naming-file":"根据文件用途和仓库约定选择文件名。",
+};
+
 function App() {
+  const search = useRef<HTMLInputElement>(null);
+  const position = useRef(0);
+  const previous = useRef("");
+  const [recentOpen, setRecentOpen] = useState(false);
+  const [preview, setPreview] = useState("");
+  useEffect(() => {
+    const old = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    function shortcut(e: KeyboardEvent) {
+      if (!search.current || e.altKey || e.isComposing) return;
+      if ((e.key === "/" && document.activeElement !== search.current) ||
+          ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+        e.preventDefault();
+        search.current.focus();
+        search.current.select();
+      }
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => {
+      history.scrollRestoration = old;
+      window.removeEventListener("keydown", shortcut);
+    };
+  }, []);
   const [category, setCategory] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState('');
@@ -329,12 +342,20 @@ function App() {
       const nextHash = window.location.hash;
       const doc = document as ViewTransitionDocument;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const detail = nextHash.startsWith("#/skills/");
+      if (detail && search.current) {
+        position.current = window.scrollY;
+        if (document.activeElement?.closest(".picks")) previous.current = "";
+      }
       const commit = () => {
-        setHash(nextHash);
-        window.scrollTo(0, 0);
+        flushSync(() => setHash(nextHash));
+        window.scrollTo({ top: detail ? 0 : position.current, behavior: "instant" });
+        if (!detail && previous.current) {
+          document.getElementById(previous.current)?.focus({ preventScroll: true });
+        } else document.getElementById("main")?.focus({ preventScroll: true });
       };
       if (typeof doc.startViewTransition === 'function' && !reduced) {
-        doc.startViewTransition(() => flushSync(commit));
+        doc.startViewTransition(commit);
       } else {
         commit();
       }
@@ -343,10 +364,16 @@ function App() {
     return () => window.removeEventListener('hashchange', update);
   }, []);
 
+  function chooseCategory(value: string) {
+    const update = () => {setCategory(value); setPreview("");};
+    const doc = document as ViewTransitionDocument;
+    if (!doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) update();
+    else doc.startViewTransition(() => flushSync(update));
+  }
   const detailName = hash.startsWith('#/skills/') ? hash.slice('#/skills/'.length) : '';
   const selected = skills.find(skill => skill.name === detailName);
   const shown = skills.filter(skill => (category === 'all' || skill.category === category)
-    && `${skill.name} ${skill.description}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+    && `${skill.name} ${skill.description} ${summaries[skill.name] ?? ""}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
 
   async function copy(key: string, command: string) {
     try {
@@ -399,7 +426,7 @@ function App() {
     <main id="main" className="wrap" tabIndex={-1}>
       {detailName ? selected ? <article className="detail slide-enter-content">
         <a className="back" href="#/">← 返回技能目录</a>
-        <p className="eyebrow">HONGMENGCHEN / SKILLS</p>
+        <p className="eyebrow">HMCK / SKILLS</p>
         <h1>{selected.name}</h1>
         <p className="detail-description">{selected.description}</p>
         <p className="hero-note">
@@ -420,53 +447,62 @@ function App() {
         </div>
         <div className="detail-file">SKILL.md</div>
         <div className="markdown">
-          <Markdown
-            remarkPlugins={[remarkGfm]}
-            components={{ pre: ({ children }) => <MarkdownCodeBlock>{children}</MarkdownCodeBlock> }}
-            urlTransform={(url, key) => {
-              const safe = defaultUrlTransform(url);
-              if (!safe || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(safe)) return safe;
-              if (safe.startsWith('#')) return `${repo}/blob/main/${selected.path}/SKILL.md${safe}`;
-              return new URL(safe, `${repo}/${key === 'src' ? 'raw' : 'blob'}/main/${selected.path}/`).href;
-            }}
-          >
-            {selected.content}
-          </Markdown>
+          <Suspense fallback={<p role="status">正在读取使用说明…</p>}>
+            <Reader key={selected.name} name={selected.name} repo={repo} />
+          </Suspense>
         </div>
       </article> : <div className="detail slide-enter-content"><a className="back" href="#/">← 返回技能目录</a><h1>没有找到该技能</h1><p>这个技能可能已更名或移除。</p></div> : <>
       <section className="hero slide-enter-content">
-        <p className="eyebrow">HONGMENGCHEN / SKILLS</p>
+        <p className="eyebrow">HMCK / SKILLS</p>
         <h1>技能目录</h1>
-        <p className="intro">整理可复用的 Agent 技能，让工具与工作流更容易被发现、使用和分享。</p>
-        <p className="hero-note">目前收录 <strong>{skills.length}</strong> 个技能，持续更新中。</p>
+        <p className="intro">从提交代码到部署上线，挑一个技能交给你的 Agent。</p>
+
       </section>
       <section aria-label="技能目录">
         <div className="toolbar">
           <div className="filters" role="group" aria-label="筛选技能分类">
             {categories.map(([value, label]) => (
-              <button key={value} type="button" className="filter" aria-pressed={category === value} onClick={() => setCategory(value)}>{label}</button>
+              <button key={value} type="button" className="filter" aria-pressed={category === value} onClick={() => chooseCategory(value)}>{label}</button>
             ))}
           </div>
           <label className="search">
-            <span aria-hidden="true">⌕</span>
-            <input type="search" placeholder="搜索技能或描述" aria-label="搜索技能或描述" value={query} onChange={event => setQuery(event.target.value)} />
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input ref={search} onKeyDown={e=>{
+              if (e.nativeEvent.isComposing) return;
+              if (e.key==="Enter" || e.key==="ArrowDown") {
+                const first=document.querySelector<HTMLAnchorElement>(".skill h2 a");
+                if(e.key==="Enter") first?.click(); else first?.focus();
+              }
+            }} type="search" placeholder="搜索技能或描述" aria-label="搜索技能或描述" value={query} onChange={event => {setQuery(event.target.value); setPreview("");}} />
+            <kbd>/</kbd>
           </label>
         </div>
-        <div className="list-head"><span>全部技能</span><span aria-live="polite">{shown.length} / {skills.length}</span></div>
-        <div className="list slide-enter-content">
-          {shown.length ? shown.map((skill, index) => (
-            <article className="skill" key={skill.name}>
-              <span className="number">{String(index + 1).padStart(2, '0')}</span>
+        {!query && category==="all" && <div className="picks">
+          <span>精选</span>
+          {["git-merge-deploy","reference-sources","git-commit"].map(name=><a key={name} href={"#/skills/"+name}>{name}</a>)}
+          {recent.length>0 && <details open={recentOpen} onToggle={event=>setRecentOpen(event.currentTarget.open)}><summary>最近更新</summary>{recent.map(item=><a key={item.name} href={"#/skills/"+item.name}>{item.name} · {item.updated}</a>)}</details>}
+        </div>}
+        <div className="list-head"><span>{query.trim() ? "搜索结果" : category==="all" ? "全部技能" : categories.find(([id])=>id===category)?.[1]}</span><span aria-live="polite">{shown.length} / {skills.length}</span></div>
+        <div className="list">
+          {shown.length ? shown.map((skill) => (
+            <article className="skill" style={{viewTransitionName: "row-"+skill.name} as React.CSSProperties} key={skill.name}>
+              <span className="number" aria-hidden="true">{symbols[skill.category]}</span>
               <div className="skill-content">
-                <h2><a href={`#/skills/${skill.name}`}>{skill.name}<span className="arrow" aria-hidden="true"> →</span></a></h2>
-                <p className="description">{skill.description}</p>
+                <h2><a onPointerEnter={()=>void loadReader().catch(()=>{})} id={"row-"+skill.name} onClick={e=>{previous.current=e.currentTarget.id;}} href={`#/skills/${skill.name}`}>{skill.name}<span className="arrow" aria-hidden="true"> →</span></a></h2>
+                <p className="description">{summaries[skill.name] ?? skill.description.split(/(?<=[。！？])/)[0]}</p>
                 <div className="meta">
+                  <button type="button" aria-expanded={preview===skill.name} onClick={()=>setPreview(preview===skill.name?"":skill.name)}>{preview===skill.name?"收起 −":"快速预览 +"}</button>
                   <span>{categories.find(([value]) => value === skill.category)?.[1]}</span>
                   <span aria-hidden="true">·</span>
                   <a href={`https://skills.sh/hongmengchen/skills/${skill.name}`}>
                     skills.sh 安装量：<span className="install-count">{formatInstallCount(skill.name)}</span>
                   </a>
                 </div>
+                {preview===skill.name && <div className="quick">
+                  {skill.description}
+                  <code>npx skills add hongmengchen/skills --skill {skill.name}</code>
+                  <a href={`#/skills/${skill.name}`} onClick={()=>{previous.current="row-"+skill.name;}}>查看完整用法 →</a>
+                </div>}
               </div>
               <button
                 type="button"

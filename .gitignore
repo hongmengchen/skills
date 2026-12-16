@@ -2,3 +2,4 @@ node_modules/
 .cloudflare/
 dist/
 __pycache__/
+src/search-index.json
