@@ -70,6 +70,13 @@
     "content": "# 查阅本机参考源码\n\n参考目录是集中存放已有源码的父目录，例如 `C:\\2-code\\_refs`。一个设备可以登记多个目录。路径列表以 JSON 保存到当前用户的 `~/.config/hmck/reference-sources/paths.json`，各设备独立登记。\n\n## 查找和使用\n\n1. 用 `-List` 读取已登记路径。若用户已直接给出本次要看的源码路径，可以先查阅该路径。只有用户提出登记，或确认要把本次路径保存下来时，才写入配置。\n2. 检查哪些目录当前可访问，在其中按项目名或相关文件名定位源码。如果没有已登记路径、现有目录均不可用，或现有目录找不到本次需要的项目，请工程师提供当前设备上的参考目录绝对路径，可提供多个。可以问「这次要参考的源码放在哪个目录？可以发一个或多个绝对路径。要我把这些路径也登记下来，供下次使用吗？」收到路径后继续查阅。若用户同意登记，同一轮即可用 `-Path` 保存。如果配置读取失败，先指出错误，再请用户确认如何修复。\n3. 打开源码前，用一句进度更新报出实际将读取的项目路径和关注点。例如「我正在查阅 `C:\\2-code\\_refs\\hono` 里的源码，重点看它如何组织路由和中间件。」只读取与当前任务相关的内容，把修改留在当前开发项目。需要引用参考实现时，给出项目名和相关文件位置。\n\n## 登记和更新\n\n用 PowerShell 7 运行技能同目录下的 [脚本](scripts/reference-paths.ps1)。下面的命令假设工作目录是本技能目录。\n\n```powershell\n./scripts/reference-paths.ps1 -List\n./scripts/reference-paths.ps1\n./scripts/reference-paths.ps1 -Replace\n./scripts/reference-paths.ps1 -Path 'C:\\2-code\\_refs', 'D:\\code\\examples'\n./scripts/reference-paths.ps1 -Replace -Path @()\n```\n\n直接运行时可逐行输入绝对路径，输入空行后保存。默认追加并去重。要编辑或移除已有条目，用 `-Replace` 输入更新后的完整列表。交互时直接输入空行会取消写入。要清空列表，可显式传入 `-Replace -Path @()`。Agent 已从用户获得要登记的确切路径时，可以用 `-Path` 直接传入。"
   },
   {
+    "name": "route-design",
+    "description": "设计、审查和重构 Web 应用的页面路由。当新增页面、规划导航、设计 URL、处理工作区切换或分享链接时使用。",
+    "path": "skills/route-design",
+    "category": "naming",
+    "content": "# 页面路由设计\n\n让用户通过 URL 知道自己在哪里，并能通过同一链接回到相同的业务内容。\n\n## 1. 按业务范围组织\n\n先确定页面的归属范围，再设计资源层级。\n\n- `/me` 个人\n- `/company` 公司或组织\n- `/w/:workspace` 工作区\n- `/s/:token` 外部分享\n\n按实际业务选用，避免无意义的嵌套。\n\n## 2. 保持路径可读、稳定\n\n- 使用小写英文、短横线和复数资源名。\n- 工作区等高频入口优先使用唯一、持久化的 slug。\n- 中文名称可转拼音，例如研发中心 → yan-fa-zhong-xin。\n- 具体业务资源使用稳定 ID，避免标题变化导致链接失效。\n- 明确重名、改名和旧链接的处理策略。\n\n例如：\n\n/w/seekgoal/tasks\n/w/seekgoal/tasks/abc123\n/w/yan-fa-zhong-xin/settings/members\n\n## 3. 区分三类 URL 状态\n\n- Path 表达业务范围和资源身份。\n- Query 表达可分享的视图、筛选、排序和分页。\n- Hash 表达页面内部的精确位置。\n\n例如：\n\n/w/demo/tasks?view=board&status=blocked\n/w/demo/documents/abc123#page=5\n\n普通菜单展开、鼠标悬停等临时状态留在组件内部。\n\n## 4. 保证链接独立可用\n\n- 直接打开链接即可定位对应工作区和资源。\n- 支持刷新、新标签页、前进后退和登录后返回。\n- 服务端独立校验访问权限和资源归属。\n- 明确处理资源不存在、无权限和链接过期。\n- 外部分享与内部访问使用独立入口。\n\n## 5. 统一工程实现\n\n- 集中维护路由定义和 URL 生成函数。\n- 使用类型安全的路由参数和查询参数校验。\n- 导航、面包屑、通知、复制链接复用相同定义。\n- 禁止在业务组件中散落硬编码路径。\n\n## 6. 设计与验收\n\n实施前列出页面、所属范围、目标路径和访问权限。\n\n实施后验证直接访问、刷新恢复、跨范围跳转、\n浏览器历史、资源改名和异常访问。"
+  },
+  {
     "name": "seekgoal-best-practices",
     "description": "使用 SeekGoal CLI 查询和维护公司技术栈目录，理解 ADOPTED/TRIAL/DEPRECATED， 管理仓库采用的技术及实际版本。由 seekgoal-use 加载；对应 best-practice 和 repository technology。",
     "path": "skills/seekgoal-best-practices",
