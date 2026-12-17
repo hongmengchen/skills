@@ -17,6 +17,10 @@ Examples use generic project names for publication.
 - [seekgoal task commit add](#seekgoal-task-commit-add)
 - [seekgoal task commit list](#seekgoal-task-commit-list)
 - [seekgoal task create](#seekgoal-task-create)
+- [seekgoal task deliverable](#seekgoal-task-deliverable)
+- [seekgoal task deliverable link](#seekgoal-task-deliverable-link)
+- [seekgoal task deliverable list](#seekgoal-task-deliverable-list)
+- [seekgoal task deliverable upload](#seekgoal-task-deliverable-upload)
 - [seekgoal task get](#seekgoal-task-get)
 - [seekgoal task list](#seekgoal-task-list)
 - [seekgoal task move](#seekgoal-task-move)
@@ -132,6 +136,44 @@ follow-up "task run".
       --title string                  task title (required)
       --verification-command string   verification command
       --ws string                     workspace ID
+```
+
+## seekgoal task deliverable
+
+Manage optional task files, links and GitLab evidence as the signed-in Human
+
+``	ext
+seekgoal task deliverable
+```
+
+Aliases: `deliverables`.
+
+## seekgoal task deliverable link
+
+Identify and add up to ten links with automatic page titles
+
+``	ext
+seekgoal task deliverable link <taskId> <url> [url...]
+```
+
+## seekgoal task deliverable list
+
+List files, links, verified commits and eligible repositories
+
+``	ext
+seekgoal task deliverable list <taskId>
+```
+
+## seekgoal task deliverable upload
+
+Upload private task files without changing task status
+
+``	ext
+seekgoal task deliverable upload <taskId> <file> [file...] [flags]
+```
+
+``	ext
+      --dry-run   Check files and task without uploading
 ```
 
 ## seekgoal task get

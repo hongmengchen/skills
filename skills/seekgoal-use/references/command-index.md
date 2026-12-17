@@ -102,6 +102,9 @@ Hidden machine entry points are listed for completeness, not for direct Agent us
 | `seekgoal task conflict resolve` | [seekgoal-deliver](../../seekgoal-deliver/SKILL.md) |
 | `seekgoal task conflict sync` | [seekgoal-deliver](../../seekgoal-deliver/SKILL.md) |
 | `seekgoal task create` | [seekgoal-task](../../seekgoal-task/SKILL.md) |
+| `seekgoal task deliverable link` | [seekgoal-task](../../seekgoal-task/SKILL.md) |
+| `seekgoal task deliverable list` | [seekgoal-task](../../seekgoal-task/SKILL.md) |
+| `seekgoal task deliverable upload` | [seekgoal-task](../../seekgoal-task/SKILL.md) |
 | `seekgoal task delivery list` | [seekgoal-deliver](../../seekgoal-deliver/SKILL.md) |
 | `seekgoal task delivery repair-ci` | [seekgoal-deliver](../../seekgoal-deliver/SKILL.md) |
 | `seekgoal task delivery repair-conflicts` | [seekgoal-deliver](../../seekgoal-deliver/SKILL.md) |

@@ -30,21 +30,21 @@ Thread 保存讨论和结果。Agent 是逻辑执行者，Harness 是执行运�
 
 ## 按目标加载
 
-| 目标 | Skill | 拥有的命令范围 |
-| --- | --- | --- |
-| 背景、连接、登录、跨设备提示词 | 本 skill | `version`、`auth`、`config`、`tenant`、`prompt` |
-| 工作动态、项目近况 | [seekgoal-worklog](../seekgoal-worklog/SKILL.md) | 工作动态与项目近况 |
-| 客户反馈与跟进 | [seekgoal-feedback](../seekgoal-feedback/SKILL.md) | 客户反馈 |
-| 查建改任务、进度、归档、讨论、提问和结果 | [seekgoal-task](../seekgoal-task/SKILL.md) | `task` 基础管理、`thread` |
-| 派发、规划、继续、等待、取消和评审 | [seekgoal-execute](../seekgoal-execute/SKILL.md) | `task run/review`、`action`，交付操作除外 |
-| 交付、MR、CI、冲突和合并 | [seekgoal-deliver](../seekgoal-deliver/SKILL.md) | `task delivery*`、`task mr/conflict`、`action ops` |
-| 工作区、版本、脑图、参考链接、Provider 与上下文 | [seekgoal-workspace](../seekgoal-workspace/SKILL.md) | `ws`，skills 除外；`provider` |
-| Agent、Harness 绑定、仓库与分支清理 | [seekgoal-resource](../seekgoal-resource/SKILL.md) | `agent`、`harness`、`repository`，technology 除外 |
-| 灵感知识、共享标签、公司技能与工作区启用 | [seekgoal-knowledge](../seekgoal-knowledge/SKILL.md) | `knowledge`、`skill`、`ws skills` |
-| 公司技术栈及仓库采用情况 | [seekgoal-best-practices](../seekgoal-best-practices/SKILL.md) | `best-practice`、`repository technology` |
-| 发布跨机器开发轮次与提示词计划 | [seekgoal-develop](../seekgoal-develop/SKILL.md) | `dev` |
-| 测试环境、账号、验收轮次与反馈 | [seekgoal-test](../seekgoal-test/SKILL.md) | `test` |
-| 本机安装、注册、启动、升级与排障 | [seekgoal-machine](../seekgoal-machine/SKILL.md) | `machine`、`tui` 的使用边界 |
+| 目标                                                     | Skill                                                          | 拥有的命令范围                                               |
+| -------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------ |
+| 背景、连接、登录、跨设备提示词                           | 本 skill                                                       | `version`、`auth`、`config`、`tenant`、`prompt`              |
+| 工作动态、项目近况                                       | [seekgoal-worklog](../seekgoal-worklog/SKILL.md)               | 工作动态与项目近况                                           |
+| 客户反馈与跟进                                           | [seekgoal-feedback](../seekgoal-feedback/SKILL.md)             | 客户反馈                                                     |
+| 查建改任务、进度、归档、交付文件和链接、讨论、提问和结果 | [seekgoal-task](../seekgoal-task/SKILL.md)                     | `task` 基础管理、`task deliverable`、`task commit`、`thread` |
+| 派发、规划、继续、等待、取消和评审                       | [seekgoal-execute](../seekgoal-execute/SKILL.md)               | `task run/review`、`action`，交付操作除外                    |
+| Agent 代码交付、MR、CI、冲突和合并                       | [seekgoal-deliver](../seekgoal-deliver/SKILL.md)               | `task delivery*`、`task mr/conflict`、`action ops`           |
+| 工作区、版本、脑图、参考链接、Provider 与上下文          | [seekgoal-workspace](../seekgoal-workspace/SKILL.md)           | `ws`，skills 除外；`provider`                                |
+| Agent、Harness 绑定、仓库与分支清理                      | [seekgoal-resource](../seekgoal-resource/SKILL.md)             | `agent`、`harness`、`repository`，technology 除外            |
+| 灵感知识、共享标签、公司技能与工作区启用                 | [seekgoal-knowledge](../seekgoal-knowledge/SKILL.md)           | `knowledge`、`skill`、`ws skills`                            |
+| 公司技术栈及仓库采用情况                                 | [seekgoal-best-practices](../seekgoal-best-practices/SKILL.md) | `best-practice`、`repository technology`                     |
+| 发布跨机器开发轮次与提示词计划                           | [seekgoal-develop](../seekgoal-develop/SKILL.md)               | `dev`                                                        |
+| 测试环境、账号、验收轮次与反馈                           | [seekgoal-test](../seekgoal-test/SKILL.md)                     | `test`                                                       |
+| 本机安装、注册、启动、升级与排障                         | [seekgoal-machine](../seekgoal-machine/SKILL.md)               | `machine`、`tui` 的使用边界                                  |
 
 多个目标可顺序加载多个 skill。完整执行与交付通常是 task → execute → deliver，
 已有任务无需重建。全部命令及其唯一归属见 [命令索引](references/command-index.md)。
