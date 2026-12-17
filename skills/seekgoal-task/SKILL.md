@@ -1,7 +1,7 @@
 ---
 name: seekgoal-task
 description: >-
-  使用 SeekGoal CLI 查询、创建、更新、移动、标记进度、归档和恢复任务，管理任务标签，
+  使用 SeekGoal CLI 查询、创建、更新、移动、标记进度、归档和恢复任务，上传交付文件、关联链接、查询交付物和管理任务标签，
   阅读与参与 Thread，向 Human 提问或提交 Action 结果。由 seekgoal-use 按需加载。
 metadata:
   category: seekgoal
@@ -11,7 +11,7 @@ metadata:
 
 先应用 `seekgoal-use` 的连接、身份与授权规则。完整参数见
 [命令参考](references/commands.md)。本 skill 拥有基础任务管理和讨论；派发与评审
-转 `seekgoal-execute`，交付与 MR 转 `seekgoal-deliver`。
+转 `seekgoal-execute`，Agent 代码交付流程与 MR 转 `seekgoal-deliver`。
 
 ## 先读后写
 
@@ -23,6 +23,22 @@ seekgoal thread read <taskId> --json
 
 `task get` 含执行、交付、MR 和讨论摘要。按帮助使用列表的状态、分页等筛选，
 不要把第一批列表当成所有任务。先检查已有需求，避免重复创建。
+
+## 任务交付物
+
+本地 Agent 使用已登录的 Human 身份。先核对任务和工作区，再查看现有交付物。只上传用户指定或确认的成品，排除凭据、临时文件和无关资料。
+
+```sh
+seekgoal --as human task deliverable list <taskId> --json
+seekgoal --as human task deliverable upload <taskId> "报告.pdf" "演示.png" --dry-run --json
+seekgoal --as human task deliverable upload <taskId> "报告.pdf" "演示.png" --json
+seekgoal --as human task deliverable link <taskId> "https://example.org/docs" "https://example.org/demo" --json
+seekgoal --as human task commit add <taskId> <完整SHA> --repository <repositoryId> --json
+```
+
+- 文件以私有附件上传。预演只检查本地路径和任务，不上传文件。多文件逐一关联，遇错先重新查询，仅补传缺失项。重复执行上传可能新增同名文件。
+- 每次最多 10 个链接，自动识别网页标题、站点，同任务内重复网址会跳过。避免包含登录凭据或临时密钥。旧版服务没有链接接口时，报告版本限制。
+- 写入后用 `list` 核对文件、链接和提交。任务完成前后都可补充，归档后只读。交付物不改变任务状态，不触发派发、合并或上线。
 
 ## 创建与维护
 
