@@ -41,6 +41,7 @@ Hidden machine entry points are listed for completeness, not for direct Agent us
 | `seekgoal feedback get` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
 | `seekgoal feedback link` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
 | `seekgoal feedback list` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
+| `seekgoal feedback message` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
 | `seekgoal feedback task create` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
 | `seekgoal feedback unlink` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |
 | `seekgoal feedback update` | [seekgoal-feedback](../../seekgoal-feedback/SKILL.md) |

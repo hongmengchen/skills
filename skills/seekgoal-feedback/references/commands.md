@@ -17,6 +17,7 @@ Examples use generic project names for publication.
 - [seekgoal feedback get](#seekgoal-feedback-get)
 - [seekgoal feedback link](#seekgoal-feedback-link)
 - [seekgoal feedback list](#seekgoal-feedback-list)
+- [seekgoal feedback message](#seekgoal-feedback-message)
 - [seekgoal feedback task](#seekgoal-feedback-task)
 - [seekgoal feedback task create](#seekgoal-feedback-task-create)
 - [seekgoal feedback unlink](#seekgoal-feedback-unlink)
@@ -24,11 +25,13 @@ Examples use generic project names for publication.
 
 ## seekgoal feedback
 
-Record and follow up on customer feedback
+Record customer communication and follow up on replies
 
 ``	ext
 seekgoal feedback
 ```
+
+Aliases: `communication`.
 
 ``	ext
       --ws string   workspace ID (default: current)
@@ -36,7 +39,7 @@ seekgoal feedback
 
 ## seekgoal feedback append
 
-Append a follow-up or private files
+Add an internal note or private files
 
 ``	ext
 seekgoal feedback append <id> [flags]
@@ -69,7 +72,7 @@ seekgoal feedback close <id> [flags]
 
 ## seekgoal feedback create
 
-Capture customer feedback with optional private attachments
+Record inbound or outbound communication with private attachments
 
 ``	ext
 seekgoal feedback create [flags]
@@ -77,6 +80,7 @@ seekgoal feedback create [flags]
 
 ``	ext
       --assistant               mark as recorded by a local assistant
+      --direction string        inbound (customer) or outbound (our team)
       --dry-run                 preview without publishing
       --expected-revision int   revision previously read, defaults to latest (default -1)
       --file stringArray        private attachment path (repeatable)
@@ -84,7 +88,10 @@ seekgoal feedback create [flags]
       --owner string            follow-up member UUID
       --received-at string      RFC3339 timestamp
       --request-id string       unique request ID, reuse on retry
+      --sender-id string        company member UUID for an outbound message
+      --sender-name string      custom sender display name (empty clears)
       --source string           wechat, meeting, feishu, phone, email or other
+      --status string           pending, confirming, processing, reply (our turn) or waiting (customer turn)
       --text string             original text, follow-up, conclusion or task description
       --title string            title
 ```
@@ -115,18 +122,41 @@ seekgoal feedback link <id> [flags]
 
 ## seekgoal feedback list
 
-List open feedback
+List open conversations or browse the communication timeline
 
 ``	ext
 seekgoal feedback list [flags]
 ```
 
 ``	ext
-      --all             include closed feedback
-      --offset int      skip results (50 per page)
-      --search string   search feedback and follow-ups
-      --status string   pending, confirming, processing, reply or closed
-      --task string     linked task ID
+      --all                include closed feedback
+      --direction string   inbound (customer) or outbound (our team)
+      --offset int         skip results (50 per page)
+      --search string      search feedback and follow-ups
+      --status string      pending, confirming, processing, reply, waiting or closed
+      --task string        linked task ID
+      --timeline           order by communication time, newest first, including closed conversations
+```
+
+## seekgoal feedback message
+
+Record a customer or team message without contacting anyone
+
+``	ext
+seekgoal feedback message <id> [flags]
+```
+
+``	ext
+      --assistant               mark as recorded by a local assistant
+      --direction string        inbound (customer) or outbound (our team)
+      --dry-run                 preview without publishing
+      --expected-revision int   revision previously read, defaults to latest (default -1)
+      --file stringArray        private attachment path (repeatable)
+      --received-at string      RFC3339 timestamp
+      --request-id string       unique request ID, reuse on retry
+      --sender-id string        company member UUID for an outbound message
+      --sender-name string      custom sender display name (empty clears)
+      --text string             original text, follow-up, conclusion or task description
 ```
 
 ## seekgoal feedback task
@@ -172,7 +202,7 @@ seekgoal feedback unlink <id> [flags]
 
 ## seekgoal feedback update
 
-Change the title, status, owner or next step
+Edit communication details, status, owner or next step
 
 ``	ext
 seekgoal feedback update <id> [flags]
@@ -180,11 +210,17 @@ seekgoal feedback update <id> [flags]
 
 ``	ext
       --assistant               mark as recorded by a local assistant
+      --direction string        inbound (customer) or outbound (our team)
       --dry-run                 preview without publishing
       --expected-revision int   revision previously read, defaults to latest (default -1)
       --next string             next step (empty clears)
       --owner string            follow-up member UUID
+      --received-at string      RFC3339 timestamp
       --request-id string       unique request ID, reuse on retry
-      --status string           pending, confirming, processing or reply
+      --sender-id string        company member UUID for an outbound message
+      --sender-name string      custom sender display name (empty clears)
+      --source string           wechat, meeting, feishu, phone, email or other
+      --status string           pending, confirming, processing, reply (our turn) or waiting (customer turn)
+      --text string             original text, follow-up, conclusion or task description
       --title string            title
 ```

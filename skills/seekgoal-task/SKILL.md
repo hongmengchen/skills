@@ -37,6 +37,7 @@ seekgoal task tags remove <taskId> <tagId> --json
 - 需要时设置 owner、executor、parent、repository、已有的 `--planned-version-id`、
   日期、优先级、验证命令及实施方式 `AGENT/HUMAN`。具体字段及清空标志见参考。
   版本只能引用已有 Workspace Version；创建版本用 `seekgoal-workspace`。
+- 用户明确表示由自己负责或正在开展该工作时，使用当前登录 Human 的 ID 设置负责人；责任人不明确时不猜测。
 - `--executor` 仅分配 Agent。`--dispatch --agent ... --harness ...` 才会同时派发，
   使用前加载 execute。不要因为用户只要求记一条任务便启动执行。
 - 创建的 `--request-id` 是本机幂等键；不具备跨设备服务端去重保证。
