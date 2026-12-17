@@ -22,6 +22,7 @@ Examples use generic project names for publication.
 - [seekgoal feedback task create](#seekgoal-feedback-task-create)
 - [seekgoal feedback unlink](#seekgoal-feedback-unlink)
 - [seekgoal feedback update](#seekgoal-feedback-update)
+- [seekgoal feedback update-message-time](#seekgoal-feedback-update-message-time)
 
 ## seekgoal feedback
 
@@ -223,4 +224,22 @@ seekgoal feedback update <id> [flags]
       --status string           pending, confirming, processing, reply (our turn) or waiting (customer turn)
       --text string             original text, follow-up, conclusion or task description
       --title string            title
+```
+
+## seekgoal feedback update-message-time
+
+Correct one reply by its #revision shown in feedback get
+
+``	ext
+seekgoal feedback update-message-time <id> [flags]
+```
+
+``	ext
+      --after string            known lower bound when exact reply time is unknown (RFC3339 with timezone)
+      --assistant               mark as recorded by a local assistant
+      --dry-run                 preview without publishing
+      --expected-revision int   revision previously read, defaults to latest (default -1)
+      --message-revision int    reply # from feedback get (not the conversation revision)
+      --received-at string      exact reply time (RFC3339 with timezone)
+      --request-id string       unique request ID, reuse on retry
 ```
