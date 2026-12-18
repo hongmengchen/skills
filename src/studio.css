@@ -24,24 +24,36 @@
 .brand { position: static; margin-right: auto; margin-left: -7px; color: var(--strong); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hero {
-  --scene: url('/yanqing-moonlit.svg');
+  --scene: url("/yanqing-sunward.svg");
+  --paper: #fff2db;
+  --wash: #fff2dbdc;
+  --title-ink: #183942;
+  --opening-mist: #fff8e8;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border-radius: 18px;
   margin: 8px 0 24px;
   padding: 44px 5%;
-  color: #d9e3ef;
-  background: linear-gradient(90deg, #101e30 22%, #101e30dc 38%, transparent 65%),
-    var(--scene) right center / auto 100% no-repeat #101e30;
+  color: var(--ink);
+  background: linear-gradient(90deg, var(--paper) 22%, var(--wash) 38%, transparent 65%),
+    var(--scene) right center / auto 100% no-repeat var(--paper);
 }
 .hero h1 {
   font: 400 clamp(42px, 4.8vw, 54px)/1.18 "Ma Shan Zheng", KaiTi, "Songti SC", SimSun, serif;
   letter-spacing: .065em;
-  color: #fff4da;
+  color: var(--title-ink);
   margin: 0;
 }
 .hero .intro { max-width: 52%; margin: 14px 0 0; font-size: 15px; text-wrap: balance; }
+.dark .hero {
+  color: #d9e3ef;
+  --scene: url("/yanqing-moonlit.svg");
+  --paper: #101e30;
+  --wash: #101e30dc;
+  --title-ink: #fff4da;
+  --opening-mist: #13253b;
+}
 @keyframes clear-mist {
   from { opacity: .96; }
   to { opacity: 0; }
@@ -55,8 +67,8 @@
     z-index: -1;
     border-radius: inherit;
     pointer-events: none;
-    background: radial-gradient(ellipse at 68% 65%, #c2d6e987, transparent 42%),
-      linear-gradient(90deg, transparent 12%, #13253b 72%);
+    background: radial-gradient(ellipse at 68% 65%, color-mix(in srgb, var(--opening-mist) 55%, transparent), transparent 42%),
+      linear-gradient(90deg, transparent 12%, var(--opening-mist) 72%);
     opacity: 0;
     animation: clear-mist 1050ms cubic-bezier(.2,.58,.22,1) backwards;
   }
@@ -68,7 +80,10 @@
   .indicator { view-transition-name: collection-marker; }
   ::view-transition-group(*) { animation-duration: 200ms; animation-timing-function: var(--ease-out-strong); }
 }
-@media (prefers-reduced-motion: reduce) { .hero { --scene: url('/yanqing-moonlit.svg#still'); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero { --scene: url("/yanqing-sunward.svg#still"); }
+  .dark .hero { --scene: url("/yanqing-moonlit.svg#still"); }
+}
 
 /* Keep the filter line at the same height as results change. */
 .toolbar, .criteria, .filters, .search, .row-actions, .preview-toggle, .copy, .back {
@@ -185,11 +200,12 @@
 }
 @media (max-width: 620px) {
   .hero {
-    --height: clamp(134px,31vw,175px);
+    --height: clamp(131px,40vw,205px);
     padding: calc(var(--height) - 26px) 21px 20px;
-    background: linear-gradient(transparent 65%,#101e30) right top / 100% var(--height) no-repeat,
-      var(--scene) right top / auto var(--height) no-repeat #101e30;
+    background: linear-gradient(transparent 65%,var(--paper)) right top / 100% var(--height) no-repeat,
+      var(--scene) right top / auto var(--height) no-repeat var(--paper);
   }
+  .dark .hero { --height: clamp(134px,31vw,175px); }
   .hero h1 { font-size: 36px; }
   .hero .intro { max-width: none; margin-top: 6px; font-size: 14px; }
 }

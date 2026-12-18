@@ -2,13 +2,15 @@
   <title>山岚与流萤</title>
   <style>
     .air {
-      --ridge: #52779b;
-      --bird: #344f6e;
+      --ridge: #40757b;
+      --bird: #526468;
     }
     #night:target ~ .air {
       --ridge: #6694c2;
       --bird: #cadbf0;
     }
+    #night:not(:target) ~ .air .haze { fill: url(#morning) }
+    #night:not(:target) ~ .air .veil { fill: url(#ivory) }
     .east { transform: translateX(100%) scaleX(-1) }
     .ridge { fill: var(--ridge) }
     .veil { fill: url(#mist) }
@@ -67,6 +69,8 @@
     <mask id="edge" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="900">
       <rect width="360" height="900" fill="url(#fade)"/>
     </mask>
+    <radialGradient id="morning"><stop stop-color="#f5ba69" stop-opacity=".26"/><stop offset="1" stop-color="#e7a456" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ivory"><stop stop-color="#fffdf4" stop-opacity=".94"/><stop offset="1" stop-color="#fffdf4" stop-opacity="0"/></radialGradient>
     <radialGradient id="mist">
       <stop stop-color="#d2e5fb" stop-opacity=".13"/>
       <stop offset="1" stop-color="#d2e5fb" stop-opacity="0"/>
