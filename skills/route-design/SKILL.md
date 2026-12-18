@@ -30,8 +30,8 @@ metadata:
 
 例如：
 
-/w/seekgoal/tasks
-/w/seekgoal/tasks/abc123
+/w/demo/tasks
+/w/demo/tasks/abc123
 /w/yan-fa-zhong-xin/settings/members
 
 ## 3. 区分三类 URL 状态

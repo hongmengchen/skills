@@ -17,7 +17,7 @@ const THEME_KEY = 'hmck-theme';
 const STARS_CACHE_KEY = 'hmck-skills-stars';
 const STARS_CACHE_TTL = 600_000;
 const categories = [
-  ['all', '全部'], ['git', 'Git'], ['seekgoal', 'SeekGoal'],
+  ['all', '全部'], ['git', 'Git'],
   ['naming', '命名'], ['tools', '工具'], ['skills', 'Skills'],
 ] as const;
 
@@ -231,25 +231,10 @@ function ScrollToTop() {
   );
 }
 
-const symbols: Record<string,string> = { git: "±", seekgoal: "S", naming: "Aa", tools: ">_", skills: "✦" };
+const symbols: Record<string,string> = { git: "±", naming: "Aa", tools: ">_", skills: "✦" };
 const summaries: Record<string,string> = {
   "hmck":"管理本地终端工具和插件版本。",
   "reference-sources":"查找本机集中存放的开源参考代码。",
-  "seekgoal-best-practices":"查阅与维护团队技术栈和开发规范。",
-  "seekgoal-deliver":"核对交付条件，跟进开发任务交付。",
-  "seekgoal-develop":"把开发计划发布到 SeekGoal。",
-  "seekgoal-execute":"派发任务规划、提示词细化与执行。",
-  "seekgoal-feedback":"记录客户反馈并补充沟通进展。",
-  "seekgoal-knowledge":"管理团队知识、灵感与共享标签。",
-  "seekgoal-machine":"安装、注册和维护本机运行环境。",
-  "seekgoal-remote-machine":"通过 SSH 诊断和维护远端运行环境。",
-  "seekgoal-resource":"查询机器、Harness 与可用开发资源。",
-  "seekgoal-task":"创建和维护任务，更新执行进度。",
-  "seekgoal-test":"管理测试环境、账号与测试资料。",
-  "seekgoal-ui-design":"设计、实现与评审 SeekGoal 界面。",
-  "seekgoal-use":"从统一入口找到对应的 SeekGoal 工作流。",
-  "seekgoal-worklog":"记录和查询工作日志。",
-  "seekgoal-workspace":"维护工作区、版本和参考资料。",
   "skill-publish-index":"通过 skills.sh 临时安装并验证新发布的技能。",
   "argo-token":"为 Argo CD 命令行配置服务器和只读凭据。",
   "git-commit":"根据实际变更和仓库惯例拟写提交信息。",

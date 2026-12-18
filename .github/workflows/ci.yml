@@ -27,9 +27,6 @@ jobs:
         run: python scripts/check-skills.py
       - name: Test install count matching
         run: node --test scripts/test-install-counts.mjs
-      - name: Test synchronization
-        shell: pwsh
-        run: ./scripts/test-sync-seekgoal-skills.ps1
       - name: Test isolated installation
         run: python scripts/test-install-skills.py
 

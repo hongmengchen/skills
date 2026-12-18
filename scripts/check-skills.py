@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 import re
 import sys
@@ -30,20 +29,19 @@ def check_links(skill_dir):
     return errors
 
 
-def check_repository(root):
-    errors = []
-    manifest = json.loads((root / "seekgoal-skills.json").read_text(encoding="utf-8"))
-    expected = manifest["skills"]
-    if not isinstance(expected, list) or not expected or len(set(expected)) != len(expected):
-        errors.append("seekgoal-skills.json: skills must be a nonempty list of unique names")
-    for name in expected:
-        if not (root / "skills" / name / "SKILL.md").is_file():
-            errors.append(f"{name}: approved skill is missing SKILL.md")
-
-    names = set()
+def skill_directories(root):
     for directory in sorted((root / "skills").iterdir()):
         if not directory.is_dir() or directory.name.startswith("."):
             continue
+        # Git does not track empty directory trees.
+        if (directory / "SKILL.md").is_file() or any(p.is_file() for p in directory.rglob("*")):
+            yield directory
+
+
+def check_repository(root):
+    errors = []
+    names = set()
+    for directory in skill_directories(root):
         entry = directory / "SKILL.md"
         if not entry.is_file():
             errors.append(f"{directory.name}: missing SKILL.md")
@@ -70,6 +68,8 @@ def check_repository(root):
         except (ValueError, yaml.YAMLError) as exc:
             errors.append(f"{entry}: invalid frontmatter: {exc}")
         errors.extend(check_links(directory))
+    if not names:
+        errors.append("skills: no valid skill names found")
     return errors
 
 
@@ -80,4 +80,4 @@ if __name__ == "__main__":
         sys.exit(f"Skill check failed: {exc}")
     if errors:
         sys.exit("\n".join(errors))
-    print("PASS: skill manifest, frontmatter, names and relative links")
+    print("PASS: skill directories, frontmatter, names and relative links")

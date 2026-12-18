@@ -1,5 +1,4 @@
 import importlib.util
-import json
 import os
 from pathlib import Path
 import subprocess
@@ -12,19 +11,21 @@ sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("check_skills", root / "scripts" / "check-skills.py")
 check_skills = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check_skills)
-expected = json.loads((root / "seekgoal-skills.json").read_text(encoding="utf-8"))["skills"]
+expected = {directory.name for directory in check_skills.skill_directories(root)}
+if not expected:
+    sys.exit("No skills to install")
 env = os.environ.copy()
 env.update({"DO_NOT_TRACK": "1", "SKILLS_NO_CONFIG": "1"})
 npx = "npx.cmd" if os.name == "nt" else "npx"
 
 with tempfile.TemporaryDirectory(prefix="skills-install-test-") as tmp:
     subprocess.run(
-        [npx, "--yes", "skills@1.10.1", "add", str(root), "--skill", "seekgoal-*", "--agent", "codex", "--copy", "-y"],
+        [npx, "--yes", "skills@1.10.1", "add", str(root / "skills"), "--skill", "*", "--agent", "codex", "--copy", "-y"],
         cwd=tmp, env=env, check=True,
     )
     installed = Path(tmp) / ".agents" / "skills"
     actual = {path.name for path in installed.iterdir() if path.is_dir()} if installed.exists() else set()
-    if actual != set(expected):
+    if actual != expected:
         sys.exit(f"Installed skills differ: expected {sorted(expected)}, got {sorted(actual)}")
     errors = []
     for name in expected:
