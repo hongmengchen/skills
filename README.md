@@ -6,7 +6,7 @@
 技能以 `SKILL.md` 和配套资源组织，可用于支持 Agent Skills 的不同 harness，包括
 Codex、Claude Code 等；具体加载方式和功能以各 harness 为准。
 
-浏览[技能目录](http://skills.hmck.me/)或直接查看仓库中的技能目录。
+浏览[技能目录](https://skills.hmck.me/)或直接查看仓库中的技能目录。
 
 ## 安装与使用
 
@@ -58,7 +58,7 @@ python scripts/test-install-skills.py
 技能位于 `skills/`，网站源码位于 `src/`。构建时读取 `metadata.category`
 生成分类索引，静态产物写入不纳入版本控制的 `dist/`。运行 `npm install` 后，使用 `npm run dev`
 本地预览，或运行 `npm run build` 构建。
-Pages 的发布源需在仓库 Settings → Pages 中选择 **GitHub Actions**。
+合并到 `main` 后，GitHub Actions 构建并部署到 Cloudflare Workers。
 
 ## 参与和许可
 
