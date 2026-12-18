@@ -17,6 +17,7 @@ seekgoal feedback list --ws "$ws" --timeline --search "$keyword" --json
 seekgoal feedback create --ws "$ws" --direction outbound --status waiting --received-at "$sentAt" --source wechat --title "$title" --text "$original" --assistant --request-id "$key" --json
 seekgoal feedback create --ws "$ws" --source wechat --title "$title" --text "$original" --file "$screenshot" --next "$next" --assistant --request-id "$key" --json
 seekgoal feedback get "$id" --ws "$ws" --json
+seekgoal feedback update-message "$id" --ws "$ws" --message-revision "$replyRevision" --text "$confirmedText" --expected-revision "$revision" --assistant --request-id "$editKey" --json
 seekgoal feedback update-message-time "$id" --ws "$ws" --message-revision "$replyRevision" --received-at "$at" --expected-revision "$revision" --assistant --request-id "$correctionKey" --json
 seekgoal feedback message "$id" --ws "$ws" --direction inbound --sender-name "$name" --received-at "$at" --text "$reply" --expected-revision "$revision" --assistant --request-id "$messageKey"
 seekgoal feedback append "$id" --ws "$ws" --text "$note" --file "$document" --assistant --expected-revision "$revision" --request-id "$appendKey"
@@ -26,6 +27,8 @@ seekgoal feedback task create "$id" --ws "$ws" --title "$title" --text "$summary
 客户发起用 inbound，我方主动联系用 outbound。按消息实际时间填写 --received-at（含时区的 RFC3339）。未收到客户回复用 waiting，待我方回复用 reply。不要把客户的新话题当成之前沟通的回复。
 
 补录同一事项的对话用 message，方向按本条消息填写。内部备注用 append。补录不自动改变跟进状态。我方可用 --sender-id 指定已核实的公司成员，或用 --sender-name 填写姓名。对方只能用 --sender-name。发送人未知时留空，不把记录人当成发送人。
+
+用 update-message 只替换已确认的回复原文。保留微信表情文字（如 [微笑]）和 Emoji，不根据占位文字猜测表情。
 
 修正单条回复前先用 `get` 按原文和发送人核对目标。用 `operation=message` 的条目 revision 作为 `--message-revision`，整条沟通的 revision 作为 `--expected-revision`。只知道在某时之后时，使用 `--after` 代替 `--received-at`，不能猜测准确时间或用补录时间代替。保存后重新读取，核对目标回复和修改历史。
 
