@@ -52,7 +52,10 @@ export default function Reader({name,repo}: {name:string;repo:string}) {
   return (
           <Markdown
             remarkPlugins={[remarkGfm]}
-            components={{ pre: ({ children }) => <MarkdownCodeBlock>{children}</MarkdownCodeBlock> }}
+            components={{
+              h1: ({ children }) => children === name ? null : <h2>{children}</h2>,
+              pre: ({ children }) => <MarkdownCodeBlock>{children}</MarkdownCodeBlock>,
+            }}
             urlTransform={(url, key) => {
               const safe = defaultUrlTransform(url);
               if (!safe || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(safe)) return safe;

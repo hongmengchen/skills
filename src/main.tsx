@@ -2,7 +2,6 @@ import { lazy, Suspense, useRef, useEffect, useState, type MouseEvent as ReactMo
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 
-import { AmbientArt } from './ambient-art';
 import avatarNav from './assets/avatar-nav.webp';
 import skills from './search-index.json';
 import mark from './hmck-mark.svg?raw';
@@ -17,8 +16,8 @@ const THEME_KEY = 'hmck-theme';
 const STARS_CACHE_KEY = 'hmck-skills-stars';
 const STARS_CACHE_TTL = 600_000;
 const categories = [
-  ['all', '全部'], ['git', 'Git'],
-  ['naming', '命名'], ['tools', '工具'], ['skills', 'Skills'],
+  ['all', '全部分类'], ['git', 'Git'],
+  ['naming', '命名'], ['tools', '工具'], ['skills', '技能发布'],
 ] as const;
 
 type ThemeMode = 'system' | 'light' | 'dark';
@@ -231,26 +230,53 @@ function ScrollToTop() {
   );
 }
 
-const symbols: Record<string,string> = { git: "±", naming: "Aa", tools: ">_", skills: "✦" };
-const summaries: Record<string,string> = {
-  "hmck":"管理本地终端工具和插件版本。",
-  "reference-sources":"查找本机集中存放的开源参考代码。",
-  "skill-publish-index":"通过 skills.sh 临时安装并验证新发布的技能。",
-  "argo-token":"为 Argo CD 命令行配置服务器和只读凭据。",
-  "git-commit":"根据实际变更和仓库惯例拟写提交信息。",
-  "git-merge-deploy":"从提交、验证到合并，跟踪一次完整的上线流程。",
-  "git-verify-changes":"按改动范围选择测试，复用已经通过的验证结果。",
-  "kube-token":"检查 Kubernetes 凭据的有效期，按需更新。",
-  "npm-token":"检查和更新 npm 仓库凭据。",
-  "naming-component":"根据组件职责和项目约定选择名字。",
-  "naming-file":"根据文件用途和仓库约定选择文件名。",
+const featured = ['git-merge-deploy', 'reference-sources', 'git-commit'];
+const collections = [['all', '全部'], ['featured', '精选'], ['recent', '最近更新']] as const;
+type Collection = typeof collections[number][0];
+
+const labels: Record<string, [string, string]> = {
+  'argo-token': ['配置 Argo CD', '为命令行设置服务器地址和只读凭据。'],
+  'git-cleanup': ['清理分支', '检查已合并的分支和可清理的工作树。'],
+  'git-commit': ['编写提交信息', '按仓库惯例概括代码改动，完成提交。'],
+  'git-merge-deploy': ['合并与上线', '检查改动，跟踪合并请求、流水线和部署结果。'],
+  'git-verify-changes': ['验证代码改动', '根据改动范围选择测试，复用已通过的验证结果。'],
+  'hmck': ['管理命令行工具', '查看本地工具和插件的版本，按需安装或升级。'],
+  'kube-token': ['更新 Kubernetes 凭据', '检查集群访问凭据的有效期，按需更新 kubeconfig。'],
+  'naming-component': ['给组件命名', '结合组件职责和项目约定，为组件、属性和 Hook 取名。'],
+  'naming-file': ['给文件命名', '根据文件用途和仓库约定选择文件名。'],
+  'npm-token': ['更新 npm 凭据', '检查本地 npm 仓库凭据，更新过期的令牌。'],
+  'reference-sources': ['查阅参考源码', '在本机的开源项目中查找可借鉴的实现。'],
+  'route-design': ['设计页面路由', '规划页面地址和导航层级，检查现有路由的组织方式。'],
+  'skill-publish-index': ['验证技能收录', '在临时目录安装已发布的技能，触发并检查 skills.sh 收录。'],
 };
+
+function Chevron() {
+  return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>;
+}
+
+function InstallButton({ name, copied, onCopy }: {
+  name: string;
+  copied: boolean;
+  onCopy: (key: string, command: string) => Promise<void>;
+}) {
+  return <button type="button" className="copy" data-copied={copied || undefined}
+    aria-label={copied ? `已复制 ${name} 的安装命令` : `复制 ${name} 的安装命令`}
+    onClick={() => void onCopy(name, installCommand(name))}>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {copied ? <path d="m4 12 5 5L20 6"/> : <><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></>}
+    </svg>
+    {copied ? '已复制' : '复制安装命令'}
+  </button>;
+}
+
+const installCommand = (name: string) => `npx skills add hongmengchen/skills --skill ${name}`;
 
 function App() {
   const search = useRef<HTMLInputElement>(null);
   const position = useRef(0);
   const previous = useRef("");
-  const [recentOpen, setRecentOpen] = useState(false);
+  const [firstVisit, setFirstVisit] = useState(true);
+  const [collection, setCollection] = useState<Collection>('all');
   const [preview, setPreview] = useState("");
   useEffect(() => {
     const old = history.scrollRestoration;
@@ -266,6 +292,7 @@ function App() {
     }
     window.addEventListener("keydown", shortcut);
     return () => {
+      window.clearTimeout(copyTimer.current);
       history.scrollRestoration = old;
       window.removeEventListener("keydown", shortcut);
     };
@@ -273,8 +300,8 @@ function App() {
   const [category, setCategory] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState('');
+  const copyTimer = useRef<number>();
   const [counts, setCounts] = useState<Record<string, number>>({});
-  const [countsLoaded, setCountsLoaded] = useState(false);
   const [hash, setHash] = useState(window.location.hash);
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try { return parseTheme(localStorage.getItem(THEME_KEY)); } catch { return 'system'; }
@@ -313,9 +340,8 @@ function App() {
         .then(response => response.ok ? response.json() : null)
         .then(data => {
           if (data?.counts && typeof data.counts === 'object') setCounts(data.counts);
-          setCountsLoaded(true);
         })
-        .catch(() => setCountsLoaded(true));
+        .catch(() => { /* Keep the skills.sh link if stats are unavailable. */ });
     };
     refresh();
     const timer = window.setInterval(refresh, 300_000);
@@ -330,10 +356,9 @@ function App() {
       const detail = nextHash.startsWith("#/skills/");
       if (detail && search.current) {
         position.current = window.scrollY;
-        if (document.activeElement?.closest(".picks")) previous.current = "";
       }
       const commit = () => {
-        flushSync(() => setHash(nextHash));
+        flushSync(() => { setFirstVisit(false); setHash(nextHash); });
         window.scrollTo({ top: detail ? 0 : position.current, behavior: "instant" });
         if (!detail && previous.current) {
           document.getElementById(previous.current)?.focus({ preventScroll: true });
@@ -349,29 +374,50 @@ function App() {
     return () => window.removeEventListener('hashchange', update);
   }, []);
 
-  function chooseCategory(value: string) {
-    const update = () => {setCategory(value); setPreview("");};
+  function changeFilters(next: Collection, group: string) {
+    if (collection === next && category === group) return;
+    const update = () => { setCollection(next); setCategory(group); setPreview(''); };
     const doc = document as ViewTransitionDocument;
-    if (!doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) update();
+    if (!doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) update();
     else doc.startViewTransition(() => flushSync(update));
   }
+
+  function reset() {
+    changeFilters('all', 'all');
+    setQuery('');
+    setPreview('');
+    search.current?.focus({ preventScroll: true });
+  }
+
   const detailName = hash.startsWith('#/skills/') ? hash.slice('#/skills/'.length) : '';
   const selected = skills.find(skill => skill.name === detailName);
-  const shown = skills.filter(skill => (category === 'all' || skill.category === category)
-    && `${skill.name} ${skill.description} ${summaries[skill.name] ?? ""}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  const term = query.trim().toLowerCase();
+  const matches = skills.filter(skill => (category === 'all' || skill.category === category)
+    && [skill.name, skill.description, ...(labels[skill.name] ?? [])].some(text => text.toLowerCase().includes(term)));
+
+  const groups = {
+    all: matches,
+    featured: matches.filter(skill => featured.includes(skill.name)),
+    recent: recent.filter(skill => matches.includes(skill)),
+  };
+  const shown = groups[collection];
 
   async function copy(key: string, command: string) {
     try {
       await navigator.clipboard.writeText(command);
       setCopied(key);
-      window.setTimeout(() => setCopied(current => current === key ? '' : current), 2000);
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopied(''), 2000);
     } catch {
       window.prompt('复制安装命令：', command);
     }
   }
 
-  const formatInstallCount = (name: string) =>
-    counts[name] != null ? counts[name].toLocaleString() : countsLoaded ? '—' : '…';
+  const installStats = (name: string, visible = true) => (
+    <a href={`https://skills.sh/hongmengchen/skills/${name}`} tabIndex={visible ? 0 : -1}>
+      {counts[name] != null ? `安装 ${counts[name].toLocaleString()} 次` : 'skills.sh'}
+    </a>
+  );
 
   const themeLabels: Record<ThemeMode, string> = { system: '跟随系统', light: '亮色', dark: '暗色' };
   const next = nextTheme(theme);
@@ -388,7 +434,6 @@ function App() {
   }
 
   return <>
-    <AmbientArt variant={detailName ? 'branches' : 'dots'} />
     <a className="skip" href="#main" onClick={event => { event.preventDefault(); document.getElementById('main')?.focus(); }}>跳转到正文</a>
     <header className="site-header">
       <a className="brand" href="https://hmck.me/" aria-label="鸿蒙初开，返回个人网站"><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} /></a>
@@ -409,116 +454,113 @@ function App() {
       </div>
     </header>
     <main id="main" className="wrap" tabIndex={-1}>
-      {detailName ? selected ? <article className="detail slide-enter-content">
-        <a className="back" href="#/">← 返回技能目录</a>
-        <p className="eyebrow">HMCK / SKILLS</p>
-        <h1>{selected.name}</h1>
-        <p className="detail-description">{selected.description}</p>
-        <p className="hero-note">
-          <a href={`https://skills.sh/hongmengchen/skills/${selected.name}`}>
-            skills.sh 安装量：<span className="install-count">{formatInstallCount(selected.name)}</span> ↗
-          </a>
-        </p>
-        <div className="detail-actions">
-          <button
-            type="button"
-            className="copy"
-            data-copied={copied === selected.name ? 'true' : undefined}
-            onClick={() => void copy(selected.name, `npx skills add hongmengchen/skills --skill ${selected.name}`)}
-          >
-            {copied === selected.name ? '已复制 ✓' : '复制安装命令'}
-          </button>
-          <a href={`${repo}/tree/main/${selected.path}`}>在 GitHub 查看源码 ↗</a>
+      {detailName ? selected ? <article className={firstVisit ? 'detail opening' : 'detail'}>
+        <a className="back" href="#/"><Chevron/>技能目录</a>
+        <h1>{labels[selected.name]?.[0] ?? selected.name}</h1>
+        <div className="meta">
+          <code>{selected.name}</code>
+          {selected.updated && <time dateTime={selected.updated}>{selected.updated} 更新</time>}
+          {installStats(selected.name)}
         </div>
-        <div className="detail-file">SKILL.md</div>
+        <p className="detail-description">{labels[selected.name]?.[1] ?? selected.description}</p>
+        <div className="detail-actions">
+          <InstallButton name={selected.name} copied={copied === selected.name} onCopy={copy}/>
+          <a href={`${repo}/tree/main/${selected.path}`}>在 GitHub 查看源码</a>
+        </div>
         <div className="markdown">
           <Suspense fallback={<p role="status">正在读取使用说明…</p>}>
             <Reader key={selected.name} name={selected.name} repo={repo} />
           </Suspense>
         </div>
-      </article> : <div className="detail slide-enter-content"><a className="back" href="#/">← 返回技能目录</a><h1>没有找到该技能</h1><p>这个技能可能已更名或移除。</p></div> : <>
-      <section className="hero slide-enter-content">
-        <p className="eyebrow">HMCK / SKILLS</p>
-        <h1>技能目录</h1>
-        <p className="intro">从提交代码到部署上线，挑一个技能交给你的 Agent。</p>
-
+      </article> : <div className="detail"><a className="back" href="#/"><Chevron/>技能目录</a><h1>没有找到该技能</h1><p>这个技能可能已更名或移除。</p></div> : <>
+      <section className={firstVisit ? 'hero opening' : 'hero'} aria-labelledby="catalog-title">
+        <h1 id="catalog-title">技能目录</h1>
+        <p className="intro">按需安装，扩展编程助手的能力。</p>
       </section>
-      <section aria-label="技能目录">
+      <section aria-label="技能目录" className="catalog">
         <div className="toolbar">
-          <div className="filters" role="group" aria-label="筛选技能分类">
-            {categories.map(([value, label]) => (
-              <button key={value} type="button" className="filter" aria-pressed={category === value} onClick={() => chooseCategory(value)}>{label}</button>
+          <div className="filters" role="group" aria-label="浏览技能">
+            {collections.map(([value, label]) => (
+              <button key={value} type="button" className="filter" aria-pressed={collection === value}
+                onClick={() => changeFilters(value, category)}>
+                {label}
+                <span className="total">{groups[value].length}</span>
+                {collection === value && <span className="indicator" aria-hidden="true"/>}
+              </button>
             ))}
           </div>
-          <label className="search">
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input ref={search} onKeyDown={e=>{
-              if (e.nativeEvent.isComposing) return;
-              if (e.key==="Enter" || e.key==="ArrowDown") {
-                const first=document.querySelector<HTMLAnchorElement>(".skill h2 a");
-                if(e.key==="Enter") first?.click(); else first?.focus();
-              }
-            }} type="search" placeholder="搜索技能或描述" aria-label="搜索技能或描述" value={query} onChange={event => {setQuery(event.target.value); setPreview("");}} />
-            <kbd>/</kbd>
-          </label>
+          <div className="criteria">
+            <label className="category">
+              <select aria-label="筛选技能分类" value={category}
+                onChange={e => changeFilters(collection, e.target.value)}>
+                {categories.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+              <Chevron/>
+            </label>
+            <label className="search">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input ref={search} type="search" placeholder="搜索名称或用途" aria-label="搜索技能或描述"
+                value={query} onChange={e => { setQuery(e.target.value); setPreview(''); }}
+                onKeyDown={e => {
+                  if (e.nativeEvent.isComposing) return;
+                  const first = document.querySelector<HTMLAnchorElement>('.skill h2 a');
+                  if (e.key === 'Enter') first?.click();
+                  if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus(); }
+                }}/>
+              {!query && <kbd>/</kbd>}
+            </label>
+          </div>
         </div>
-        {!query && category==="all" && <div className="picks">
-          <span>精选</span>
-          {["git-merge-deploy","reference-sources","git-commit"].map(name=><a key={name} href={"#/skills/"+name}>{name}</a>)}
-          {recent.length>0 && <details open={recentOpen} onToggle={event=>setRecentOpen(event.currentTarget.open)}><summary>最近更新</summary>{recent.map(item=><a key={item.name} href={"#/skills/"+item.name}>{item.name} · {item.updated}</a>)}</details>}
-        </div>}
-        <div className="list-head"><span>{query.trim() ? "搜索结果" : category==="all" ? "全部技能" : categories.find(([id])=>id===category)?.[1]}</span><span aria-live="polite">{shown.length} / {skills.length}</span></div>
+        <div role="status" className="sr-only">找到 {shown.length} 项技能</div>
         <div className="list">
-          {shown.length ? shown.map((skill) => (
-            <article className="skill" style={{viewTransitionName: "row-"+skill.name} as React.CSSProperties} key={skill.name}>
-              <span className="number" aria-hidden="true">{symbols[skill.category]}</span>
+          {shown.length ? shown.map(skill => {
+            const expanded = preview === skill.name;
+            const [title, summary] = labels[skill.name] ?? [skill.name, skill.description];
+            return <article className="skill" key={skill.name}>
               <div className="skill-content">
-                <h2><a onPointerEnter={()=>void loadReader().catch(()=>{})} id={"row-"+skill.name} onClick={e=>{previous.current=e.currentTarget.id;}} href={`#/skills/${skill.name}`}>{skill.name}<span className="arrow" aria-hidden="true"> →</span></a></h2>
-                <p className="description">{summaries[skill.name] ?? skill.description.split(/(?<=[。！？])/)[0]}</p>
-                <div className="meta">
-                  <button type="button" aria-expanded={preview===skill.name} onClick={()=>setPreview(preview===skill.name?"":skill.name)}>{preview===skill.name?"收起 −":"快速预览 +"}</button>
-                  <span>{categories.find(([value]) => value === skill.category)?.[1]}</span>
-                  <span aria-hidden="true">·</span>
-                  <a href={`https://skills.sh/hongmengchen/skills/${skill.name}`}>
-                    skills.sh 安装量：<span className="install-count">{formatInstallCount(skill.name)}</span>
+                <h2>
+                  <a onPointerEnter={() => void loadReader().catch(() => {})} id={'row-' + skill.name}
+                    onClick={e => { previous.current = e.currentTarget.id; }} href={`#/skills/${skill.name}`}>
+                    {title}
                   </a>
-                </div>
-                {preview===skill.name && <div className="quick">
-                  {skill.description}
-                  <code>npx skills add hongmengchen/skills --skill {skill.name}</code>
-                  <a href={`#/skills/${skill.name}`} onClick={()=>{previous.current="row-"+skill.name;}}>查看完整用法 →</a>
-                </div>}
+                  {title !== skill.name && <code>{skill.name}</code>}
+                </h2>
+                <p className="description">{summary}</p>
               </div>
-              <button
-                type="button"
-                className="copy"
-                data-copied={copied === skill.name ? 'true' : undefined}
-                aria-label={`复制 ${skill.name} 的安装命令`}
-                onClick={() => void copy(skill.name, `npx skills add hongmengchen/skills --skill ${skill.name}`)}
-              >
-                {copied === skill.name ? '已复制 ✓' : '复制安装命令'}
-              </button>
-            </article>
-          )) : (
-            <div className="empty">
-              <p>没有找到匹配的技能。</p>
-              <p>试试其他关键词或分类。</p>
-              {(category !== 'all' || query.trim() !== '') && (
-                <button
-                  type="button"
-                  className="reset-btn"
-                  onClick={() => { setCategory('all'); setQuery(''); }}
-                >
-                  重置筛选
+              <div className="row-actions">
+                <button type="button" className="preview-toggle" aria-label={(expanded ? "收起" : "预览") + title} aria-expanded={expanded}
+                  aria-controls={'preview-' + skill.name} onClick={() => setPreview(expanded ? '' : skill.name)}>
+                  {expanded ? '收起' : '预览'}<Chevron/>
                 </button>
-              )}
+                <InstallButton name={skill.name} copied={copied === skill.name} onCopy={copy}/>
+              </div>
+              <div className="quick" id={'preview-' + skill.name} aria-hidden={!expanded}>
+                <div>
+                  <div className="quick-body">
+                    <p>{skill.description}</p>
+                    <code>{installCommand(skill.name)}</code>
+                    <div className="meta">
+                      <a href={`#/skills/${skill.name}`} tabIndex={expanded ? 0 : -1}
+                        onClick={() => { previous.current = 'row-' + skill.name; }}>查看完整用法</a>
+                      <span>{categories.find(([value]) => value === skill.category)?.[1]}</span>
+                      {skill.updated && <time dateTime={skill.updated}>{skill.updated} 更新</time>}
+                      {installStats(skill.name, expanded)}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>;
+          }) : (
+            <div className="empty">
+              <p>没有匹配的技能</p>
+              <button type="button" className="reset-btn" onClick={reset}>查看全部技能</button>
             </div>
           )}
         </div>
       </section>
       <aside className="install">
-        <h2>开始使用</h2>
-        <p>使用 skills CLI 安装仓库中的技能。</p>
+        <h2>从终端安装</h2>
+        <p>运行以下命令，选择要安装的技能。</p>
         <div className="install-box">
           <code className="command">npx skills add hongmengchen/skills</code>
           <button
@@ -538,6 +580,7 @@ function App() {
       <span>© {new Date().getFullYear()} 鸿蒙初开</span>
       <span><a href="https://hmck.me/">个人网站</a><a href={repo}>查看源码 ↗</a></span>
     </footer>
+    <span className="sr-only" role="status">{copied ? "已复制安装命令" : ""}</span>
     <ScrollToTop />
   </>;
 }

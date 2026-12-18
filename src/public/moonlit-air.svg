@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <title>山岚与流萤</title>
+  <style>
+    .air {
+      --ridge: #52779b;
+      --bird: #344f6e;
+    }
+    #night:target ~ .air {
+      --ridge: #6694c2;
+      --bird: #cadbf0;
+    }
+    .east { transform: translateX(100%) scaleX(-1) }
+    .ridge { fill: var(--ridge) }
+    .veil { fill: url(#mist) }
+    .haze { fill: url(#haze) }
+    .flock { fill: var(--bird); opacity: 0 }
+    .lights { display: none }
+    #night:target ~ .air .lights { display: block }
+    @keyframes drift { to { transform: translate(54px,-12px) } }
+    @keyframes cross {
+      0% { transform: translate(15px,38px); opacity: 0 }
+      9%,34% { opacity: .52 }
+      46%,100% { transform: translate(138px,-38px); opacity: 0 }
+    }
+    @keyframes beat { to { transform: scaleY(-.5) } }
+    @keyframes flicker {
+      0%,100% { opacity: 0 }
+      36% { opacity: 1 }
+      90% { opacity: 0; transform: translate(-6px,-34px) }
+    }
+    @keyframes rise {
+      0%,100% { opacity: 0 }
+      28% { opacity: .9 }
+      62% { opacity: .55; transform: translate(15px,-32px) }
+      90%,100% { opacity: 0; transform: translate(-4px,-58px) }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .veil, .haze { animation: drift 15s ease-in-out infinite alternate }
+      .haze { animation-direction: alternate-reverse; animation-duration: 21s }
+      .flock { animation: cross 32s linear -5s infinite }
+      .east .flock { animation-delay: -21s }
+      .wing { animation: beat 1.1s ease-in-out infinite alternate }
+      .lights circle { animation: rise 9s ease-in-out infinite both }
+    }
+    @media (max-width:1260px) { .flock { display: none } }
+    @media (max-width:1120px) {
+      .lights circle:nth-child(even) { display: none }
+      .lights { transform: translateX(-10px) }
+      .bank { opacity: .75 }
+    }
+    @media (max-width:820px) {
+      .bank { opacity: .56 }
+      .lights { opacity: .66 }
+    }
+    @media (max-width:560px) {
+      .bank { opacity: .47 }
+      .lights { transform: translateX(-15px); opacity: .55 }
+      .lights circle { animation-name: flicker }
+    }
+  </style>
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="white"/>
+      <stop offset=".44" stop-color="white" stop-opacity=".66"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edge" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="900">
+      <rect width="360" height="900" fill="url(#fade)"/>
+    </mask>
+    <radialGradient id="mist">
+      <stop stop-color="#d2e5fb" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#d2e5fb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#729aca" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#729aca" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spark">
+      <stop stop-color="#fff1bf"/>
+      <stop offset=".14" stop-color="#ffdd95"/>
+      <stop offset=".22" stop-color="#f4bc60" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#e3ac54" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="night"/>
+  <g class="air">
+    <svg class="bank" width="30%" height="100%" viewBox="0 0 360 900" preserveAspectRatio="none">
+      <g mask="url(#edge)">
+        <ellipse class="haze" cx="-20" cy="200" rx="360" ry="315"/>
+        <ellipse class="haze" cx="52" cy="674" rx="330" ry="262" style="animation-delay:-15s"/>
+        <path class="ridge" opacity=".085" d="M0 538L4 539 8 544 12 543 15 545 19 549 23 552 27 552 32 551 36 549 40 553 43 557 47 557 51 563 55 565 58 567 62 570 66 572 69 575 73 572 77 577 80 582 84 582 87 587 91 588 95 592 99 591 102 590 106 592 110 593 114 591 117 587 121 582 125 580 129 582 132 583 136 581 140 578 144 574 147 571 151 567 155 564 160 564 164 565 168 563 171 563 175 561 178 553 182 553 186 554 190 557 194 560 198 557 202 562 206 565 210 566 214 573 217 574 221 576 224 577 228 583 232 585 236 588 240 588 244 589 248 589 252 587 256 590 260 592 264 597 268 599 271 604 275 607 279 610 283 615 287 617 291 617 295 621 299 620 303 619 307 620 311 622 315 626 319 629 324 627 328 628 332 630 336 629 340 633 344 637 348 638 352 639 356 639 360 640 V900H0Z"/>
+        <ellipse class="veil" cx="70" cy="610" rx="282" ry="64"/>
+        <path class="ridge" opacity=".09" d="M0 600L4 606 8 609 12 611 16 614 20 616 24 623 27 621 31 621 34 620 38 623 42 630 46 629 50 631 55 632 59 628 63 636 67 641 71 640 76 645 80 651 84 655 88 661 92 662 96 668 101 665 105 668 109 671 113 673 117 677 120 681 124 684 128 691 131 690 135 698 139 697 143 700 146 698 150 695 154 696 158 697 162 702 166 705 170 706 173 707 177 708 181 714 185 716 189 716 193 716 196 713 200 709 204 710 208 712 212 714 215 712 219 715 223 712 226 710 230 710 234 706 238 701 241 699 245 697 249 696 252 695 256 696 260 693 264 694 267 692 271 691 275 688 279 687 282 685 286 684 290 682 294 679 297 675 301 677 305 673 309 675 313 676 317 675 321 675 325 672 329 672 333 674 336 677 340 678 344 674 348 673 352 675 356 674 360 676 V900H0Z"/>
+        <ellipse class="veil" cx="92" cy="721" rx="276" ry="40" style="animation-delay:-7s"/>
+        <path class="ridge" opacity=".115" d="M0 738L4 739 9 733 13 732 17 729 21 731 24 733 28 731 31 734 35 735 39 741 44 749 48 750 52 757 56 762 60 761 64 764 68 764 73 770 77 771 81 775 85 779 89 779 93 785 96 785 100 789 104 791 108 791 112 792 116 788 119 788 123 790 127 790 131 792 135 793 139 795 143 799 147 801 151 802 155 804 159 807 163 813 167 812 171 812 175 815 179 813 183 811 187 808 191 811 195 810 199 809 203 808 207 809 211 811 215 814 219 815 223 815 227 820 231 820 234 823 238 827 242 830 246 832 250 831 254 832 258 838 262 842 266 839 270 839 274 840 278 839 282 841 286 844 290 843 294 845 298 846 302 846 306 846 310 849 314 849 317 844 321 847 325 848 329 850 333 850 337 852 341 847 345 850 348 849 352 847 356 852 360 850 V900H0Z"/>
+        <ellipse class="veil" cx="152" cy="858" rx="320" ry="55" style="animation-delay:-11s"/>
+      </g>
+    </svg>
+    <g style="transform:translateY(29vh)">
+      <g class="flock">
+        <g transform="scale(.78)"><path class="wing" d="M-15-9Q-4-8 0-2Q5-9 14-10Q4-5 0 2Q-6-5-15-9"/><path d="M-5 0Q-1-2 6 1L-1 2Z"/></g>
+        <g transform="translate(-25 -14) scale(.48)"><path class="wing" style="animation-delay:-.7s" d="M-15-9Q-4-8 0-2Q5-9 14-10Q4-5 0 2Q-6-5-15-9"/></g>
+        <g transform="translate(-42 8) scale(.38)"><path class="wing" style="animation-delay:-1.4s" d="M-15-9Q-4-8 0-2Q5-9 14-10Q4-5 0 2Q-6-5-15-9"/></g>
+      </g>
+    </g>
+    <g class="lights" fill="url(#spark)">
+      <circle cx="27" cy="76%" r="9" style="animation-delay:-3s"/>
+      <circle cx="78" cy="82%" r="6" style="animation-delay:-6s"/>
+      <circle cx="36" cy="45%" r="7" style="animation-delay:-1s"/>
+      <circle cx="108" cy="94%" r="8" style="animation-delay:-8s"/>
+    </g>
+  </g>
+  <g class="air east">
+    <svg class="bank" width="30%" height="100%" viewBox="0 0 360 900" preserveAspectRatio="none">
+      <g mask="url(#edge)">
+        <ellipse class="haze" cx="58" cy="280" rx="290" ry="320" style="animation-delay:-12s"/>
+        <ellipse class="haze" cx="76" cy="734" rx="336" ry="270"/>
+        <path class="ridge" opacity=".08" d="M0 502L4 504 8 509 12 510 17 508 21 512 25 514 29 518 33 521 36 526 40 533 43 535 47 536 51 535 54 536 58 533 62 536 66 538 69 545 73 542 77 545 81 550 84 552 88 557 92 560 96 563 100 567 103 568 107 570 111 567 115 573 118 575 122 577 126 585 129 590 133 593 137 598 140 600 144 606 148 608 152 611 155 608 159 609 163 613 167 614 171 618 175 621 178 622 182 627 186 631 190 632 194 635 198 637 201 635 205 632 209 633 212 628 216 631 220 635 224 638 228 639 232 640 236 637 240 643 244 647 248 647 252 649 256 650 260 649 263 652 267 647 270 647 274 648 278 648 282 652 286 655 290 652 294 657 297 660 301 662 305 661 309 663 313 665 317 667 321 667 325 665 329 663 333 665 337 666 340 666 344 667 348 670 352 665 356 665 360 667 V900H0Z"/>
+        <ellipse class="veil" cx="129" cy="626" rx="254" ry="72" style="animation-delay:-13s"/>
+        <path class="ridge" opacity=".09" d="M0 654L4 656 8 660 12 659 16 661 20 660 23 664 27 668 31 666 35 671 39 670 43 670 47 669 52 668 56 664 60 660 64 660 68 664 72 660 76 664 80 663 84 664 88 663 92 665 96 666 100 664 104 662 108 655 112 648 116 645 120 642 124 638 128 637 132 635 136 628 140 629 145 628 149 625 153 623 157 621 161 619 164 612 168 609 172 606 176 606 180 607 184 614 189 616 193 613 197 618 202 618 206 616 210 619 214 624 218 624 222 626 226 633 230 635 234 637 238 633 241 634 245 633 249 639 253 638 257 643 261 645 266 646 270 651 274 655 278 659 282 662 286 663 290 666 294 668 299 666 303 667 307 665 311 668 315 674 319 675 323 676 327 680 331 682 336 685 340 693 344 697 348 701 352 699 356 703 360 707 V900H0Z"/>
+        <ellipse class="veil" cx="140" cy="716" rx="305" ry="54" style="animation-delay:-5s"/>
+        <path class="ridge" opacity=".125" d="M0 700L4 704 8 704 12 706 15 707 19 708 23 709 27 714 31 716 35 720 39 719 43 724 47 724 51 732 55 733 59 737 63 739 67 739 71 745 75 744 79 747 83 747 87 745 91 742 95 746 99 746 103 748 107 750 110 753 114 757 118 760 122 762 125 766 129 770 133 770 137 770 141 773 145 769 149 768 153 774 157 776 161 777 164 778 168 777 172 782 176 784 180 784 184 784 188 783 193 785 197 783 201 785 205 785 209 787 213 791 217 794 221 792 225 798 229 798 232 798 236 804 240 809 244 807 248 810 252 813 256 813 260 814 264 811 269 811 273 813 277 816 281 815 285 816 289 817 293 816 297 820 301 817 305 818 309 815 313 816 317 819 321 818 325 819 328 819 332 814 336 815 340 816 344 816 348 816 352 819 356 816 360 816 V900H0Z"/>
+        <ellipse class="veil" cx="82" cy="816" rx="249" ry="41"/>
+      </g>
+    </svg>
+    <g style="transform:translateY(41vh)">
+      <g class="flock">
+        <g transform="scale(.64)"><path class="wing" d="M-15-9Q-4-8 0-2Q5-9 14-10Q4-5 0 2Q-6-5-15-9"/></g>
+        <g transform="translate(-27 12) scale(.44)"><path class="wing" style="animation-delay:-.9s" d="M-15-9Q-4-8 0-2Q5-9 14-10Q4-5 0 2Q-6-5-15-9"/></g>
+      </g>
+    </g>
+    <g class="lights" fill="url(#spark)">
+      <circle cx="24" cy="63%" r="7" style="animation-delay:-4s"/>
+      <circle cx="90" cy="71%" r="9" style="animation-delay:-1s"/>
+      <circle cx="39" cy="88%" r="9" style="animation-delay:-7s"/>
+      <circle cx="69" cy="91%" r="6" style="animation-delay:-3s"/>
+    </g>
+  </g>
+</svg>
