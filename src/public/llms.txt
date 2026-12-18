@@ -1,0 +1,20 @@
+# 鸿蒙初开 · Agent Skills
+
+> hongmengchen/skills 是一组可复用的 Agent Skills，用于帮助不同的 AI 开发工具理解工具、遵循工作流并完成任务。
+
+## 技能与安装
+
+- [技能目录](https://skills.hmck.me/): 浏览技能及其用途。
+- [安装与使用说明](https://raw.githubusercontent.com/hongmengchen/skills/main/README.md): Skills CLI、安装方式与项目说明。
+- [技能源码](https://github.com/hongmengchen/skills/tree/main/skills): 各技能的 SKILL.md 和配套资源。
+- [skills.sh 索引](https://skills.sh/hongmengchen/skills): 已索引技能与安装统计。
+
+## 统计接口
+
+- [GitHub 星标数](https://skills.hmck.me/api/github-stars): GET，返回 JSON；数据来自 GitHub，上游异常时返回 503。
+- [技能安装数](https://skills.hmck.me/api/install-counts): GET，返回 JSON；数据来自 skills.sh，可能不完整或暂时不可用。
+
+## 相关网站
+
+- [个人网站](https://hmck.me/): 开源工具、文章与思考。
+- [个人简介](https://about.hmck.me/): 关于鸿蒙初开。
