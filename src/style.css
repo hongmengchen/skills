@@ -1,14 +1,14 @@
 :root {
   color-scheme: light;
-  --bg: #f7f8fa;
-  --ink: #364759;
-  --strong: #192b40;
-  --muted: #56677b;
-  --faint: #607187;
-  --line: #233d5e23;
-  --soft: #45699210;
-  --accent: #355e86;
-  --gold: #895b1d;
+  --bg: #fcf7ed;
+  --ink: #37484f;
+  --strong: #183942;
+  --muted: #59656b;
+  --faint: #626b70;
+  --line: #8053342b;
+  --soft: #c9683012;
+  --accent: #a34124;
+  --gold: #954229;
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -19,14 +19,14 @@
 }
 :root.dark {
   color-scheme: dark;
-  --bg: #0d1623;
-  --ink: #cdd8e6;
-  --strong: #f1f4fa;
-  --muted: #a7b7ca;
-  --faint: #91a4bb;
-  --line: #c0d4ec26;
-  --soft: #99bde616;
-  --accent: #a8cbef;
+  --bg: #0d1927;
+  --ink: #d5dfe9;
+  --strong: #fff4da;
+  --muted: #adbdce;
+  --faint: #96aabd;
+  --line: #b7cfe32b;
+  --soft: #b0cbe616;
+  --accent: #f0cb90;
   --gold: #e8c68b;
 }
 * { box-sizing: border-box; }
@@ -36,7 +36,7 @@ html { scrollbar-gutter: stable; background: var(--bg); }
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 9999; }
 body { margin: 0; background: transparent; color: var(--ink); font-family: "Inter Variable", "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
-::selection { background: #83a4ce50; color: var(--strong); }
+::selection { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--strong); }
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
 button { cursor: pointer; }
