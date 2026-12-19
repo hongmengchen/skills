@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="查找适合编程助手的技能，查看使用说明并复制安装命令。">
+  <link rel="canonical" href="https://skills.hmck.me/">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/ma-shan-zheng-skills.woff2" crossorigin>
-  <link rel="preload" as="image" href="/yanqing-moonlit.svg">
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="/favicon-ink.svg">
   <script>
     let theme;
@@ -15,11 +15,23 @@
     document.documentElement.classList.toggle('dark', dark);
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
     document.getElementById('site-favicon').href = dark ? '/favicon-light.svg' : '/favicon-ink.svg';
+    const scene = document.createElement('link');
+    scene.rel = 'preload';
+    scene.as = 'image';
+    scene.href = dark ? '/yanqing-moonlit.svg' : '/yanqing-sunward.svg';
+    document.head.appendChild(scene);
   </script>
   <title>技能目录 · 鸿蒙初开</title>
 </head>
 <body>
   <div id="root"></div>
+  <noscript>
+    <main>
+      <h1>鸿蒙初开 · 技能目录</h1>
+      <p>查找适合编程助手的技能，查看使用说明和安装方式。</p>
+      <p><a href="https://github.com/hongmengchen/skills">查看技能源码与安装说明</a></p>
+    </main>
+  </noscript>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
