@@ -7,6 +7,6 @@ export default defineConfig({
     compatibilityDate: "2026-12-11",
     entrypoint,
     env: { ASSETS: bindings.assets() },
-    assets: { runWorkerFirst: ["/api/*"], notFoundHandling: "single-page-application" },
+    assets: { runWorkerFirst: ["/api/*"], notFoundHandling: "404-page" },
   },
 });
