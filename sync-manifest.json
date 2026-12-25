@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills": {
+    "git-branch-manager-use": {
+      "repo": "hongmengchen/git-branch-manager",
+      "ref": "main",
+      "sourcePath": "skills/git-branch-manager-use",
+      "targetPath": "skills/git-branch-manager-use",
+      "commit": "07c05794019e5cdac180af22d8440d664b0224fb",
+      "sha256": "b9c2beafd2230cdba71a496a0a9434db5ed02bff18fa28ee6c7394e527115291"
+    },
+    "harness-sessions-use": {
+      "repo": "hongmengchen/harness-sessions",
+      "ref": "main",
+      "sourcePath": "skills/harness-sessions-use",
+      "targetPath": "skills/harness-sessions-use",
+      "commit": "6a16266b1a469a40673e1c17e2b21dfc59872a1b",
+      "sha256": "4a0e6b747ad6d618ba1673d02f897af59262de854c8c7dbc6e901103c7ddee85"
+    },
+    "skill-stats-use": {
+      "repo": "hongmengchen/skill-stats",
+      "ref": "main",
+      "sourcePath": "skills/skill-stats-use",
+      "targetPath": "skills/skill-stats-use",
+      "commit": "b93ccc0cccb3eec2882dcf64c522a6aae1a3da8c",
+      "sha256": "5922e6f26c25f93eaa7de5b600092a9e1ea1b3637798e9b3116f0a285c522fe2"
+    }
+  }
+}
