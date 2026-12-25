@@ -2,6 +2,13 @@
   "version": 1,
   "sources": [
     {
+      "name": "argo-token-use",
+      "repo": "hongmengchen/argo-token",
+      "ref": "main",
+      "sourcePath": "skills/argo-token-use",
+      "targetPath": "skills/argo-token-use"
+    },
+    {
       "name": "git-branch-manager-use",
       "repo": "hongmengchen/git-branch-manager",
       "ref": "main",
@@ -14,6 +21,27 @@
       "ref": "main",
       "sourcePath": "skills/harness-sessions-use",
       "targetPath": "skills/harness-sessions-use"
+    },
+    {
+      "name": "hmck-use",
+      "repo": "hongmengchen/hmck",
+      "ref": "main",
+      "sourcePath": "skills/hmck-use",
+      "targetPath": "skills/hmck-use"
+    },
+    {
+      "name": "kube-token-use",
+      "repo": "hongmengchen/kube-token",
+      "ref": "main",
+      "sourcePath": "skills/kube-token-use",
+      "targetPath": "skills/kube-token-use"
+    },
+    {
+      "name": "npm-token-use",
+      "repo": "hongmengchen/npm-token",
+      "ref": "main",
+      "sourcePath": "skills/npm-token-use",
+      "targetPath": "skills/npm-token-use"
     },
     {
       "name": "skill-stats-use",
