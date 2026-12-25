@@ -25,13 +25,13 @@
       "commit": "6a16266b1a469a40673e1c17e2b21dfc59872a1b",
       "sha256": "4a0e6b747ad6d618ba1673d02f897af59262de854c8c7dbc6e901103c7ddee85"
     },
-    "hmck-use": {
+    "harness-terminal-use": {
       "repo": "hongmengchen/harness-terminal",
       "ref": "main",
-      "sourcePath": "skills/hmck-use",
-      "targetPath": "skills/hmck-use",
-      "commit": "3ba9f25e488c9eda604eea357a8ae1fbadc165c6",
-      "sha256": "e1af3269d0e8935be4344ec55ac26daa2dd6353e79964c7cd9b1dc09b7d53a9a"
+      "sourcePath": "skills/harness-terminal-use",
+      "targetPath": "skills/harness-terminal-use",
+      "commit": "af752c4786530694113c5db26d6a95d570c4fd1c",
+      "sha256": "2b21371b2b579d6a87922f518251eb899e77b1cd14bde4718840e1365f3e4216"
     },
     "kube-token-use": {
       "repo": "hongmengchen/kube-token",
