@@ -43,14 +43,14 @@ jobs:
       - name: Sync configured upstream skills
         env:
           INPUT_SKILL: ${{ inputs.skill }}
-          PAYLOAD_SKILL: ${{ github.event.client_payload.skill }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           set -eu
-          target="${INPUT_SKILL:-${PAYLOAD_SKILL:-}}"
           args=(--allow-missing)
-          if [ -n "$target" ]; then
-            args+=(--source "$target")
+          # Only filter to one skill on explicit manual input so concurrent
+          # repository_dispatch runs never drop other pending updates from the open PR.
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_SKILL" ]; then
+            args+=(--source "$INPUT_SKILL")
           fi
           node scripts/sync-skills.mjs "${args[@]}"
       - name: Check changes
