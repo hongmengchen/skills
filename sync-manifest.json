@@ -26,7 +26,7 @@
       "sha256": "4a0e6b747ad6d618ba1673d02f897af59262de854c8c7dbc6e901103c7ddee85"
     },
     "hmck-use": {
-      "repo": "hongmengchen/hmck",
+      "repo": "hongmengchen/harness-terminal",
       "ref": "main",
       "sourcePath": "skills/hmck-use",
       "targetPath": "skills/hmck-use",

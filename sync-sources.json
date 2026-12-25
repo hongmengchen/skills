@@ -24,7 +24,7 @@
     },
     {
       "name": "hmck-use",
-      "repo": "hongmengchen/hmck",
+      "repo": "hongmengchen/harness-terminal",
       "ref": "main",
       "sourcePath": "skills/hmck-use",
       "targetPath": "skills/hmck-use"
