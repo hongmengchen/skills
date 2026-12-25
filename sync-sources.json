@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "name": "git-branch-manager-use",
+      "repo": "hongmengchen/git-branch-manager",
+      "ref": "main",
+      "sourcePath": "skills/git-branch-manager-use",
+      "targetPath": "skills/git-branch-manager-use"
+    },
+    {
+      "name": "harness-sessions-use",
+      "repo": "hongmengchen/harness-sessions",
+      "ref": "main",
+      "sourcePath": "skills/harness-sessions-use",
+      "targetPath": "skills/harness-sessions-use"
+    },
+    {
+      "name": "skill-stats-use",
+      "repo": "hongmengchen/skill-stats",
+      "ref": "main",
+      "sourcePath": "skills/skill-stats-use",
+      "targetPath": "skills/skill-stats-use"
+    }
+  ]
+}

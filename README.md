@@ -53,6 +53,15 @@ python scripts/test-install-skills.py
 索引采集和展示时间由平台决定，不能以安装成功声称索引已展示。
 参见 [Skills CLI 的统计说明](https://skills.sh/docs/cli#telemetry)。
 
+## 上游自动同步
+
+部分工具类 skill（例如 `git-branch-manager-use`、`harness-sessions-use`、`skill-stats-use`）的唯一真相源位于各自工具仓库的 `skills/<name>/`，本仓库中的同名目录为自动同步的分发副本：
+
+- 同步来源配置在 `sync-sources.json`，最近同步的仓库、提交和摘要记录在 `sync-manifest.json`。
+- `.github/workflows/sync-skills.yml` 支持上游仓库 `repository_dispatch`（`skill-updated`）、每日定时拉取和手动 `workflow_dispatch`，通过校验后自动创建/更新 PR，不会绕过 CI 直推 `main`。
+- 修改这类 skill 请前往对应的上游工具仓库提交；本仓库 CI 仅在 `skills/` 目录上运行校验与站点构建。
+- 若需启用“合入即触发”及自动 PR 上的完整 CI 触发，请在各相关仓库配置仅限 `hongmengchen/skills` 最小权限的 Secret `SKILLS_SYNC_TOKEN`（推荐 GitHub App 或 fine-grained PAT）；未配置时上游触发器会安全跳过，由本仓库每日定时同步兜底。
+
 ## 技能目录网站
 
 技能位于 `skills/`，网站源码位于 `src/`。构建时读取 `metadata.category`

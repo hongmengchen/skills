@@ -1,0 +1,112 @@
+name: Sync upstream skills
+
+on:
+  repository_dispatch:
+    types: [skill-updated]
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      skill:
+        description: Optional single skill name from sync-sources.json
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-upstream-skills
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.23.0
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install YAML parser
+        run: python -m pip install PyYAML==6.0.3
+      - name: Sync configured upstream skills
+        env:
+          INPUT_SKILL: ${{ inputs.skill }}
+          PAYLOAD_SKILL: ${{ github.event.client_payload.skill }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -eu
+          target="${INPUT_SKILL:-${PAYLOAD_SKILL:-}}"
+          args=(--allow-missing)
+          if [ -n "$target" ]; then
+            args+=(--source "$target")
+          fi
+          node scripts/sync-skills.mjs "${args[@]}"
+      - name: Check changes
+        id: changes
+        run: |
+          set -eu
+          if [ -n "$(git status --porcelain -- skills/ sync-manifest.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate synced skills
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          set -eu
+          python scripts/test-check-skills.py
+          python scripts/check-skills.py
+          npm ci
+          npm run build
+      - name: Open or update sync PR
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SKILLS_SYNC_TOKEN || github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          SYNC_SKILL: ${{ inputs.skill || github.event.client_payload.skill || 'all' }}
+          SOURCE_REPO: ${{ github.event.client_payload.repo || '' }}
+          SOURCE_SHA: ${{ github.event.client_payload.sha || '' }}
+        run: |
+          set -eu
+          branch="automated/sync-skills"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add -A -- skills/ sync-manifest.json
+          if [ "$SYNC_SKILL" = "all" ]; then
+            msg="chore(skills): sync upstream skills"
+          else
+            msg="chore(skills): sync $SYNC_SKILL"
+          fi
+          git commit -m "$msg"
+          # Push using an ephemeral askpass-free Authorization header without persisting credentials.
+          auth_header=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          remote_sha=$(git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth_header" ls-remote --heads origin "refs/heads/$branch" | awk '{print $1}')
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth_header" push --force-with-lease="refs/heads/$branch:${remote_sha:-}" origin "HEAD:refs/heads/$branch"
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+          body=$(printf '%s\n' \
+            'Automated sync from upstream tool repositories configured in `sync-sources.json`.' \
+            '' \
+            "- Trigger: \`$EVENT_NAME\`" \
+            "- Target: \`$SYNC_SKILL\`")
+          if [ -n "$SOURCE_REPO" ]; then
+            body=$(printf '%s\n- Source: `%s@%s`' "$body" "$SOURCE_REPO" "${SOURCE_SHA:0:7}")
+          fi
+          body=$(printf '%s\n\n%s' "$body" 'Validation passed (`test-check-skills.py`, `check-skills.py`, `npm run build`). Please edit skills in their upstream repositories rather than directly here.')
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --repo "$GITHUB_REPOSITORY" --title "$msg" --body "$body"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "$msg" --body "$body"
+          fi
