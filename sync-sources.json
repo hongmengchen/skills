@@ -23,11 +23,11 @@
       "targetPath": "skills/harness-sessions-use"
     },
     {
-      "name": "hmck-use",
+      "name": "harness-terminal-use",
       "repo": "hongmengchen/harness-terminal",
       "ref": "main",
-      "sourcePath": "skills/hmck-use",
-      "targetPath": "skills/hmck-use"
+      "sourcePath": "skills/harness-terminal-use",
+      "targetPath": "skills/harness-terminal-use"
     },
     {
       "name": "kube-token-use",
