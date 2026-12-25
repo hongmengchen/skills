@@ -1,16 +1,29 @@
-import { lazy, Suspense, useRef, useEffect, useState, type MouseEvent as ReactMouseEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 
 import avatarNav from './assets/avatar-nav.webp';
 import skills from './search-index.json';
 import mark from './hmck-mark.svg?raw';
+import {
+  CategoryDropdown,
+  CopyToast,
+  EASE_IN,
+  EASE_OUT_STRONG,
+  ReadingProgress,
+  RevealCount,
+  SkillOutline,
+  SlideNumber,
+  SPRING_SNAPPY,
+  type HeadingItem,
+} from './motion-ui';
 import './style.css';
 import './studio.css';
 
 const loadReader = () => import('./reader');
 const Reader = lazy(loadReader);
-const recent = skills.filter(item=>item.updated).sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,3);
+const recent = skills.filter(item => item.updated).sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 3);
 const repo = 'https://github.com/hongmengchen/skills';
 const THEME_KEY = 'hmck-theme';
 const STARS_CACHE_KEY = 'hmck-skills-stars';
@@ -74,7 +87,7 @@ function runThemeTransition(
   transition.ready.then(() => {
     document.documentElement.animate(
       { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
-      { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' },
+      { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' },
     );
   }).catch(() => {});
 }
@@ -181,7 +194,7 @@ function GitHubStarButton() {
       <span className="github-star-label">Star</span>
       {stars !== null && <>
         <span className="github-star-divider" aria-hidden="true" />
-        <span className="github-star-count">{formatStarCount(stars)}</span>
+        <RevealCount text={formatStarCount(stars)} className="github-star-count" />
       </>}
     </a>
   );
@@ -209,49 +222,70 @@ function ScrollToTop() {
   }, []);
 
   return (
-    <button
-      type="button"
-      className="scroll-top-btn"
-      data-visible={visible ? 'true' : 'false'}
-      aria-hidden={!visible}
-      tabIndex={visible ? 0 : -1}
-      aria-label="回到顶部"
-      title="回到顶部"
-      onClick={() => {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-      }}
-    >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="m5 12 7-7 7 7" />
-        <path d="M12 19V5" />
-      </svg>
-    </button>
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          key="scroll-top"
+          type="button"
+          className="scroll-top-btn"
+          aria-label="回到顶部"
+          title="回到顶部"
+          initial={{ opacity: 0, y: 12, scale: 0.92 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 8, scale: 0.92, transition: { duration: 0.14, ease: EASE_IN } }}
+          transition={SPRING_SNAPPY}
+          whileTap={{ scale: 0.94 }}
+          onClick={() => {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+          }}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m5 12 7-7 7 7" />
+            <path d="M12 19V5" />
+          </svg>
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 }
 
-const featured = ['git-merge-deploy', 'reference-sources', 'git-commit'];
+const featured = ['git-merge-deploy', 'reference-sources', 'harness-terminal-use'];
 const collections = [['all', '全部'], ['featured', '精选'], ['recent', '最近更新']] as const;
 type Collection = typeof collections[number][0];
 
 const labels: Record<string, [string, string]> = {
-  'argo-token': ['配置 Argo CD', '为命令行设置服务器地址和只读凭据。'],
+  'argo-token-use': ['配置 Argo CD', '为 argocd CLI 配置服务器地址与只读凭据。'],
+  'git-branch-manager-use': ['管理分支与同步', '多仓库分支审查、工作树变更与定时快进同步。'],
   'git-cleanup': ['清理分支', '检查已合并的分支和可清理的工作树。'],
   'git-commit': ['编写提交信息', '按仓库惯例概括代码改动，完成提交。'],
   'git-merge-deploy': ['合并与上线', '检查改动，跟踪合并请求、流水线和部署结果。'],
   'git-verify-changes': ['验证代码改动', '根据改动范围选择测试，复用已通过的验证结果。'],
-  'hmck': ['管理命令行工具', '查看本地工具和插件的版本，按需安装或升级。'],
-  'kube-token': ['更新 Kubernetes 凭据', '检查集群访问凭据的有效期，按需更新 kubeconfig。'],
+  'harness-sessions-use': ['浏览本地会话', '只读搜索并阅读 Codex、Claude Code 与 Antigravity 会话。'],
+  'harness-terminal-use': ['管理命令行工具', '查看本地工具和插件版本，按需安装、升级与多端同步。'],
+  'kube-token-use': ['更新 Kubernetes 凭据', '检查集群凭据有效期，从 Vault 免密换新并回写 kubeconfig。'],
   'naming-component': ['给组件命名', '结合组件职责和项目约定，为组件、属性和 Hook 取名。'],
   'naming-file': ['给文件命名', '根据文件用途和仓库约定选择文件名。'],
-  'npm-token': ['更新 npm 凭据', '检查本地 npm 仓库凭据，更新过期的令牌。'],
+  'naming-gitlab-ci': ['命名 GitLab CI', '规划 stage 划分与 job 命名，避开保留字并检查重命名影响。'],
+  'npm-token-use': ['更新 npm 凭据', '诊断私有源路由，检查、轮换并自动更新 .npmrc 令牌。'],
   'reference-sources': ['查阅参考源码', '在本机的开源项目中查找可借鉴的实现。'],
   'route-design': ['设计页面路由', '规划页面地址和导航层级，检查现有路由的组织方式。'],
   'skill-publish-index': ['验证技能收录', '在临时目录安装已发布的技能，触发并检查 skills.sh 收录。'],
+  'skill-stats-use': ['分析技能统计', '统计技能使用排行、诊断技能库异常并做本地安全审计。'],
 };
 
+const syncedSkills = new Set([
+  'argo-token-use',
+  'git-branch-manager-use',
+  'harness-sessions-use',
+  'harness-terminal-use',
+  'kube-token-use',
+  'npm-token-use',
+  'skill-stats-use',
+]);
+
 function Chevron() {
-  return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>;
+  return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
 }
 
 function InstallButton({ name, copied, onCopy }: {
@@ -259,48 +293,64 @@ function InstallButton({ name, copied, onCopy }: {
   copied: boolean;
   onCopy: (key: string, command: string) => Promise<void>;
 }) {
-  return <button type="button" className="copy" data-copied={copied || undefined}
-    aria-label={copied ? `已复制 ${name} 的安装命令` : `复制 ${name} 的安装命令`}
-    onClick={() => void onCopy(name, installCommand(name))}>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {copied ? <path d="m4 12 5 5L20 6"/> : <><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></>}
-    </svg>
-    {copied ? '已复制' : '复制安装命令'}
-  </button>;
+  return (
+    <motion.button
+      type="button"
+      className="copy"
+      data-copied={copied || undefined}
+      whileTap={{ scale: 0.96 }}
+      aria-label={copied ? `已复制 ${name} 的安装命令` : `复制 ${name} 的安装命令`}
+      onClick={() => void onCopy(name, installCommand(name))}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={copied ? 'copied' : 'idle'}
+          className="copy-inner"
+          initial={{ opacity: 0, y: 3, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -3, scale: 0.96 }}
+          transition={{ duration: 0.14, ease: EASE_OUT_STRONG }}
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            {copied ? (
+              <motion.path
+                d="m4 12 5 5L20 6"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.22, ease: EASE_OUT_STRONG }}
+              />
+            ) : (
+              <>
+                <rect x="8" y="8" width="12" height="13" rx="2" />
+                <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1" />
+              </>
+            )}
+          </svg>
+          <span>{copied ? '已复制' : '复制安装命令'}</span>
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
+  );
 }
 
 const installCommand = (name: string) => `npx skills add hongmengchen/skills --skill ${name}`;
 
 function App() {
   const search = useRef<HTMLInputElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const position = useRef(0);
-  const previous = useRef("");
+  const previous = useRef('');
   const [firstVisit, setFirstVisit] = useState(true);
   const [collection, setCollection] = useState<Collection>('all');
-  const [preview, setPreview] = useState("");
-  useEffect(() => {
-    const old = history.scrollRestoration;
-    history.scrollRestoration = "manual";
-    function shortcut(e: KeyboardEvent) {
-      if (!search.current || e.altKey || e.isComposing) return;
-      if ((e.key === "/" && document.activeElement !== search.current) ||
-          ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
-        e.preventDefault();
-        search.current.focus();
-        search.current.select();
-      }
-    }
-    window.addEventListener("keydown", shortcut);
-    return () => {
-      window.clearTimeout(copyTimer.current);
-      history.scrollRestoration = old;
-      window.removeEventListener("keydown", shortcut);
-    };
-  }, []);
+  const [preview, setPreview] = useState('');
   const [category, setCategory] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState('');
+  const [toast, setToast] = useState<string | null>(null);
+  const [headings, setHeadings] = useState<HeadingItem[]>([]);
+  const [headerFloating, setHeaderFloating] = useState(false);
   const copyTimer = useRef<number>();
+  const toastTimer = useRef<number>();
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [hash, setHash] = useState(window.location.hash);
   const [theme, setTheme] = useState<ThemeMode>(() => {
@@ -309,6 +359,33 @@ function App() {
   const [systemDark, setSystemDark] = useState(() =>
     window.matchMedia('(prefers-color-scheme: dark)').matches,
   );
+
+  const showToast = useCallback((message: string) => {
+    setToast(message);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 2000);
+  }, []);
+
+  useEffect(() => {
+    const old = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+    function shortcut(e: KeyboardEvent) {
+      if (!search.current || e.altKey || e.isComposing) return;
+      if ((e.key === '/' && document.activeElement !== search.current) ||
+          ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        search.current.focus();
+        search.current.select();
+      }
+    }
+    window.addEventListener('keydown', shortcut);
+    return () => {
+      window.clearTimeout(copyTimer.current);
+      window.clearTimeout(toastTimer.current);
+      history.scrollRestoration = old;
+      window.removeEventListener('keydown', shortcut);
+    };
+  }, []);
 
   useEffect(() => {
     applyThemeToDocument(theme, systemDark, false);
@@ -331,6 +408,27 @@ function App() {
     };
   }, []);
 
+  // Tip 008: float translucent header bar once hero scrolls past viewport top.
+  useEffect(() => {
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const threshold = heroRef.current ? heroRef.current.getBoundingClientRect().bottom <= 0 : window.scrollY > 120;
+      setHeaderFloating(prev => (prev === threshold ? prev : threshold));
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(sync);
+    };
+    sync();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [hash]);
+
   useEffect(() => {
     const controller = new AbortController();
     const endpoint = location.hostname.endsWith('.github.io') ? 'https://skills.hmck.me/api/install-counts' : '/api/install-counts';
@@ -351,24 +449,21 @@ function App() {
   useEffect(() => {
     const update = () => {
       const nextHash = window.location.hash;
-      const doc = document as ViewTransitionDocument;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const detail = nextHash.startsWith("#/skills/");
+      const detail = nextHash.startsWith('#/skills/');
       if (detail && search.current) {
         position.current = window.scrollY;
       }
-      const commit = () => {
-        flushSync(() => { setFirstVisit(false); setHash(nextHash); });
-        window.scrollTo({ top: detail ? 0 : position.current, behavior: "instant" });
+      setFirstVisit(false);
+      setHeadings([]);
+      setHash(nextHash);
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: detail ? 0 : position.current, behavior: 'instant' });
         if (!detail && previous.current) {
           document.getElementById(previous.current)?.focus({ preventScroll: true });
-        } else document.getElementById("main")?.focus({ preventScroll: true });
-      };
-      if (typeof doc.startViewTransition === 'function' && !reduced) {
-        doc.startViewTransition(commit);
-      } else {
-        commit();
-      }
+        } else {
+          document.getElementById('main')?.focus({ preventScroll: true });
+        }
+      });
     };
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
@@ -376,10 +471,9 @@ function App() {
 
   function changeFilters(next: Collection, group: string) {
     if (collection === next && category === group) return;
-    const update = () => { setCollection(next); setCategory(group); setPreview(''); };
-    const doc = document as ViewTransitionDocument;
-    if (!doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) update();
-    else doc.startViewTransition(() => flushSync(update));
+    setCollection(next);
+    setCategory(group);
+    setPreview('');
   }
 
   function reset() {
@@ -390,7 +484,11 @@ function App() {
   }
 
   const detailName = hash.startsWith('#/skills/') ? hash.slice('#/skills/'.length) : '';
-  const selected = skills.find(skill => skill.name === detailName);
+  const selectedIndex = skills.findIndex(skill => skill.name === detailName);
+  const selected = selectedIndex >= 0 ? skills[selectedIndex] : undefined;
+  const prevSkill = selectedIndex > 0 ? skills[selectedIndex - 1] : undefined;
+  const nextSkill = selectedIndex >= 0 && selectedIndex < skills.length - 1 ? skills[selectedIndex + 1] : undefined;
+
   const term = query.trim().toLowerCase();
   const matches = skills.filter(skill => (category === 'all' || skill.category === category)
     && [skill.name, skill.description, ...(labels[skill.name] ?? [])].some(text => text.toLowerCase().includes(term)));
@@ -406,6 +504,7 @@ function App() {
     try {
       await navigator.clipboard.writeText(command);
       setCopied(key);
+      showToast(key === '__all__' ? '已复制全部安装命令' : `已复制 ${key} 安装命令`);
       window.clearTimeout(copyTimer.current);
       copyTimer.current = window.setTimeout(() => setCopied(''), 2000);
     } catch {
@@ -415,7 +514,7 @@ function App() {
 
   const installStats = (name: string, visible = true) => (
     <a href={`https://skills.sh/hongmengchen/skills/${name}`} tabIndex={visible ? 0 : -1}>
-      {counts[name] != null ? `安装 ${counts[name].toLocaleString()} 次` : 'skills.sh'}
+      {counts[name] != null ? <RevealCount text={`安装 ${counts[name].toLocaleString()} 次`} /> : 'skills.sh'}
     </a>
   );
 
@@ -433,156 +532,318 @@ function App() {
     });
   }
 
-  return <>
-    <a className="skip" href="#main" onClick={event => { event.preventDefault(); document.getElementById('main')?.focus(); }}>跳转到正文</a>
-    <header className="site-header">
-      <a className="brand" href="https://hmck.me/" aria-label="鸿蒙初开，返回个人网站"><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} /></a>
-      <div className="header-controls">
-        <GitHubStarButton />
-        <button
-          type="button"
-          className="preference-button"
-          aria-label={themeLabel}
-          title={themeLabel}
-          onClick={onThemeClick}
-        >
-          <ThemeIcon mode={theme} />
-        </button>
-        <a className="profile-avatar-link" href="https://about.hmck.me/" aria-label="个人简介：鸿蒙初开" title="个人简介">
-          <img src={avatarNav} width="32" height="32" alt="" decoding="async" />
-        </a>
+  return (
+    <MotionConfig reducedMotion="user">
+      <a className="skip" href="#main" onClick={event => { event.preventDefault(); document.getElementById('main')?.focus(); }}>跳转到正文</a>
+      {selected && <ReadingProgress />}
+
+      <div className="site-header-slot">
+      <header className="site-header" data-floating={headerFloating || undefined}>
+        <div className={selected ? 'site-header-inner site-header-detail' : 'site-header-inner'}>
+          <a className="brand" href="https://hmck.me/" aria-label="鸿蒙初开，返回个人网站">
+            <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} />
+          </a>
+          {headerFloating && (
+            <motion.a
+              className="floating-crumb"
+              href="#/"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: EASE_OUT_STRONG }}
+            >
+              {selected ? (labels[selected.name]?.[0] ?? selected.name) : '技能目录'}
+            </motion.a>
+          )}
+          <div className="header-controls">
+            <GitHubStarButton />
+            <motion.button
+              type="button"
+              className="preference-button"
+              aria-label={themeLabel}
+              title={themeLabel}
+              whileTap={{ scale: 0.92 }}
+              onClick={onThemeClick}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={theme}
+                  className="theme-icon-wrap"
+                  initial={{ opacity: 0, rotate: -24, scale: 0.85 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 24, scale: 0.85 }}
+                  transition={{ duration: 0.16, ease: EASE_OUT_STRONG }}
+                >
+                  <ThemeIcon mode={theme} />
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
+            <a className="profile-avatar-link" href="https://about.hmck.me/" aria-label="个人简介：鸿蒙初开" title="个人简介">
+              <img src={avatarNav} width="32" height="32" alt="" decoding="async" />
+            </a>
+          </div>
+        </div>
+      </header>
       </div>
-    </header>
-    <main id="main" className="wrap" tabIndex={-1}>
-      {detailName ? selected ? <article className={firstVisit ? 'detail opening' : 'detail'}>
-        <a className="back" href="#/"><Chevron/>技能目录</a>
-        <h1>{labels[selected.name]?.[0] ?? selected.name}</h1>
-        <div className="meta">
-          <code>{selected.name}</code>
-          {selected.updated && <time dateTime={selected.updated}>{selected.updated} 更新</time>}
-          {installStats(selected.name)}
-        </div>
-        <p className="detail-description">{labels[selected.name]?.[1] ?? selected.description}</p>
-        <div className="detail-actions">
-          <InstallButton name={selected.name} copied={copied === selected.name} onCopy={copy}/>
-          <a href={`${repo}/tree/main/${selected.path}`}>在 GitHub 查看源码</a>
-        </div>
-        <div className="markdown">
-          <Suspense fallback={<p role="status">正在读取使用说明…</p>}>
-            <Reader key={selected.name} name={selected.name} repo={repo} />
-          </Suspense>
-        </div>
-      </article> : <div className="detail"><a className="back" href="#/"><Chevron/>技能目录</a><h1>没有找到该技能</h1><p>这个技能可能已更名或移除。</p></div> : <>
-      <section className={firstVisit ? 'hero opening' : 'hero'} aria-labelledby="catalog-title">
-        <h1 id="catalog-title">技能目录</h1>
-        <p className="intro">按需安装，扩展编程助手的能力。</p>
-      </section>
-      <section aria-label="技能目录" className="catalog">
-        <div className="toolbar">
-          <div className="filters" role="group" aria-label="浏览技能">
-            {collections.map(([value, label]) => (
-              <button key={value} type="button" className="filter" aria-pressed={collection === value}
-                onClick={() => changeFilters(value, category)}>
-                {label}
-                <span className="total">{groups[value].length}</span>
-                {collection === value && <span className="indicator" aria-hidden="true"/>}
-              </button>
-            ))}
-          </div>
-          <div className="criteria">
-            <label className="category">
-              <select aria-label="筛选技能分类" value={category}
-                onChange={e => changeFilters(collection, e.target.value)}>
-                {categories.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-              </select>
-              <Chevron/>
-            </label>
-            <label className="search">
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-              <input ref={search} type="search" placeholder="搜索名称或用途" aria-label="搜索技能或描述"
-                value={query} onChange={e => { setQuery(e.target.value); setPreview(''); }}
-                onKeyDown={e => {
-                  if (e.nativeEvent.isComposing) return;
-                  const first = document.querySelector<HTMLAnchorElement>('.skill h2 a');
-                  if (e.key === 'Enter') first?.click();
-                  if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus(); }
-                }}/>
-              {!query && <kbd>/</kbd>}
-            </label>
-          </div>
-        </div>
-        <div role="status" className="sr-only">找到 {shown.length} 项技能</div>
-        <div className="list">
-          {shown.length ? shown.map(skill => {
-            const expanded = preview === skill.name;
-            const [title, summary] = labels[skill.name] ?? [skill.name, skill.description];
-            return <article className="skill" key={skill.name}>
-              <div className="skill-content">
-                <h2>
-                  <a onPointerEnter={() => void loadReader().catch(() => {})} id={'row-' + skill.name}
-                    onClick={e => { previous.current = e.currentTarget.id; }} href={`#/skills/${skill.name}`}>
-                    {title}
-                  </a>
-                  {title !== skill.name && <code>{skill.name}</code>}
-                </h2>
-                <p className="description">{summary}</p>
-              </div>
-              <div className="row-actions">
-                <button type="button" className="preview-toggle" aria-label={(expanded ? "收起" : "预览") + title} aria-expanded={expanded}
-                  aria-controls={'preview-' + skill.name} onClick={() => setPreview(expanded ? '' : skill.name)}>
-                  {expanded ? '收起' : '预览'}<Chevron/>
-                </button>
-                <InstallButton name={skill.name} copied={copied === skill.name} onCopy={copy}/>
-              </div>
-              <div className="quick" id={'preview-' + skill.name} aria-hidden={!expanded}>
-                <div>
-                  <div className="quick-body">
-                    <p>{skill.description}</p>
-                    <code>{installCommand(skill.name)}</code>
-                    <div className="meta">
-                      <a href={`#/skills/${skill.name}`} tabIndex={expanded ? 0 : -1}
-                        onClick={() => { previous.current = 'row-' + skill.name; }}>查看完整用法</a>
-                      <span>{categories.find(([value]) => value === skill.category)?.[1]}</span>
-                      {skill.updated && <time dateTime={skill.updated}>{skill.updated} 更新</time>}
-                      {installStats(skill.name, expanded)}
-                    </div>
+
+      <main id="main" className={selected ? 'wrap wrap-detail' : 'wrap'} tabIndex={-1}>
+        <AnimatePresence mode="wait" initial={false}>
+          {detailName ? (
+            selected ? (
+              <motion.div
+                key={`detail-${selected.name}`}
+                className={headings.length >= 2 ? 'detail-shell has-outline' : 'detail-shell'}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6, transition: { duration: 0.12, ease: EASE_IN } }}
+                transition={{ duration: 0.26, ease: EASE_OUT_STRONG }}
+              >
+                <article className="detail">
+                  <a className="back" href="#/"><Chevron />技能目录</a>
+                  <h1>{labels[selected.name]?.[0] ?? selected.name}</h1>
+                  <div className="meta">
+                    <code>{selected.name}</code>
+                    {syncedSkills.has(selected.name) && <span className="sync-badge">自动同步</span>}
+                    {selected.updated && <time dateTime={selected.updated}>{selected.updated} 更新</time>}
+                    {installStats(selected.name)}
+                  </div>
+                  <p className="detail-description">{labels[selected.name]?.[1] ?? selected.description}</p>
+                  <div className="detail-actions">
+                    <InstallButton name={selected.name} copied={copied === selected.name} onCopy={copy} />
+                    <a href={`${repo}/tree/main/${selected.path}`}>在 GitHub 查看源码 ↗</a>
+                  </div>
+                  <div className="markdown">
+                    <Suspense fallback={
+                      <div className="reader-skeleton" role="status" aria-label="正在读取使用说明…">
+                        <span className="sk-line sk-w60" />
+                        <span className="sk-line sk-w100" />
+                        <span className="sk-line sk-w85" />
+                        <span className="sk-block" />
+                      </div>
+                    }>
+                      <Reader key={selected.name} name={selected.name} repo={repo} onHeadings={setHeadings} onCopyToast={showToast} />
+                    </Suspense>
+                  </div>
+                  {(prevSkill || nextSkill) && (
+                    <nav className="pager" aria-label="相邻技能">
+                      {prevSkill ? (
+                        <a className="pager-card pager-prev" href={`#/skills/${prevSkill.name}`}>
+                          <span className="pager-dir">← 上一个</span>
+                          <strong>{labels[prevSkill.name]?.[0] ?? prevSkill.name}</strong>
+                          <code>{prevSkill.name}</code>
+                        </a>
+                      ) : <span />}
+                      {nextSkill ? (
+                        <a className="pager-card pager-next" href={`#/skills/${nextSkill.name}`}>
+                          <span className="pager-dir">下一个 →</span>
+                          <strong>{labels[nextSkill.name]?.[0] ?? nextSkill.name}</strong>
+                          <code>{nextSkill.name}</code>
+                        </a>
+                      ) : <span />}
+                    </nav>
+                  )}
+                </article>
+                <SkillOutline headings={headings} />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="not-found"
+                className="detail"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22, ease: EASE_OUT_STRONG }}
+              >
+                <a className="back" href="#/"><Chevron />技能目录</a>
+                <h1>没有找到该技能</h1>
+                <p>这个技能可能已更名或移除。</p>
+              </motion.div>
+            )
+          ) : (
+            <motion.div
+              key="catalog-view"
+              initial={firstVisit ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6, transition: { duration: 0.12, ease: EASE_IN } }}
+              transition={{ duration: 0.24, ease: EASE_OUT_STRONG }}
+            >
+              <section ref={heroRef} className={firstVisit ? 'hero opening' : 'hero'} aria-labelledby="catalog-title">
+                <h1 id="catalog-title">技能目录</h1>
+                <p className="intro">按需安装，扩展编程助手的能力。</p>
+              </section>
+              <section aria-label="技能目录" className="catalog">
+                <div className="toolbar">
+                  <div className="filters" role="group" aria-label="浏览技能">
+                    {collections.map(([value, label]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        className="filter"
+                        data-label={label}
+                        aria-pressed={collection === value}
+                        onClick={() => changeFilters(value, category)}
+                      >
+                        <span className="filter-label">{label}</span>
+                        <SlideNumber value={groups[value].length} className="total" />
+                        {collection === value && (
+                          <motion.span
+                            layoutId="collection-indicator"
+                            className="indicator"
+                            transition={SPRING_SNAPPY}
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="criteria">
+                    <CategoryDropdown
+                      value={category}
+                      options={categories}
+                      onChange={nextCat => changeFilters(collection, nextCat)}
+                    />
+                    <label className="search">
+                      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+                      <input
+                        ref={search}
+                        type="search"
+                        placeholder="搜索名称或用途"
+                        aria-label="搜索技能或描述"
+                        value={query}
+                        onChange={e => { setQuery(e.target.value); setPreview(''); }}
+                        onKeyDown={e => {
+                          if (e.nativeEvent.isComposing) return;
+                          const first = document.querySelector<HTMLAnchorElement>('.skill h2 a');
+                          if (e.key === 'Enter') first?.click();
+                          if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus(); }
+                        }}
+                      />
+                      {!query && <kbd>/</kbd>}
+                    </label>
                   </div>
                 </div>
-              </div>
-            </article>;
-          }) : (
-            <div className="empty">
-              <p>没有匹配的技能</p>
-              <button type="button" className="reset-btn" onClick={reset}>查看全部技能</button>
-            </div>
+                <div role="status" className="sr-only">找到 {shown.length} 项技能</div>
+                <div className="list">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    {shown.length ? shown.map((skill, idx) => {
+                      const expanded = preview === skill.name;
+                      const [title, summary] = labels[skill.name] ?? [skill.name, skill.description];
+                      const delay = Math.min(idx, 8) * 0.028;
+                      return (
+                        <motion.article
+                          layout="position"
+                          className="skill"
+                          key={skill.name}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -6, transition: { duration: 0.14, ease: EASE_IN } }}
+                          transition={{
+                            layout: { duration: 0.28, ease: EASE_OUT_STRONG },
+                            opacity: { duration: 0.2, delay, ease: EASE_OUT_STRONG },
+                            y: { duration: 0.26, delay, ease: EASE_OUT_STRONG },
+                          }}
+                        >
+                          <div className="skill-content">
+                            <h2>
+                              <a
+                                onPointerEnter={() => void loadReader().catch(() => {})}
+                                id={'row-' + skill.name}
+                                onClick={e => { previous.current = e.currentTarget.id; }}
+                                href={`#/skills/${skill.name}`}
+                              >
+                                {title}
+                              </a>
+                              {title !== skill.name && <code>{skill.name}</code>}
+                              {syncedSkills.has(skill.name) && <span className="sync-dot" title="来自工具仓自动同步" aria-label="来自工具仓自动同步" />}
+                            </h2>
+                            <p className="description">{summary}</p>
+                          </div>
+                          <div className="row-actions">
+                            <button
+                              type="button"
+                              className="preview-toggle"
+                              aria-label={(expanded ? '收起' : '预览') + title}
+                              aria-expanded={expanded}
+                              aria-controls={'preview-' + skill.name}
+                              onClick={() => setPreview(expanded ? '' : skill.name)}
+                            >
+                              {expanded ? '收起' : '预览'}<Chevron />
+                            </button>
+                            <InstallButton name={skill.name} copied={copied === skill.name} onCopy={copy} />
+                          </div>
+                          <div className="quick" id={'preview-' + skill.name} aria-hidden={!expanded}>
+                            <div>
+                              <motion.div
+                                className="quick-body"
+                                initial={false}
+                                animate={expanded ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }}
+                                transition={{ duration: 0.22, delay: expanded ? 0.04 : 0, ease: EASE_OUT_STRONG }}
+                              >
+                                <p>{skill.description}</p>
+                                <code>{installCommand(skill.name)}</code>
+                                <div className="meta">
+                                  <a
+                                    href={`#/skills/${skill.name}`}
+                                    tabIndex={expanded ? 0 : -1}
+                                    onClick={() => { previous.current = 'row-' + skill.name; }}
+                                  >
+                                    查看完整用法
+                                  </a>
+                                  <span>{categories.find(([value]) => value === skill.category)?.[1]}</span>
+                                  {syncedSkills.has(skill.name) && <span>自动同步</span>}
+                                  {skill.updated && <time dateTime={skill.updated}>{skill.updated} 更新</time>}
+                                  {installStats(skill.name, expanded)}
+                                </div>
+                              </motion.div>
+                            </div>
+                          </div>
+                        </motion.article>
+                      );
+                    }) : (
+                      <motion.div
+                        key="empty-state"
+                        className="empty"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.22, ease: EASE_OUT_STRONG }}
+                      >
+                        <p>没有匹配的技能</p>
+                        <p className="empty-hint">试试更短的关键词，或切回全部分类。</p>
+                        <button type="button" className="reset-btn" onClick={reset}>查看全部技能</button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </section>
+              <aside className="install">
+                <h2>从终端安装</h2>
+                <p>运行以下命令，选择要安装的技能。</p>
+                <div className="install-box">
+                  <code className="command">npx skills add hongmengchen/skills</code>
+                  <button
+                    type="button"
+                    className="install-copy"
+                    data-copied={copied === '__all__' ? 'true' : undefined}
+                    aria-label="复制全部技能安装命令"
+                    onClick={() => void copy('__all__', 'npx skills add hongmengchen/skills')}
+                  >
+                    {copied === '__all__' ? '已复制 ✓' : '复制'}
+                  </button>
+                </div>
+              </aside>
+            </motion.div>
           )}
-        </div>
-      </section>
-      <aside className="install">
-        <h2>从终端安装</h2>
-        <p>运行以下命令，选择要安装的技能。</p>
-        <div className="install-box">
-          <code className="command">npx skills add hongmengchen/skills</code>
-          <button
-            type="button"
-            className="install-copy"
-            data-copied={copied === '__all__' ? 'true' : undefined}
-            aria-label="复制全部技能安装命令"
-            onClick={() => void copy('__all__', 'npx skills add hongmengchen/skills')}
-          >
-            {copied === '__all__' ? '已复制 ✓' : '复制'}
-          </button>
-        </div>
-      </aside>
-      </>}
-    </main>
-    <footer className="wrap foot">
-      <span>© {new Date().getFullYear()} 鸿蒙初开</span>
-      <span><a href="https://hmck.me/">个人网站</a><a href={repo}>查看源码 ↗</a></span>
-    </footer>
-    <span className="sr-only" role="status">{copied ? "已复制安装命令" : ""}</span>
-    <ScrollToTop />
-  </>;
+        </AnimatePresence>
+      </main>
+
+      <footer className={selected ? 'wrap wrap-detail foot' : 'wrap foot'}>
+        <span>© {new Date().getFullYear()} 鸿蒙初开</span>
+        <span><a href="https://hmck.me/">个人网站</a><a href={repo}>查看源码 ↗</a></span>
+      </footer>
+      <CopyToast message={toast} />
+      <ScrollToTop />
+    </MotionConfig>
+  );
 }
 
 createRoot(document.getElementById('root')!).render(<App />);
