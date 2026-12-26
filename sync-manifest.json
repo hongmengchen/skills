@@ -14,7 +14,7 @@
       "ref": "main",
       "sourcePath": "skills/git-branch-manager-use",
       "targetPath": "skills/git-branch-manager-use",
-      "commit": "07c05794019e5cdac180af22d8440d664b0224fb",
+      "commit": "ca4c1d82985ac9337f0fa8c0f1b9b3c6017ad1b2",
       "sha256": "b9c2beafd2230cdba71a496a0a9434db5ed02bff18fa28ee6c7394e527115291"
     },
     "harness-sessions-use": {
