@@ -269,6 +269,7 @@ const labels: Record<string, [string, string]> = {
   'naming-gitlab-ci': ['命名 GitLab CI', '规划 stage 划分与 job 命名，避开保留字并检查重命名影响。'],
   'npm-token-use': ['更新 npm 凭据', '诊断私有源路由，检查、轮换并自动更新 .npmrc 令牌。'],
   'reference-sources': ['查阅参考源码', '在本机的开源项目中查找可借鉴的实现。'],
+  'refresh-design': ['设计刷新与轮询', '统一页面刷新、接口轮询、实时更新与数据同步机制，保持界面稳定。'],
   'route-design': ['设计页面路由', '规划页面地址和导航层级，检查现有路由的组织方式。'],
   'skill-publish-index': ['验证技能收录', '在临时目录安装已发布的技能，触发并检查 skills.sh 收录。'],
   'skill-stats-use': ['分析技能统计', '统计技能使用排行、诊断技能库异常并做本地安全审计。'],
