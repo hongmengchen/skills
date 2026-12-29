@@ -274,6 +274,7 @@ const labels: Record<string, [string, string]> = {
   'skill-publish-index': ['验证技能收录', '在临时目录安装已发布的技能，触发并检查 skills.sh 收录。'],
   'skill-stats-use': ['分析技能统计', '统计技能使用排行、诊断技能库异常并做本地安全审计。'],
   'time-format': ['统一时间规范', '统一日期、时间的展示格式、视觉样式和编辑交互。'],
+  'web-update-on-idle': ['新版提示与空闲刷新', '为已打开的网页设计发版后的新版提示与空闲自动刷新，保护用户工作。'],
 };
 
 const syncedSkills = new Set([
