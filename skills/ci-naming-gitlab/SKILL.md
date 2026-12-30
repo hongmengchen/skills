@@ -1,5 +1,5 @@
 ---
-name: naming-gitlab-ci
+name: ci-naming-gitlab
 description: 设计、审查或重命名 GitLab CI 的 stage 划分与 job 命名时使用；覆盖分层前缀、门禁与分片命名、保留字避坑及安全重命名清单。
 metadata:
   category: naming

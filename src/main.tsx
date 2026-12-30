@@ -256,6 +256,8 @@ type Collection = typeof collections[number][0];
 
 const labels: Record<string, [string, string]> = {
   'argo-token-use': ['配置 Argo CD', '为 argocd CLI 配置服务器地址与只读凭据。'],
+  'ci-naming-gitlab': ['命名 GitLab CI', '规划 stage 划分与 job 命名，避开保留字并检查重命名影响。'],
+  'ci-shift-left-local': ['CI 检查左移', '将高频静态检查、契约校验与关联单测前移到本地快测分层体系。'],
   'git-branch-manager-use': ['管理分支与同步', '多仓库分支审查、工作树变更与定时快进同步。'],
   'git-cleanup': ['清理分支', '检查已合并的分支和可清理的工作树。'],
   'git-commit': ['编写提交信息', '按仓库惯例概括代码改动，完成提交。'],
@@ -266,7 +268,6 @@ const labels: Record<string, [string, string]> = {
   'kube-token-use': ['更新 Kubernetes 凭据', '检查集群凭据有效期，从 Vault 免密换新并回写 kubeconfig。'],
   'naming-component': ['给组件命名', '结合组件职责和项目约定，为组件、属性和 Hook 取名。'],
   'naming-file': ['给文件命名', '根据文件用途和仓库约定选择文件名。'],
-  'naming-gitlab-ci': ['命名 GitLab CI', '规划 stage 划分与 job 命名，避开保留字并检查重命名影响。'],
   'npm-token-use': ['更新 npm 凭据', '诊断私有源路由，检查、轮换并自动更新 .npmrc 令牌。'],
   'reference-sources': ['查阅参考源码', '在本机的开源项目中查找可借鉴的实现。'],
   'refresh-design': ['设计刷新与轮询', '统一页面刷新、接口轮询、实时更新与数据同步机制，保持界面稳定。'],
