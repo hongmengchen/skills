@@ -17,6 +17,14 @@
       "commit": "07c05794019e5cdac180af22d8440d664b0224fb",
       "sha256": "b9c2beafd2230cdba71a496a0a9434db5ed02bff18fa28ee6c7394e527115291"
     },
+    "harness-gc": {
+      "repo": "hongmengchen/harness-gc",
+      "ref": "main",
+      "sourcePath": ".agents/skills/harness-gc",
+      "targetPath": "skills/harness-gc",
+      "commit": "4c1ba95a8fd6992c300339d3fc163f8c22566465",
+      "sha256": "d51c400ac0fe19ea4e6a7a42aa65d0577053ca52cdc29e8ac4b24fb70d114b6b"
+    },
     "harness-sessions-use": {
       "repo": "hongmengchen/harness-sessions",
       "ref": "main",

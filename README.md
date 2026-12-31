@@ -55,7 +55,7 @@ python scripts/test-install-skills.py
 
 ## 上游自动同步
 
-部分工具类 skill（例如 `git-branch-manager-use`、`harness-sessions-use`、`skill-stats-use`）的唯一真相源位于各自工具仓库的 `skills/<name>/`，本仓库中的同名目录为自动同步的分发副本：
+工具类 Skill 在各自的工具仓库维护，本仓库的同名目录用于分发。上游源目录通常为 `skills/<name>/`，`harness-gc` 使用 `.agents/skills/harness-gc/`。具体路径以 `sync-sources.json` 为准。
 
 - 同步来源配置在 `sync-sources.json`，最近同步的仓库、提交和摘要记录在 `sync-manifest.json`。
 - `.github/workflows/sync-skills.yml` 支持上游仓库 `repository_dispatch`（`skill-updated`）、每日定时拉取和手动 `workflow_dispatch`，通过校验后自动创建/更新 PR，不会绕过 CI 直推 `main`。

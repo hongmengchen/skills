@@ -16,6 +16,13 @@
       "targetPath": "skills/git-branch-manager-use"
     },
     {
+      "name": "harness-gc",
+      "repo": "hongmengchen/harness-gc",
+      "ref": "main",
+      "sourcePath": ".agents/skills/harness-gc",
+      "targetPath": "skills/harness-gc"
+    },
+    {
       "name": "harness-sessions-use",
       "repo": "hongmengchen/harness-sessions",
       "ref": "main",
