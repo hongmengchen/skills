@@ -6,7 +6,7 @@
       "ref": "main",
       "sourcePath": "skills/argo-token-use",
       "targetPath": "skills/argo-token-use",
-      "commit": "5060ade1c801bc6d5744f7e2a89658590495f0ca",
+      "commit": "84ea21743a09d481bc39ebfd117026ee112ea2a1",
       "sha256": "6d913acabfc918f8970cebf8e588e598fa83156a277ba420f776c4e2389844c2"
     },
     "git-branch-manager-use": {
@@ -14,7 +14,7 @@
       "ref": "main",
       "sourcePath": "skills/git-branch-manager-use",
       "targetPath": "skills/git-branch-manager-use",
-      "commit": "07c05794019e5cdac180af22d8440d664b0224fb",
+      "commit": "c820bb904b3002572ff002af7edab8653979afd5",
       "sha256": "b9c2beafd2230cdba71a496a0a9434db5ed02bff18fa28ee6c7394e527115291"
     },
     "harness-gc": {
@@ -22,7 +22,7 @@
       "ref": "main",
       "sourcePath": ".agents/skills/harness-gc",
       "targetPath": "skills/harness-gc",
-      "commit": "4c1ba95a8fd6992c300339d3fc163f8c22566465",
+      "commit": "1c0019813ac73551b58f457b22064206da24e844",
       "sha256": "d51c400ac0fe19ea4e6a7a42aa65d0577053ca52cdc29e8ac4b24fb70d114b6b"
     },
     "harness-sessions-use": {
@@ -30,7 +30,7 @@
       "ref": "main",
       "sourcePath": "skills/harness-sessions-use",
       "targetPath": "skills/harness-sessions-use",
-      "commit": "6a16266b1a469a40673e1c17e2b21dfc59872a1b",
+      "commit": "73dd8a9abe1f46b4d280338c30226a1dd9b4030f",
       "sha256": "4a0e6b747ad6d618ba1673d02f897af59262de854c8c7dbc6e901103c7ddee85"
     },
     "harness-terminal-use": {
@@ -46,15 +46,15 @@
       "ref": "main",
       "sourcePath": "skills/kube-token-use",
       "targetPath": "skills/kube-token-use",
-      "commit": "a8443230bca1f74bcd515e1064d0f0fe4a4b603b",
-      "sha256": "e6563c357016562b4de4c1489ad4cf75c05d0a4a9e031ae6ac8f614a660736c6"
+      "commit": "e9725247f84f076aa58e761db998960e17d3a83d",
+      "sha256": "5c0b05087aeecc321a0758b6695f8a04e3394b81cf04ed583d0401fcf710b71c"
     },
     "npm-token-use": {
       "repo": "hongmengchen/npm-token",
       "ref": "main",
       "sourcePath": "skills/npm-token-use",
       "targetPath": "skills/npm-token-use",
-      "commit": "089041aaf0b7e80d812d32d9871435af6ad8159a",
+      "commit": "16fb071ad60467952b16f438f35bd58bcce1e5ad",
       "sha256": "3d04f842163ab52d158cbbe31178d5092d98095a67b0f9f991969f4e24af5987"
     },
     "skill-stats-use": {
@@ -62,8 +62,8 @@
       "ref": "main",
       "sourcePath": "skills/skill-stats-use",
       "targetPath": "skills/skill-stats-use",
-      "commit": "b93ccc0cccb3eec2882dcf64c522a6aae1a3da8c",
-      "sha256": "5922e6f26c25f93eaa7de5b600092a9e1ea1b3637798e9b3116f0a285c522fe2"
+      "commit": "81c16e7acba20373ecfd94e4ff0750f259efea4f",
+      "sha256": "0f9d7f046448cc9c0473f6d4d6e61d9c22c52d67b0350f7f4c2344d60cd7c8d6"
     }
   }
 }
